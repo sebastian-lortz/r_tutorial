@@ -311,7 +311,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="warning-argument-is-not-numeric-or-logical-returning-na" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="warning-argument-is-not-numeric-or-logical-returning-na"><span class="header-section-number">2.3</span> <code>Warning: argument is not numeric or logical: returning NA</code></h2>
 <blockquote class="blockquote">
-<p>For example, after <code>mean(survey$program_name)</code></p>
+<p>For example, after <code>mean(survey$efficacy_level)</code></p>
 </blockquote>
 <p><strong>Problem:</strong> You asked for a calculation, such as <code>mean()</code>, on a variable that holds text (or categories). R cannot compute a mean of text, so it gives <code>NA</code>.</p>
 <p><strong>Solution:</strong></p>
@@ -348,7 +348,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="3.2" class="anchored" data-anchor-id="error-in-...-...-must-be-numeric"><span class="header-section-number">3.2</span> <code>Error in ... : '...' must be numeric</code></h2>
 <blockquote class="blockquote">
 <p>For example:</p>
-<p><code>Error in hist.default(survey$name) : 'x' must be numeric</code></p>
+<p><code>Error in hist.default(survey$efficacy_level) : 'x' must be numeric</code></p>
 </blockquote>
 <p><strong>Problem:</strong> The function expects a certain <strong>class</strong> of data as input, but your variable has another class. For example, you try to make a histogram of a categorical variable, which does not make sense.</p>
 <p><strong>Solution:</strong></p>

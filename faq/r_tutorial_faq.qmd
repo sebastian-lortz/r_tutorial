@@ -173,7 +173,7 @@ mean(survey$age, na.rm = TRUE)
 
 ## `Warning: argument is not numeric or logical: returning NA`
 
-> For example, after `mean(survey$program_name)`
+> For example, after `mean(survey$efficacy_level)`
 
 **Problem:** You asked for a calculation, such as `mean()`, on a variable that holds text (or categories). R cannot compute a mean of text, so it gives `NA`.
 
@@ -211,7 +211,7 @@ mean(survey$age, na.rm = TRUE)
 
 > For example:
 >
-> `Error in hist.default(survey$name) : 'x' must be numeric`
+> `Error in hist.default(survey$efficacy_level) : 'x' must be numeric`
 
 **Problem:** The function expects a certain **class** of data as input, but your variable has another class. For example, you try to make a histogram of a categorical variable, which does not make sense.
 
