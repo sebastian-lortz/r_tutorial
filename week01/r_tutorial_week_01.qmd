@@ -40,7 +40,7 @@ knitr::opts_chunk$set(
 
 # How to use this tutorial {.unnumbered}
 
-Welcome to the R tutorial! You do **not** need any prior experience. Work through this page carefully, from top to bottom. Every short explanation is followed by a **Your turn** task to do yourself.
+Welcome to the R tutorial! You do **not** need any prior experience. Work through this page carefully, from top to bottom. Every short explanation is followed by a **Your turn** task to do yourself. Each task has its own code: the number of the section and a letter, for example 5c. Use this code when you have a question, for example "Week 1, exercise 5c".
 
 General tips:
 
@@ -52,26 +52,37 @@ General tips:
 
 ------------------------------------------------------------------------
 
+# Logging in to the University Workplace (UWP)
+
+In this course you do not work on your own computer. You work on the **University Workplace (UWP)**: a Windows computer of the university that you open in your web browser. You can use it from any computer with an internet connection. R and RStudio are already installed on the UWP, so you do not need to install anything yourself.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**1a.** Open a web browser (for example Chrome, Edge, Firefox, or Safari) and go to [uwp.rug.nl](https://uwp.rug.nl).
+
+**1b.** Log in with your university account (your S-number and password).
+
+**1c.** Open the UWP desktop. [screenshot from UWP]
+:::
+
+::: {.callout-important title="Stuck on logging in?"}
+Raise your hand right away. A teacher will help you.
+:::
+
+------------------------------------------------------------------------
+
 # Your computer's filing system
 
 Before we start with RStudio, we discuss some important terms about your computer itself.
 
 A **file** is a single object (a photo, a Word document, an R script). A **folder** (also called a **directory**) is a box that holds files and other folders. Folders can sit inside other folders, building a **folder structure**.
 
-::: {.callout-note title="Example: a tidy folder structure"}
-A tidy folder structure can look like this:
-
-```         
-Documents
-└── first_year
-    └── research_methods
-[screenshot from UWP]
-```
-:::
-
 At the root of this structure is a **drive**. A drive is the storage of your computer. On a personal computer you usually have only one drive. Inside the drive, every computer has some common **base folders**, such as the **Desktop** (the screen you see when your computer starts), **Documents** (where files are usually stored), and **Downloads** (where files you download are saved).
 
-It is important to keep this structure tidy. Work inside *Documents* and make one folder for your first-year studies. Inside that folder, make a folder for each course. Inside each course folder, you can sort your material further.
+On the UWP, you also have a personal **X: drive**. This is your own storage space on the university network: only you can open it, and the university makes a backup of it every day. Because it is on the network, you see the same files every time you log in to the UWP, from any computer. Files that you save in other places on the UWP are not backed up. So always save your course work on your *X:* drive.
+
+It is important to keep this structure tidy. This is useful on any computer, but it is even more important when you work with R: R can only find your files when you tell it exactly where they are. A tidy folder structure makes this easy and saves you a lot of trouble later in this course. So work inside your *X:* drive and make one folder for this course.
 
 Do **not** build your folder structure inside the *Downloads* folder. Everything you download lands there automatically, so it quickly becomes messy.
 
@@ -80,10 +91,9 @@ Do **not** build your folder structure inside the *Downloads* folder. Everything
 
 Create one folder for this whole course, so everything stays in one place.
 
-1. Open your file explorer (*File Explorer* on Windows, *Finder* on Mac).
-2. Go to your *Documents* folder.
-3. If it is not there already, create a folder for your studies and name it `first_year`.
-4. Inside `first_year`, create a new folder and name it `research_methods`.
+**2a.** On the UWP, open *File Explorer* and go to your *X:* drive.
+
+**2b.** Create a new folder and name it `quantitative_research_methods`.
 :::
 
 ::: {.callout-tip title="Good names for files and folders"}
@@ -98,54 +108,21 @@ You now have a home for your course work.
 
 # Opening RStudio
 
-**R** is the engine that does the computations. **RStudio** is the user interface you use to talk to that engine comfortably. You installed both before class (see the Brightspace instructions). We always open RStudio only and **never** open R itself.
+**R** is the engine that does the computations. **RStudio** is the user interface you use to talk to R comfortably. Both are already installed on the UWP. We always open RStudio only and **never** open R itself.
+
+A large and active community of programmers and researchers keeps improving R for everyone. This is one of the main advantages of R compared with other statistical programs, such as SPSS.
 
 ::: your-turn
 ### Your turn {.unnumbered}
 
-Open the **RStudio** program (not plain "R"). We work with RStudio version [...] running R version [...].
+**3a.** On the UWP, open the **RStudio** program (not plain "R"). We work with RStudio version [...] running R version 4.6.2.
 :::
 
-::: {.callout-important title="Stuck on installation?"}
+::: {.callout-important title="Cannot find RStudio?"}
 Raise your hand right away. A teacher will help you.
 :::
 
-## The four panes
-
-RStudio's window is split into panes.
-
--   **Editor** (top-left): where you **write** and save code (empty for now).
--   **Console** (bottom-left): where R **runs** commands and shows results.
--   **Environment** (top-right): a list of everything you have **stored** (empty for now).
--   **Files / Plots / Packages / Help** (bottom-right): your file browser, graphs, installed packages, and help pages.
-
-Find the *Console*. You will see a `>` symbol. That `>` means "R is ready and waiting for you."
-
-::: {.callout-tip title="Getting the `>` back"}
-While programming, the `>` symbol is sometimes not shown. When this happens, R is waiting for the rest of an unfinished line. Click in the *Console* and press *Esc* (escape) on your keyboard to get the `>` symbol back.
-:::
-
-------------------------------------------------------------------------
-
-# Working directory
-
-RStudio needs to know where to work, for example, where to look for files and data. The first thing we do when working in RStudio is to set the **working directory**, that is the folder we are working in. Because we already made a folder for this course, we choose that one.
-
-::: your-turn
-### Your turn {.unnumbered}
-
-1. In the menu, click *Session* \> *Set Working Directory* \> *Choose Directory*.
-2. A window opens that shows your computer's file system. Navigate to the `research_methods` folder you made and select it.
-3. Click *Open*.
-:::
-
-RStudio has now set the working directory to that folder. In the *Console*, a line appears that starts with `setwd(...)` and shows the path to your folder, for example:
-
-> In the *Console* you now see:
->
-> `> setwd("path_to_your_research_methods_folder")`
-
-The exact path is different on every computer, so yours will look different from others.
+RStudio's window is split into **panes**. Right now you see three of them. In the next section you open a script. Then a fourth pane appears, and we explain all four panes.
 
 ------------------------------------------------------------------------
 
@@ -153,26 +130,14 @@ The exact path is different on every computer, so yours will look different from
 
 In this course we only work with **R scripts**, which are shown in the *Editor* pane (top left). An R script is a place where you type and save lines of code, which are then run. A script runs from top to bottom.
 
-We work with R scripts because everything you do in RStudio is lost when you close the program. Without a script, you would have to start again from scratch every time. But if you save your R script, you can open it again next time and run the lines to build your work back up.
+We work with R scripts because everything you do in RStudio is lost when you close the program. By saving the script, you save all the steps you took in R. When you want to continue your work, you simply open the script you saved and run it to get back to where you were.
 
-For this to work, keep your script tidy: only keep the lines that work and that are needed to produce your output. Remove anything you tried that did not work. This way, running the script from top to bottom always gives a clean result.
+For this to work, keep your script tidy: **only keep the lines that work and that are needed to produce your output. Remove anything you tried that did not work.** This way, running the script from top to bottom always gives a clean result.
 
-::: {.callout-note title="Example: a messy and a tidy script"}
-You do not need to understand the code yet. Just look at the **shape** of the two scripts.
+::: {.callout-note title="Example: a tidy script"}
+You do not need to understand the code yet. Just look at the **shape** of the script.
 
-A **messy script** still holds every try, including lines that gave an error:
-
-```{r}
-#| eval: false
-2 + 3
-2 +
-2 and 3
-3 x 4
-3 * 4
-3*4
-```
-
-A **tidy script** has a title, a short comment for each step, and only the lines that work.
+A **tidy script** has a title, a short **comment** for each step, and only the lines that work. A comment is a line that starts with a `#` (hash). R does not run a comment as code; it skips it. Use comments to structure the different steps in your script. Comments help you and others understand what your code does.
 
 ```{r}
 #| eval: false
@@ -195,37 +160,36 @@ This is important for **reproducibility**: you can give your tidy script to anot
 ::: your-turn
 ### Your turn {.unnumbered}
 
-1. Create a new R script: click *File* \> *New File* \> *R Script*.
-2. Save it right away: press *Ctrl* + *S* on Windows (*Cmd* + *S* on Mac), or click *File* \> *Save*.
-3. RStudio asks where to save the script. Choose your `research_methods` folder and name the file `week1.R`.
-4. Click *Save*. The name `week1.R` now appears on the tab at the top of the *Editor*.
+**4a.** Create a new R script: click *File* \> *New File* \> *R Script*.
+
+**4b.** Save it right away: press *Ctrl* + *S* on Windows (*Cmd* + *S* on Mac), or click *File* \> *Save*. RStudio asks where to save the script. Choose your `quantitative_research_methods` folder, name the file `week1.R`, and click *Save*. The name `week1.R` now appears on the tab at the top of the *Editor*.
+
+**4c.** Click in the first line of your new R script. Type a `#` and then a title for your script, for example: `# R tutorial - Week 1`.
 :::
 
-In a script, we write notes with a `#` (hash) at the start of a line. A line that starts with `#` is called a **comment**. R does not run a comment as code; it skips it. Comments help you and others understand what your code does.
+## The four panes
 
-::: your-turn
-### Your turn {.unnumbered}
+RStudio's window is now split into four panes.
 
-Click in the first line of your new R script. Type a `#` and then a title for your script, for example: `# R tutorial - Week 1`.
+-   **Editor** (top-left): where you **write** and save code (your new script).
+-   **Console** (bottom-left): where R **runs** commands and shows results.
+-   **Environment** (top-right): a list of everything you have **stored** (empty for now).
+-   **Files / Plots / Packages / Help** (bottom-right): your file browser, graphs, installed packages, and help pages.
+
+Find the *Console*. You will see a `>` symbol. That `>` means "R is ready and waiting for you."
+
+::: {.callout-tip title="Getting the `>` back"}
+While programming, R sometimes shows a `+` instead of the `>` symbol. This means R is waiting for the rest of an unfinished line. Click in the *Console* and press *Esc* (escape) on your keyboard to get the `>` symbol back. When no symbol is shown at all, R is usually still busy computing. Wait until the `>` symbol comes back.
 :::
 
 ------------------------------------------------------------------------
 
 # R as a calculator
 
-The fastest way to meet R is to use it as a calculator.
-
-::: your-turn
-### Your turn {.unnumbered}
-
-Type each line below into your R script. Press *Enter* after each one, so the lines sit underneath each other.
-:::
+The fastest way to meet R is to use it as a calculator. R uses `+` to add, `-` to subtract, `*` to multiply, and `/` to divide. Here is a first example:
 
 ```{r}
 2 + 3
-10 - 4
-6 * 7
-20 / 5
 ```
 
 To run a line, click somewhere in that line and:
@@ -235,13 +199,21 @@ To run a line, click somewhere in that line and:
 
 R runs the line and jumps to the next one.
 
+R prints the answer back. In R, to **print** means to show a result in the *Console*. It has nothing to do with a printer or paper. Ignore the `[1]` in front for now -- it just means "this is the first result."
+
 ::: your-turn
 ### Your turn {.unnumbered}
 
-Run the four calculations above, one by one.
-:::
+Type each calculation below into your R script. Press *Enter* after each one, so the lines sit underneath each other. Then run each line.
 
-R prints the answer back. Ignore the `[1]` in front for now -- it just means "this is the first result."
+**5a.** Type `2 + 3` and run it.
+
+**5b.** Subtract `4` from `10`.
+
+**5c.** Divide `211` by `5`.
+
+**5d.** Multiply `66` by `71`.
+:::
 
 R also knows powers and square roots:
 
@@ -250,27 +222,45 @@ R also knows powers and square roots:
 2 ^ 3
 
 # the square root of 9
-sqrt(9) 
+sqrt(9)
 
 ```
 
 Note that `sqrt()` is a function; you learn more about functions later.
-
-Remember: anything after a `#` is a **comment**: a note for humans that R ignores. Use comments to remind yourself what code does.
 
 ::: your-turn
 ### Your turn {.unnumbered}
 
 In your script, work out:
 
-1. `144` divided by `12`.
-2. `15` times `4`.
+**5e.** `3` to the power of `4`.
 
+**5f.** The square root of `81`.
 :::
+
+------------------------------------------------------------------------
+
+# Working directory
+
+RStudio needs to know where to work, for example, where to look for files and data. Each time you start working in RStudio, one of the first things you do is set the **working directory**, that is the folder we are working in. Because we already made a folder for this course, we choose that one.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**6a.** In the menu, click *Session* \> *Set Working Directory* \> *Choose Directory*. A window opens that shows your computer's file system. Navigate to the `quantitative_research_methods` folder you made, select it, and click *Open*.
+:::
+
+RStudio has now set the working directory to that folder. In the *Console*, a line appears that starts with `setwd(...)` and shows the path to your folder:
+
+> In the *Console* you now see:
+>
+> `> setwd("X:/quantitative_research_methods")`
+
+Because everybody works on the *X:* drive with the same folder name, your path should look exactly like this.
 
 ## Checking your working directory
 
-Earlier you set the working directory with the menu. You can check which folder it is with the function `getwd()` (**get** **w**orking **d**irectory):
+You can check which folder is your working directory with the function `getwd()` (**get** **w**orking **d**irectory):
 
 ```{r}
 #| eval: false
@@ -278,14 +268,12 @@ Earlier you set the working directory with the menu. You can check which folder 
 getwd()
 ```
 
-R prints the path of the folder, for example `"C:/Users/you/Documents/first_year/research_methods"`. Your path will look different, but it should end with `research_methods`.
+R prints the path of the folder: `"X:/quantitative_research_methods"`. Your path should look exactly the same.
 
 ::: your-turn
 ### Your turn {.unnumbered}
 
-1. Type `getwd()` in your script, with a comment above it, and run the line.
-2. Does the path end with `research_methods`?
-3. If not, set the working directory again: *Session* \> *Set Working Directory* \> *Choose Directory*.
+**6b.** Type `getwd()` in your script, with a comment above it, and run the line. Is the path `"X:/quantitative_research_methods"`? If not, set the working directory again: *Session* \> *Set Working Directory* \> *Choose Directory*.
 :::
 
 ------------------------------------------------------------------------
@@ -298,7 +286,7 @@ Re-typing numbers every time is tedious. Instead we store a value in an **object
 age <- 19
 ```
 
-Read that as: "the object `age` gets the value 19." Notice nothing was printed. The value is now stored in the environment. To see it, type the name on its own:
+Read that as: "the object `age` gets the value 19." Notice nothing was printed. The value is now stored in the environment: you can see `age` appear in the *Environment* pane (top-right). To see the value itself, type the name on its own in your script and run the line:
 
 ```{r}
 age
@@ -343,13 +331,15 @@ Age
 ```
 
 ::: {.callout-warning title="Watch out: errors"}
-In RStudio, this message appears in red. It is called an **error**: the message starts with the word `Error`. An error means R stopped: the code did not work. Here it simply means "I do not know an object called `Age`." Do not panic when you see an error: read it as a hint about what went wrong.
+In RStudio, this message appears in red. It is called an **error**: the message starts with the word `Error`. An error means R stopped: the code did not work. Here it simply means "I do not know an object called `Age`." Do not panic when you see an error: read it as a hint about what went wrong. Some error messages are not very helpful. If you cannot figure out what an error message means, you can always ask a teacher.
 :::
 
 ::: your-turn
 ### Your turn {.unnumbered}
 
-Create an object called `study_hours` and give it the value 12. Then create `study_hours_per_day` equal to `study_hours / 7` and print it.
+**7a.** Create an object called `study_hours` and give it the value 12.
+
+**7b.** Then create `study_hours_per_day` equal to `study_hours / 7`, and print it.
 :::
 
 ------------------------------------------------------------------------
@@ -391,8 +381,9 @@ To ask "is it equal?" you must use **two** equals signs `==`. A single `=` means
 
 In your script, check whether:
 
-1. `7` is greater than `3`, and
-2. `4` is equal to `5`.
+**8a.** `7` is greater than `3`, and
+
+**8b.** `4` is equal to `5`.
 
 Run each line and read the `TRUE` / `FALSE` answer.
 :::
@@ -410,7 +401,7 @@ scores
 
 `scores` now holds five values in one object.
 
-A powerful feature: when you do arithmetic on a vector, it applies to **every element at once**. You do not have to do it by hand for every value.
+A powerful feature: when you do arithmetic on a vector, it applies to **every element at once**. You do not have to do it by hand for every value. An **element** is one value in a vector. For example, `scores` has five elements, and its first element is `28`.
 
 ```{r}
 # add 10 to each score
@@ -436,10 +427,11 @@ Every value needs its own comma, and text needs quotes. `c("Sanne" "Tim")` (miss
 ::: your-turn
 ### Your turn {.unnumbered}
 
-1. Create a vector `engagement` with the values 4, 5, 3, 5, 2 (imagine these are study-engagement ratings).
-2. Then add `1` to every value at once.
-3. Multiply every value by `2`.
+**9a.** Create a vector `grades` with the values 4, 5, 7, 8, 6 (imagine these are exam grades).
 
+**9b.** Add a bonus point to every exam grade, and print the result. Do not store it in `grades`: the next exercises use the original grades.
+
+**9c.** Use a comparison operator (see section 8) on `grades` to check who passed (that is, who scored higher than 5.5).
 :::
 
 ------------------------------------------------------------------------
@@ -489,10 +481,9 @@ Combine conditions with `&` ("and") or `|` ("or"), e.g. `scores[scores > 25 & sc
 ::: your-turn
 ### Your turn {.unnumbered}
 
-1. From `scores`, print the last value using its position number.
-2. Keep only the scores below 30.
+**10a.** From `scores`, print the last value using its position number.
 
-*(Hint for 1: `scores` has 5 values.)*
+**10b.** Keep only the scores below 30.
 :::
 
 ------------------------------------------------------------------------
@@ -530,53 +521,13 @@ round(3.14159, 2)
 ::: your-turn
 ### Your turn {.unnumbered}
 
-Use the `engagement` vector you made earlier. Work out its average yourself: divide its `sum()` by its `length()`. Then compare your answer with `mean(engagement)`. You should get the same number.
-:::
+Use the `grades` vector you made earlier.
 
-------------------------------------------------------------------------
+**11a.** Use a function to determine the lowest grade.
 
-# Borrowing extra tools: packages
+**11b.** What is the average grade? Use a function to work it out.
 
-Base R already does a lot. **Packages** add extra ready-made tools written by others. There are two steps here, and people often confuse them, so read carefully:
-
--   **Install** a package: download it to your computer. You do this **once**.
--   **Load** a package with `library()`: switch it on. You do this **every session** you want to use it.
-
-::: {.callout-note title="Analogy"}
-Installing a package is like buying a new set of kitchen tools (**functions**) once and putting it in your cupboard. `library()` is taking that set out of the cupboard each time you start cooking. Buying it again every day would be silly; so is re-installing.
-:::
-
-The two lines look like this. You try them yourself in a moment:
-
-```{r}
-#| eval: false
-# download once (note: name in quotes)
-install.packages("psych")
-
-# switch on each session (no quotes here)
-library(psych)
-```
-
-::: {.callout-warning title="Watch out"}
-`install.packages()` needs the name **in quotes**; `library()` does **not**. And if you ever see `Error: there is no package called ...`, it means the package was never installed.
-:::
-
-::: {.callout-warning title="Watch out: messages during installing"}
-While a package installs, the *Console* shows many lines of text, sometimes in red. Red text is **not** always an error: R also uses red for normal messages. Only when a line starts with `Error` did something go wrong. If R asks "Do you want to install from sources...?", type `no` and press *Enter*.
-:::
-
-::: your-turn
-### Your turn {.unnumbered}
-
-Install and load the package `psych`, and use one of its functions.
-
-1. **Install** (once): type `install.packages("psych")` in your script and run it. This takes a moment and needs an internet connection. Wait until the `>` symbol is back in the *Console*.
-2. You only need to install once. So put a `#` in front of the line: `# install.packages("psych")`. Now it is a comment, and R skips it the next time you run your script.
-3. **Load** (every session): type `library(psych)` on the next line and run it.
-4. **Use** a function from the package: run `describe(scores)`. The function `describe()` gives a short summary of a vector in one line.
-5. Find the column `mean` in the output. Is it the same number as `mean(scores)`?
-
-Then answer: which of the two lines has quotes around `psych`, and which does not?
+**11c.** Optional bonus: see if you can figure out the percentage of students who passed, using what you have learned so far.
 :::
 
 ------------------------------------------------------------------------
@@ -590,7 +541,13 @@ Save often: press *Ctrl* + *S* on Windows (*Cmd* + *S* on Mac), or click *File* 
 ::: your-turn
 ### Your turn {.unnumbered}
 
-Save your script now. Check that the name on the tab is no longer red. Then open your `research_methods` folder in your file explorer and check that `week1.R` is there.
+**12a.** Save your script now. Check that the name at the top of the script is no longer red.
+
+**12b.** Then open your `quantitative_research_methods` folder in your file explorer and check that `week1.R` is there.
+
+**12c.** Read the list in the recap below and ask yourself if you understand everything in it.
+
+**12d.** Let a teacher know that you have completed the first assignment (well done!). Show your script and ask any questions that you still have.
 :::
 
 ------------------------------------------------------------------------
@@ -599,19 +556,16 @@ Save your script now. Check that the name on the tab is no longer red. Then open
 
 You started today with no programming experience. You can now:
 
+-   log in to the UWP and keep your course folder on your *X:* drive;
 -   open RStudio and find your way around the four panes;
--   set the working directory;
 -   create, write in, and save an R script;
 -   use R as a calculator and write comments;
+-   set the working directory and check it with `getwd()`;
 -   store values in objects and follow R's naming rules;
--   compare values with operators and read `TRUE` / `FALSE` answers;
+-   compare values with comparison operators and read `TRUE` / `FALSE` answers;
 -   build vectors with `c()` and do maths on all values at once;
 -   pick out values with `[ ]`, including by a condition;
--   use functions such as `mean()` and `length()`;
--   explain the difference between installing and loading a package.
--   check your working directory with `getwd()`;
--   compare values with comparison operators and read `TRUE` / `FALSE` answers;
--   install a package, load it with `library()`, and use one of its functions.
+-   use functions such as `mean()` and `length()`.
 
 A small cheat sheet to keep:
 
@@ -628,10 +582,7 @@ A small cheat sheet to keep:
 | Get the 2nd element      | `v[2]`                     |
 | Keep elements above 3    | `v[v > 3]`                 |
 | Add a comment            | `# like this`              |
-| Install a package (once) | `install.packages("name")` |
-| Load a package (session) | `library(name)`            |
-| Summary from `psych`         | `describe(v)`                           |
 
-Well done. Keep your script and your `research_methods` folder -- we build directly on them next week.
+Well done. Keep your script and your `quantitative_research_methods` folder -- we build directly on them next week.
 
 ------------------------------------------------------------------------
