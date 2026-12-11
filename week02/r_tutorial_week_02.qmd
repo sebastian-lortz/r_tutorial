@@ -355,17 +355,17 @@ Only remove a column when it really contains no information. Never remove the `i
 survey$efficacy_level <- ifelse(survey$self_efficacy >= 32, "higher", "lower")
 ```
 
-The new variable holds text: `"higher"` or `"lower"`. For categories, R has a special class: **factor** (see the section *Variable classes*). We turn a variable into a factor with the function `factor()`. Then `summary()` shows how many people are in each group:
+The new variable holds text: `"higher"` or `"lower"`. For categories, R has a special class: **factor** (see the section *Variable classes*). We turn a variable into a factor with the function `as.factor()`. Then `summary()` shows how many people are in each group:
 
 ```{r}
-survey$efficacy_level <- factor(survey$efficacy_level)
+survey$efficacy_level <- as.factor(survey$efficacy_level)
 summary(survey$efficacy_level)
 ```
 
 The same works for categories that are stored as numbers, such as `program`. We do not need to give the codes 1, 2, and 3 new names, as long as we know what each code means. So make sure you know what each code in your data stands for.
 
 ```{r}
-survey$program <- factor(survey$program)
+survey$program <- as.factor(survey$program)
 summary(survey$program)
 ```
 
@@ -374,7 +374,7 @@ summary(survey$program)
 
 **6d.** Choose a numeric variable in your data and make two groups with `ifelse()`, for example `"young"` and `"old"` from age. If your independent variable is numeric, use your independent variable. Choose a sensible cut-off value, for example the median from `summary()`.
 
-**6e.** Turn your new variable into a factor with `factor()`, and count the groups with `summary()`.
+**6e.** Turn your new variable into a factor with `as.factor()`, and count the groups with `summary()`.
 
 **6f.** Did you find variables that are stored as a number, but are really a category (exercise 5f)? Turn them into factors too, and check them with `summary()`.
 :::
@@ -547,7 +547,7 @@ A small cheat sheet to keep:
 | Make a new variable | `df$new <- df$x / 7` |
 | Remove a variable | `df$old <- NULL` |
 | Category from a rule | `ifelse(df$x >= 32, "higher", "lower")` |
-| Make a factor | `df$group <- factor(df$group)` |
+| Make a factor | `df$group <- as.factor(df$group)` |
 | Count a category | `table(df$group)` |
 | Histogram | `hist(df$x)` |
 | Boxplot by group | `boxplot(y ~ group, data = df)` |

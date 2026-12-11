@@ -499,16 +499,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>efficacy_level <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(survey<span class="sc">$</span>self_efficacy <span class="sc">&gt;=</span> <span class="dv">32</span>, <span class="st">"higher"</span>, <span class="st">"lower"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The new variable holds text: <code>"higher"</code> or <code>"lower"</code>. For categories, R has a special class: <strong>factor</strong> (see the section <em>Variable classes</em>). We turn a variable into a factor with the function <code>factor()</code>. Then <code>summary()</code> shows how many people are in each group:</p>
+<p>The new variable holds text: <code>"higher"</code> or <code>"lower"</code>. For categories, R has a special class: <strong>factor</strong> (see the section <em>Variable classes</em>). We turn a variable into a factor with the function <code>as.factor()</code>. Then <code>summary()</code> shows how many people are in each group:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>efficacy_level <span class="ot">&lt;-</span> <span class="fu">factor</span>(survey<span class="sc">$</span>efficacy_level)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>efficacy_level <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(survey<span class="sc">$</span>efficacy_level)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survey<span class="sc">$</span>efficacy_level)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; higher  lower </span></span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     16     14</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The same works for categories that are stored as numbers, such as <code>program</code>. We do not need to give the codes 1, 2, and 3 new names, as long as we know what each code means. So make sure you know what each code in your data stands for.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>program <span class="ot">&lt;-</span> <span class="fu">factor</span>(survey<span class="sc">$</span>program)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>program <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(survey<span class="sc">$</span>program)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survey<span class="sc">$</span>program)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1  2  3 </span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10  9 11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -516,7 +516,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="your-turn-9" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-9">Your turn</h3>
 <p><strong>6d.</strong> Choose a numeric variable in your data and make two groups with <code>ifelse()</code>, for example <code>"young"</code> and <code>"old"</code> from age. If your independent variable is numeric, use your independent variable. Choose a sensible cut-off value, for example the median from <code>summary()</code>.</p>
-<p><strong>6e.</strong> Turn your new variable into a factor with <code>factor()</code>, and count the groups with <code>summary()</code>.</p>
+<p><strong>6e.</strong> Turn your new variable into a factor with <code>as.factor()</code>, and count the groups with <code>summary()</code>.</p>
 <p><strong>6f.</strong> Did you find variables that are stored as a number, but are really a category (exercise 5f)? Turn them into factors too, and check them with <code>summary()</code>.</p>
 </section>
 <hr>
@@ -743,7 +743,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>Make a factor</td>
-<td><code>df$group &lt;- factor(df$group)</code></td>
+<td><code>df$group &lt;- as.factor(df$group)</code></td>
 </tr>
 <tr class="even">
 <td>Count a category</td>
