@@ -16,11 +16,10 @@ format:
 ---
 
 ```{r setup, include=FALSE}
-# This block sets defaults for the whole document. Students can ignore it.
 knitr::opts_chunk$set(
-  echo = TRUE,        # show the code
-  collapse = TRUE,    # keep code + output together
-  comment = "#>",     # output lines start with #>
+  echo = TRUE,
+  collapse = TRUE,
+  comment = "#>",
   prompt = FALSE
 )
 ```
@@ -63,7 +62,7 @@ In this course you do not work on your own computer. You work on the **Universit
 
 **1b.** Log in with your university account (your S-number and password).
 
-**1c.** Open the UWP desktop. [screenshot from UWP]
+**1c.** Open the UWP desktop.
 :::
 
 ::: {.callout-important title="Stuck on logging in?"}
@@ -115,7 +114,7 @@ A large and active community of programmers and researchers keeps improving R fo
 ::: your-turn
 ### Your turn {.unnumbered}
 
-**3a.** On the UWP, open the **RStudio** program (not plain "R"). We work with RStudio version [...] running R version 4.6.2.
+**3a.** On the UWP, open the **RStudio** program (not plain "R"). We work with the latest version of RStudio and the latest version of R.
 :::
 
 ::: {.callout-important title="Cannot find RStudio?"}
@@ -162,7 +161,7 @@ This is important for **reproducibility**: you can give your tidy script to anot
 
 **4a.** Create a new R script: click *File* \> *New File* \> *R Script*.
 
-**4b.** Save it right away: press *Ctrl* + *S* on Windows (*Cmd* + *S* on Mac), or click *File* \> *Save*. RStudio asks where to save the script. Choose your `quantitative_research_methods` folder, name the file `week1.R`, and click *Save*. The name `week1.R` now appears on the tab at the top of the *Editor*.
+**4b.** Save it right away: press *Ctrl* + *S*, or click *File* \> *Save*. RStudio asks where to save the script. Choose your `quantitative_research_methods` folder, name the file `week1.R`, and click *Save*. The name `week1.R` now appears on the tab at the top of the *Editor*.
 
 **4c.** Click in the first line of your new R script. Type a `#` and then a title for your script, for example: `# R tutorial - Week 1`.
 :::
@@ -192,10 +191,7 @@ The fastest way to meet R is to use it as a calculator. R uses `+` to add, `-` t
 2 + 3
 ```
 
-To run a line, click somewhere in that line and:
-
--   on Windows, hold *Ctrl* and press *Enter*;
--   on Mac, hold *Cmd* and press *Enter*.
+To run a line, click somewhere in that line, hold *Ctrl* and press *Enter*.
 
 R runs the line and jumps to the next one.
 
@@ -293,7 +289,7 @@ age
 ```
 
 ::: {.callout-tip title="Shortcut for the assignment arrow"}
-Press *Alt* and *-* (minus) on Windows, or *Option* and *-* on Mac. RStudio types `<-` with the spaces for you.
+Press *Alt* and *-* (minus). RStudio types `<-` with the spaces for you.
 :::
 
 Once stored, an object can be used in calculations just like the number itself:
@@ -536,7 +532,7 @@ Use the `grades` vector you made earlier.
 
 You saved your script as `week1.R` at the start. RStudio does **not** save your changes automatically. When the name on the tab at the top of the *Editor* turns red and gets a `*`, there are changes that are not saved yet.
 
-Save often: press *Ctrl* + *S* on Windows (*Cmd* + *S* on Mac), or click *File* \> *Save*.
+Save often: press *Ctrl* + *S*, or click *File* \> *Save*.
 
 ::: your-turn
 ### Your turn {.unnumbered}
@@ -571,7 +567,7 @@ A small cheat sheet to keep:
 
 | You want to...           | You write...               |
 |--------------------------|----------------------------|
-| Run a line                   | *Ctrl* + *Enter* (Mac: *Cmd* + *Enter*) |
+| Run a line                   | *Ctrl* + *Enter*                        |
 | Check the working directory  | `getwd()`                               |
 | Round a number               | `round(x, 2)`                           |
 | Store a value            | `x <- 5`                   |

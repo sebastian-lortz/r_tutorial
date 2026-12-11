@@ -39,8 +39,6 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| include: false
-# This hidden block rebuilds the cleaned Week 2 dataset so this document
-# renders on its own. Students already have this file from Week 2.
 set.seed(2026)
 n_people <- 30
 survey <- data.frame(
@@ -97,7 +95,7 @@ survey <- read.csv("class_survey_clean.csv")
 ```
 
 ::: {.callout-warning title="Watch out"}
-If you see `Error: cannot open file ...`, R cannot find the file. Check that your working directory is `quantitative_research_methods` (run `getwd()` to print it), and that `class_survey_clean.csv` really sits in that folder.
+If you see `Error: cannot open file ...`, R cannot find the file. Check that your working directory is `quantitative_research_methods` (run `getwd()` to print it), and that `class_survey_clean.csv` really sits in that folder. If you do not have the file, go back to the end of the Week 2 tutorial and save it first.
 :::
 
 ::: your-turn

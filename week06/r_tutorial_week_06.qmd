@@ -39,8 +39,6 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| include: false
-# This hidden block rebuilds the cleaned Week 2 dataset so this document
-# renders on its own. Students already have this file from Week 2.
 set.seed(2026)
 n_people <- 30
 survey <- data.frame(
@@ -57,28 +55,22 @@ write.csv(survey, "class_survey_clean.csv", row.names = FALSE)
 
 ```{r}
 #| include: false
-# This hidden block simulates the reading-support data and saves it as
-# reading_support.csv. Students download this file from Brightspace.
 set.seed(2026)
 n <- 120
 reading <- data.frame(
   id      = 1:n,
-  age     = sample(7:11, n, replace = TRUE),       # age in years
-  pretest = round(rnorm(n, mean = 50, sd = 10))    # reading score at the START of the year
+  age     = sample(7:11, n, replace = TRUE),
+  pretest = round(rnorm(n, mean = 50, sd = 10))
 )
 
-# Teachers give support mostly to children with a LOW start score
 reading$support <- ifelse(runif(n) < plogis(-(reading$pretest - 47) / 4), "support", "no support")
 
-# Reading score at the END of the year: the real effect of support is +4 points
 reading$posttest <- round(8 + 0.9 * reading$pretest + 1.5 * (reading$age - 9) +
                           4 * (reading$support == "support") + rnorm(n, sd = 5))
 
-# Some children leave the study before the end (more often weak readers)
 dropped <- runif(n) < plogis(-(reading$pretest - 38) / 4)
 reading$posttest[dropped] <- NA
 
-# Children who already receive remedial teaching at school (more often weak readers)
 reading$remedial <- ifelse(runif(n) < plogis(-(reading$pretest - 42) / 5), "yes", "no")
 
 write.csv(reading, "reading_support.csv", row.names = FALSE)
@@ -98,7 +90,7 @@ We work in three parts:
 
 Work through this page carefully, from top to bottom. Every short explanation is followed by a **Your turn** task to do yourself. Each task has its own code: the number of the section and a letter, for example 3c. Use this code when you have a question, for example "Week 6, exercise 3c".
 
-In this tutorial, you use tools that you already know from Week 4 and Week 5. For those steps, we do not show the code again: if you are stuck, look back at those weeks. In the **Your turn** tasks, `your_dv` and `your_iv` are **placeholders** for the names of your own dependent and independent variable.
+In this tutorial, you use tools that you already know from Week 4 and Week 5. For those steps, we do not show the code again: if you are stuck, look back at those weeks.
 
 General tips:
 
@@ -127,7 +119,7 @@ survey <- read.csv("class_survey_clean.csv")
 ```
 
 ::: {.callout-warning title="Watch out"}
-If you see `Error: cannot open file ...`, R cannot find the file. Check that your working directory is `quantitative_research_methods` (run `getwd()` to print it), and that `class_survey_clean.csv` really sits in that folder.
+If you see `Error: cannot open file ...`, R cannot find the file. Check that your working directory is `quantitative_research_methods` (run `getwd()` to print it), and that `class_survey_clean.csv` really sits in that folder. If you do not have the file, go back to the end of the Week 2 tutorial and save it first.
 :::
 
 ::: your-turn
@@ -327,9 +319,9 @@ There is no button in R that gives you "the truth". The statistics are **tools**
 
 **3m.** What was your answer to the main question in Step 1?
 
-**3n.** Which third variable is a confounder, and why?
+**3n.** Which third variables are confounders, and why?
 
-**3o.** How can this confounder explain the result of Step 1? Does it make the difference between the groups look bigger, smaller, or even turn it around?
+**3o.** How can these confounders explain the result of Step 1? Do they make the difference between the groups look bigger, smaller, or even turn it around?
 
 **3p.** What do you now conclude about the effect of the support, and how confident are you about this conclusion?
 :::
@@ -341,13 +333,13 @@ mean_yes <- mean(reading$posttest[reading$support == "support"], na.rm = TRUE)
 ```
 
 ::: {.callout-note title="Example: an answer with reflection"}
-"Children with reading support scored on average `r round(abs(mean_yes - mean_no), 1)` points **lower** at the end of the year than children without support. However, the groups were not comparable: teachers gave support mainly to children who already read poorly at the start. The start score was strongly related to the end score, so it is a confounder. We therefore do **not** conclude that support is harmful: the lower end scores of the supported children can be explained by their lower start scores. Because this is not an experiment, we cannot be sure about the effect of the support. Other third variables that we did not measure (for example, motivation or support at home) could also play a role."
+"Children with reading support scored on average `r round(abs(mean_yes - mean_no), 1)` points **lower** at the end of the year than children without support. However, the groups were not comparable: teachers gave support mainly to children who already read poorly at the start, and who more often already received remedial teaching. Both the start score and remedial teaching were related to the end score, so both are confounders. We therefore do **not** conclude that support is harmful: the lower end scores of the supported children can be explained by their lower start scores. Because this is not an experiment, we cannot be sure about the effect of the support. Other third variables that we did not measure (for example, motivation or support at home) could also play a role."
 :::
 
 Notice three things in this answer:
 
 1.  It reports the **raw differences**, in points on the reading test.
-2.  It names the **confounder** and explains **why** it matters (related to both the groups and the outcome).
+2.  It names the **confounders** and explains **why** they matter (related to both the groups and the outcome).
 3.  It is **careful**: it says how strong the evidence is, and which third variables could still play a role.
 
 ------------------------------------------------------------------------

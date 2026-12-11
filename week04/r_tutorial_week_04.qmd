@@ -17,9 +17,9 @@ format:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
-  echo = TRUE,        
-  collapse = TRUE,  
-  comment = "#>",    
+  echo = TRUE,
+  collapse = TRUE,
+  comment = "#>",
   prompt = FALSE
 )
 ```
@@ -39,8 +39,6 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| include: false
-# This hidden block rebuilds the cleaned Week 2 dataset so this document
-# renders on its own. Students already have this file from Week 2.
 set.seed(2026)
 n_people <- 30
 survey <- data.frame(
@@ -70,7 +68,7 @@ General tips:
 -   Read each part slowly and in order. Each step builds on the one before it.
 -   Type the code yourself instead of copying and pasting it. You learn faster this way.
 -   Errors are normal. Read the message and try again.
--   If you are stuck, ask a teacher or check the FAQ.
+-   If you are stuck, check the FAQ or ask a teacher.
 -   Save your work often.
 
 ------------------------------------------------------------------------
@@ -123,7 +121,7 @@ We use a test that takes the wobble of the sample mean (the standard error from 
 
 # The five steps of a hypothesis test
 
-Every testing (e.g., t-tests) in this tutorial follows the same five steps. Learn them once, and apply them to any test. For the t-test we do the following:
+Every test (e.g., a t-test) in this tutorial follows the same five steps. Learn them once, and apply them to any test. For the t-test we do the following:
 
 ::: {.callout-note title="The five steps"}
 1.  **Hypotheses** -- write down the null and the alternative.
@@ -180,7 +178,7 @@ hist(survey$self_efficacy,
      xlab = "self-efficacy score")
 ```
 
-We look for a roughly symmetric, single-peaked shape. It does not have to be perfect, strong skew would be a warning sign.
+We look for a roughly symmetric, single-peaked shape. It does not have to be perfect; strong skew would be a warning sign.
 
 ::: your-turn
 ### Your turn {.unnumbered}
@@ -235,13 +233,13 @@ p_value
 The function `pt()` gives the area under the t-distribution up to a value. Using `-abs(t_value)` takes the lower tail, and multiplying by 2 covers both sides.
 
 ::: {.callout-note title="By hand with a distribution table"}
-On paper, and on the exam, you do not have `pt()`. Instead you look up your `df` and your $|t|$ in a **distribution table** (in the book). The table gives a one-sided area; for a **two-sided** test you **double** it. Always check whether your table is one-sided or two-sided before you read off the p-value.
+On paper, and on the exam, you do not have `pt()`. Instead you look up your `df` and your $|t|$ in a **distribution table** (Table B in the book). The table gives a one-sided area; for a **two-sided** test you **double** it. Always check whether your table is one-sided or two-sided before you read off the p-value.
 :::
 
 ::: your-turn
 ### Your turn {.unnumbered}
 
-**4f.** Look up the two-sided p-value for your t-value in the distribution table in the book. Then check it with `pt()`, using your own `t_value` and `df`.
+**4f.** Look up the two-sided p-value for your t-value in Table B in the book. Then check it with `pt()`, using your own `t_value` and `df`.
 
 **4g.** Explain in your own words what your p-value means.
 :::
@@ -433,7 +431,7 @@ Read the output: the `t`, the `df`, the `p-value`, and the two group means. Do n
 ::: your-turn
 ### Your turn {.unnumbered}
 
-**5f.** Run the two-sample `t.test()` for your two groups: `t.test(your_dv ~ your_iv, data = survey)`. Use your data with only your two groups.
+**5f.** Keep only your two groups, as in the example: `two_groups <- survey[survey$your_iv %in% c(group_1, group_2), ]`. Replace `group_1` and `group_2` by the values of your two groups (in quotes if they are text). Then run the two-sample t-test: `t.test(your_dv ~ your_iv, data = two_groups)`.
 
 **5g.** Explain what your p-value means, and what it means for $H_0$. Write your conclusion in plain language.
 :::

@@ -199,7 +199,7 @@ window.Quarto = {
 <li>Read each part slowly and in order. Each step builds on the one before it.</li>
 <li>Type the code yourself instead of copying and pasting it. You learn faster this way.</li>
 <li>Errors are normal. Read the message and try again.</li>
-<li>If you are stuck, ask a teacher or check the FAQ.</li>
+<li>If you are stuck, check the FAQ or ask a teacher.</li>
 <li>Save your work often.</li>
 </ul>
 <hr>
@@ -265,7 +265,7 @@ window.Quarto = {
 </section>
 <section id="the-five-steps-of-a-hypothesis-test" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> The five steps of a hypothesis test</h1>
-<p>Every testing (e.g., t-tests) in this tutorial follows the same five steps. Learn them once, and apply them to any test. For the t-test we do the following:</p>
+<p>Every test (e.g., a t-test) in this tutorial follows the same five steps. Learn them once, and apply them to any test. For the t-test we do the following:</p>
 <div class="callout callout-style-default callout-note callout-titled" title="The five steps">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -344,7 +344,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>We look for a roughly symmetric, single-peaked shape. It does not have to be perfect, strong skew would be a warning sign.</p>
+<p>We look for a roughly symmetric, single-peaked shape. It does not have to be perfect; strong skew would be a warning sign.</p>
 <section id="your-turn-2" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-2">Your turn</h3>
 <p><strong>4c.</strong> Make a histogram of your dependent variable. Describe its shape in one or two sentences (symmetric or skewed? one peak or more? any outliers?).</p>
@@ -396,12 +396,12 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>On paper, and on the exam, you do not have <code>pt()</code>. Instead you look up your <code>df</code> and your <span class="math inline">\(|t|\)</span> in a <strong>distribution table</strong> (in the book). The table gives a one-sided area; for a <strong>two-sided</strong> test you <strong>double</strong> it. Always check whether your table is one-sided or two-sided before you read off the p-value.</p>
+<p>On paper, and on the exam, you do not have <code>pt()</code>. Instead you look up your <code>df</code> and your <span class="math inline">\(|t|\)</span> in a <strong>distribution table</strong> (Table B in the book). The table gives a one-sided area; for a <strong>two-sided</strong> test you <strong>double</strong> it. Always check whether your table is one-sided or two-sided before you read off the p-value.</p>
 </div>
 </div>
 <section id="your-turn-4" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-4">Your turn</h3>
-<p><strong>4f.</strong> Look up the two-sided p-value for your t-value in the distribution table in the book. Then check it with <code>pt()</code>, using your own <code>t_value</code> and <code>df</code>.</p>
+<p><strong>4f.</strong> Look up the two-sided p-value for your t-value in Table B in the book. Then check it with <code>pt()</code>, using your own <code>t_value</code> and <code>df</code>.</p>
 <p><strong>4g.</strong> Explain in your own words what your p-value means.</p>
 </section>
 </section>
@@ -629,7 +629,7 @@ window.Quarto = {
 <p>Read the output: the <code>t</code>, the <code>df</code>, the <code>p-value</code>, and the two group means. Do not stop at “p is smaller or larger than 0.05”. Ask yourself what the p-value means: if <span class="math inline">\(H_0\)</span> were true, what is the chance of a difference like ours, or a more extreme one? And what does that mean for <span class="math inline">\(H_0\)</span>?</p>
 <section id="your-turn-11" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-11">Your turn</h3>
-<p><strong>5f.</strong> Run the two-sample <code>t.test()</code> for your two groups: <code>t.test(your_dv ~ your_iv, data = survey)</code>. Use your data with only your two groups.</p>
+<p><strong>5f.</strong> Keep only your two groups, as in the example: <code>two_groups &lt;- survey[survey$your_iv %in% c(group_1, group_2), ]</code>. Replace <code>group_1</code> and <code>group_2</code> by the values of your two groups (in quotes if they are text). Then run the two-sample t-test: <code>t.test(your_dv ~ your_iv, data = two_groups)</code>.</p>
 <p><strong>5g.</strong> Explain what your p-value means, and what it means for <span class="math inline">\(H_0\)</span>. Write your conclusion in plain language.</p>
 </section>
 </section>

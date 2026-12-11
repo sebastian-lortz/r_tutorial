@@ -1,17 +1,27 @@
 # R tutorial – Research Methods, Year 1
  
-Step-by-step R tutorials (Quarto `.qmd`, html + pdf) for first-year students with no programming experience. Each week explains an idea and lets students try it in **Your turn** tasks. Students work in one folder, `research_methods`, and build on the class survey data (`class_survey.csv`).
+Step-by-step R tutorials (Quarto `.qmd`, html + pdf) for first-year students with no programming experience. Each week explains an idea and lets students try it in **Your turn** tasks. Students work on the University Workplace (UWP), in one folder, `quantitative_research_methods`, on their X: drive, and build on the class survey data (`class_survey.csv`). The explanations use an example dataset; the **Your turn** tasks use the students' own data, with the placeholders `your_iv` and `your_dv`.
  
 ## Weeks
  
 | Week | File | Topic | Main R |
 |---|---|---|---|
-| 1 | `r_tutorial_week_01.qmd` | Folders, RStudio, scripts, objects, vectors, indexing, functions, packages | `<-`, `c()`, `[ ]`, `mean()`, `library()` |
-| 2 | `r_tutorial_week_02.qmd` | Load, inspect, clean and describe the class data | `read.csv()`, `$`, `summary()`, `ifelse()`, `table()`, `hist()`, `boxplot()`, `write.csv()` |
-| 3 | `r_tutorial_week_03.qmd` | Sample vs population, sampling distribution, standard error, 95% CI by hand | `sample()`, `set.seed()`, `rnorm()`, `replicate()` |
-| 4 | `r_tutorial_week_04.qmd` | Hypothesis testing: one- and two-sample t-test, effect size, power | `t.test()`, `pt()`, `psych::cohen.d()` |
-| 5 | `r_tutorial_week_05.qmd` | Simple regression: dummy vs t-test, correlation, slope test, R², assumptions, influential cases | `lm()`, `summary()`, `confint()`, `cor.test()`, `plot(model)`, `cooks.distance()` |
-| 6 | `r_tutorial_week_06.qmd` | Threats to validity: comparable groups, confounding, subgroups, dropout, external validity | `tapply()`, `prop.table()`, `is.na()`, `na.rm = TRUE` |
+| 1 | `r_tutorial_week_01.qmd` | UWP, folders, RStudio, scripts, working directory, objects, vectors, indexing, functions | `<-`, `c()`, `[ ]`, `mean()`, `getwd()` |
+| 2 | `r_tutorial_week_02.qmd` | Load, inspect, clean and describe the class data | `read.csv()`, `$`, `summary()`, `ifelse()`, `as.factor()`, `table()`, `hist()`, `boxplot()`, `write.csv()` |
+| 3 | `r_tutorial_week_03.qmd` | Sample vs population, sampling distribution, standard error, 95% CI by hand (Table A) | `sample()`, `set.seed()`, `rnorm()`, `replicate()` |
+| 4 | `r_tutorial_week_04.qmd` | Hypothesis testing: one-sample t-test by hand, Welch two-sample t-test, raw difference, Type I/II errors, power | `t.test()`, `pt()` |
+| 5 | `r_tutorial_week_05.qmd` | Simple regression: dummy vs t-test, correlation, slope test, R², assumptions, deviating observations | `lm()`, `summary()`, `cor.test()`, `plot(model)` |
+| 6 | `r_tutorial_week_06.qmd` | Threats to validity: comparable groups, confounding, dropout (example data `reading_support.csv`, on Brightspace) | `tapply()`, `prop.table()`, `is.na()`, `na.rm = TRUE` |
+ 
+## Rendering
+ 
+Render all weeks (HTML and PDF) from the repository folder in the Terminal:
+ 
+```bash
+for f in week0*/r_tutorial_week_0*.qmd; do quarto render "$f"; done
+```
+ 
+This needs R, Quarto and, for the PDF files, TinyTeX (install once with `quarto install tinytex`). Week 6 also writes `reading_support.csv` next to its `.qmd`; upload this file to Brightspace.
  
 ## Design conventions
  
@@ -19,7 +29,7 @@ Step-by-step R tutorials (Quarto `.qmd`, html + pdf) for first-year students wit
  
 | Element | Markdown | Look (flatly) | Used for | Title |
 |---|---|---|---|---|
-| Your turn | `::: your-turn` + `### Your turn {.unnumbered}` | Teal bg `#eaf4f1`, border `#18bc9c` (custom CSS) | The task to do now; after (almost) every explanation | "Your turn" |
+| Your turn | `::: your-turn` + `### Your turn {.unnumbered}` | Teal bg `#eaf4f1`, border `#18bc9c` (custom CSS) | The task to do now; after (almost) every explanation. Each subtask has a code: section number + letter (`**5c.**`) | "Your turn" |
 | Note | `::: {.callout-note}` | Blue | Examples, analogies, concepts, checklists | "Example: …" or short concept |
 | Tip | `::: {.callout-tip}` | Green | Shortcuts, links between ideas | Short descriptive |
 | Optional | `::: {.callout-tip collapse="true"}` | Green, folded | Extra material | "Going further (optional): …" |
@@ -42,8 +52,7 @@ Step-by-step R tutorials (Quarto `.qmd`, html + pdf) for first-year students wit
 | Colour | Meaning |
 |---|---|
 | `steelblue` | Data (bars, dots, curves); first group |
-| `darkorange` | Second group (week 6) |
 | red | Cut-offs, CI edges (dashed); regression line (solid) |
-| black | True / population value |
-| grey | Background (CI hits, H0 curve, residual lines) |
+| black | Population value |
+| grey | Background (CI hits, residual lines) |
  

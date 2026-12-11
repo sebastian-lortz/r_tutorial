@@ -167,7 +167,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Your own research question</strong>: you apply the same checks to your own data.</li>
 </ol>
 <p>Work through this page carefully, from top to bottom. Every short explanation is followed by a <strong>Your turn</strong> task to do yourself. Each task has its own code: the number of the section and a letter, for example 3c. Use this code when you have a question, for example “Week 6, exercise 3c”.</p>
-<p>In this tutorial, you use tools that you already know from Week 4 and Week 5. For those steps, we do not show the code again: if you are stuck, look back at those weeks. In the <strong>Your turn</strong> tasks, <code>your_dv</code> and <code>your_iv</code> are <strong>placeholders</strong> for the names of your own dependent and independent variable.</p>
+<p>In this tutorial, you use tools that you already know from Week 4 and Week 5. For those steps, we do not show the code again: if you are stuck, look back at those weeks.</p>
 <p>General tips:</p>
 <ul>
 <li>Read each part slowly and in order. Each step builds on the one before it.</li>
@@ -203,7 +203,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If you see <code>Error: cannot open file ...</code>, R cannot find the file. Check that your working directory is <code>quantitative_research_methods</code> (run <code>getwd()</code> to print it), and that <code>class_survey_clean.csv</code> really sits in that folder.</p>
+<p>If you see <code>Error: cannot open file ...</code>, R cannot find the file. Check that your working directory is <code>quantitative_research_methods</code> (run <code>getwd()</code> to print it), and that <code>class_survey_clean.csv</code> really sits in that folder. If you do not have the file, go back to the end of the Week 2 tutorial and save it first.</p>
 </div>
 </div>
 <section id="your-turn" class="level3 unnumbered your-turn">
@@ -425,8 +425,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="your-turn-7" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-7">Your turn</h3>
 <p><strong>3m.</strong> What was your answer to the main question in Step 1?</p>
-<p><strong>3n.</strong> Which third variable is a confounder, and why?</p>
-<p><strong>3o.</strong> How can this confounder explain the result of Step 1? Does it make the difference between the groups look bigger, smaller, or even turn it around?</p>
+<p><strong>3n.</strong> Which third variables are confounders, and why?</p>
+<p><strong>3o.</strong> How can these confounders explain the result of Step 1? Do they make the difference between the groups look bigger, smaller, or even turn it around?</p>
 <p><strong>3p.</strong> What do you now conclude about the effect of the support, and how confident are you about this conclusion?</p>
 </section>
 <div class="callout callout-style-default callout-note callout-titled" title="Example: an answer with reflection">
@@ -439,13 +439,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>“Children with reading support scored on average 4.5 points <strong>lower</strong> at the end of the year than children without support. However, the groups were not comparable: teachers gave support mainly to children who already read poorly at the start. The start score was strongly related to the end score, so it is a confounder. We therefore do <strong>not</strong> conclude that support is harmful: the lower end scores of the supported children can be explained by their lower start scores. Because this is not an experiment, we cannot be sure about the effect of the support. Other third variables that we did not measure (for example, motivation or support at home) could also play a role.”</p>
+<p>“Children with reading support scored on average 4.5 points <strong>lower</strong> at the end of the year than children without support. However, the groups were not comparable: teachers gave support mainly to children who already read poorly at the start, and who more often already received remedial teaching. Both the start score and remedial teaching were related to the end score, so both are confounders. We therefore do <strong>not</strong> conclude that support is harmful: the lower end scores of the supported children can be explained by their lower start scores. Because this is not an experiment, we cannot be sure about the effect of the support. Other third variables that we did not measure (for example, motivation or support at home) could also play a role.”</p>
 </div>
 </div>
 <p>Notice three things in this answer:</p>
 <ol type="1">
 <li>It reports the <strong>raw differences</strong>, in points on the reading test.</li>
-<li>It names the <strong>confounder</strong> and explains <strong>why</strong> it matters (related to both the groups and the outcome).</li>
+<li>It names the <strong>confounders</strong> and explains <strong>why</strong> they matter (related to both the groups and the outcome).</li>
 <li>It is <strong>careful</strong>: it says how strong the evidence is, and which third variables could still play a role.</li>
 </ol>
 <hr>

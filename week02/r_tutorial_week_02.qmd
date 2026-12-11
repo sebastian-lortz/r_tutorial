@@ -17,9 +17,9 @@ format:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
-  echo = TRUE,        
-  collapse = TRUE,  
-  comment = "#>",    
+  echo = TRUE,
+  collapse = TRUE,
+  comment = "#>",
   prompt = FALSE
 )
 ```
@@ -60,13 +60,13 @@ General tips:
 Based on last week's tutorial, we **always** start with the following **start workflow**:
 
 1.  Log in to the **UWP** at [uwp.rug.nl](https://uwp.rug.nl) and open the UWP desktop.
-2.  Open **RStudio**: click on RStudio application.
+2.  Open **RStudio**: click on the RStudio application.
 3.  Set the **working directory**: click *Session* \> *Set Working Directory* \> *Choose Directory*, and choose your `quantitative_research_methods` folder.
 4.  Open a **new script**: click *File* \> *New File* \> *R Script*. Or, open an **existing script**: click *File* \> *Open File* \> and navigate to the file.
 5.  On the first line, write a comment with the title, for example: `# R tutorial - Week 2`.
 6.  Save the script as `week2.R` in your `quantitative_research_methods` folder.
 
-Today we work in a **new script**. However, often we need to pick-up previous work and open an existing script.
+Today we work in a **new script**. However, often we need to pick up previous work and open an existing script.
 
 ::: your-turn
 ### Your turn {.unnumbered}
@@ -395,7 +395,7 @@ table(survey$program)
 
 ## Numbers in short: mean, median, and sd
 
-For numbers, the average (`mean()`), the median (`median()`), and the standard deviation (`sd()`) give a summary of the center and spread.
+For numbers, the average (`mean()`), the median (`median()`), and the standard deviation (`sd()`) give a summary of the centre and spread.
 
 ```{r}
 mean(survey$self_efficacy)     # average self-efficacy

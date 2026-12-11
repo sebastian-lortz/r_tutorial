@@ -39,8 +39,6 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| include: false
-# This hidden block rebuilds the cleaned Week 2 dataset so this document
-# renders on its own. Students already have this file from Week 2.
 set.seed(2026)
 n_people <- 30
 survey <- data.frame(
@@ -115,7 +113,7 @@ mean(survey$self_efficacy)   # point estimate of the population mean of self-eff
 
 Given a randomly selected sample, this one number is our best guess for the mean self-efficacy of the whole population, based only on the information we collected in our class.
 
-Choosing your population is not a technical step; it is a thinking step. It depends on who you assessed and thus, if your sample generalises to a particular population.
+Choosing your population is not a technical step; it is a thinking step. It depends on who you assessed, and so on whether your sample can generalise to a particular population.
 
 ::: your-turn
 ### Your turn {.unnumbered}
@@ -224,8 +222,8 @@ abline(v = pop_mean, col = "black", lwd = 2)   # the population mean
 
 This picture, the histogram of many sample means, **is** the sampling distribution. Three things are worth noticing:
 
-1.  It is **centered on the population mean** (the black line at 32). Most random samples give a mean near the population mean.
-2.  It follows a **normal distribution**: means near the center are common, means far away are rare.
+1.  It is **centred on the population mean** (the black line at 32). Most random samples give a mean near the population mean.
+2.  It follows a **normal distribution**: means near the centre are common, means far away are rare.
 3.  Its **spread** has a special name: the **standard error**. The standard error is simply how wide the sampling distribution is.
 
 We can check point 3. The standard error (the spread of our 1000 means) should be close to the population standard deviation divided by the square root of the sample size:
@@ -272,7 +270,7 @@ The confidence interval is one of the **most difficult ideas** in this whole cou
 
 We build the interval from the sampling distribution you just saw. Imagine we could take not 1000, but infinitely many samples. The histogram of their means would then become a smooth curve: a **normal distribution**. The picture below shows this curve on top of the histogram from the previous section.
 
-A useful property of the normal distribution is that **95%** of all values lie within **1.96 standard errors** of the center. So 95% of all sample means lie within 1.96 standard errors of the population mean. The shaded area shows this middle 95%:
+A useful property of the normal distribution is that **95%** of all values lie within **1.96 standard errors** of the centre. So 95% of all sample means lie within 1.96 standard errors of the population mean. The shaded area shows this middle 95%:
 
 ```{r}
 #| echo: false
@@ -291,7 +289,7 @@ abline(v = pop_mean + c(-1.96, 1.96) * se_sim, col = "red", lwd = 2, lty = 2)
 abline(v = pop_mean, col = "black", lwd = 2)
 ```
 
-The two red dashed lines sit exactly **1.96 standard errors** from the center. Everything between them is the middle **95%**. This is where the number 1.96 comes from: it is a property of the normal distribution.
+The two red dashed lines sit exactly **1.96 standard errors** from the centre. Everything between them is the middle **95%**. This is where the number 1.96 comes from: it is a property of the normal distribution.
 
 In real research we have only **one** sample, so we cannot draw this picture. But we can **estimate** the standard error from our single sample: the standard deviation divided by the square root of the number of people (`sd / sqrt(n)`).
 
