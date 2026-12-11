@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sebastian A. J. Lortz">
+<meta name="dcterms.date" content="2026-12-11">
+
+<title>r_tutorial_week_06</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="r_tutorial_week_06_files/libs/clipboard/clipboard.min.js"></script>
+<script src="r_tutorial_week_06_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="r_tutorial_week_06_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="r_tutorial_week_06_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="r_tutorial_week_06_files/libs/quarto-html/popper.min.js"></script>
+<script src="r_tutorial_week_06_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="r_tutorial_week_06_files/libs/quarto-html/anchor.min.js"></script>
+<link href="r_tutorial_week_06_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="r_tutorial_week_06_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="r_tutorial_week_06_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="r_tutorial_week_06_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="r_tutorial_week_06_files/libs/bootstrap/bootstrap-82a8e0681529fff444bbc39736ff6b3a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#how-to-use-this-tutorial" id="toc-how-to-use-this-tutorial" class="nav-link active" data-scroll-target="#how-to-use-this-tutorial">How to use this tutorial</a></li>
+  <li><a href="#start-workflow" id="toc-start-workflow" class="nav-link" data-scroll-target="#start-workflow"><span class="header-section-number">1</span> Start workflow</a></li>
+  <li><a href="#validity-a-short-refresher" id="toc-validity-a-short-refresher" class="nav-link" data-scroll-target="#validity-a-short-refresher"><span class="header-section-number">2</span> Validity: a short refresher</a>
+  <ul class="collapse">
+  <li><a href="#internal-and-external-validity" id="toc-internal-and-external-validity" class="nav-link" data-scroll-target="#internal-and-external-validity"><span class="header-section-number">2.1</span> Internal and external validity</a></li>
+  <li><a href="#designs-and-comparable-groups" id="toc-designs-and-comparable-groups" class="nav-link" data-scroll-target="#designs-and-comparable-groups"><span class="header-section-number">2.2</span> Designs and comparable groups</a></li>
+  <li><a href="#third-variables-and-confounding" id="toc-third-variables-and-confounding" class="nav-link" data-scroll-target="#third-variables-and-confounding"><span class="header-section-number">2.3</span> Third variables and confounding</a></li>
+  </ul></li>
+  <li><a href="#part-1-an-example-does-reading-support-help" id="toc-part-1-an-example-does-reading-support-help" class="nav-link" data-scroll-target="#part-1-an-example-does-reading-support-help"><span class="header-section-number">3</span> Part 1 – An example: does reading support help?</a>
+  <ul class="collapse">
+  <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data"><span class="header-section-number">3.1</span> The data</a></li>
+  <li><a href="#missing-values-na" id="toc-missing-values-na" class="nav-link" data-scroll-target="#missing-values-na"><span class="header-section-number">3.2</span> Missing values: <code>NA</code></a></li>
+  <li><a href="#step-1-of-the-checklist-the-main-question" id="toc-step-1-of-the-checklist-the-main-question" class="nav-link" data-scroll-target="#step-1-of-the-checklist-the-main-question"><span class="header-section-number">3.3</span> Step 1 of the checklist – The main question</a></li>
+  <li><a href="#step-2-of-the-checklist-are-the-groups-comparable" id="toc-step-2-of-the-checklist-are-the-groups-comparable" class="nav-link" data-scroll-target="#step-2-of-the-checklist-are-the-groups-comparable"><span class="header-section-number">3.4</span> Step 2 of the checklist – Are the groups comparable?</a></li>
+  <li><a href="#step-3-of-the-checklist-is-the-third-variable-related-to-the-outcome" id="toc-step-3-of-the-checklist-is-the-third-variable-related-to-the-outcome" class="nav-link" data-scroll-target="#step-3-of-the-checklist-is-the-third-variable-related-to-the-outcome"><span class="header-section-number">3.5</span> Step 3 of the checklist – Is the third variable related to the outcome?</a></li>
+  <li><a href="#step-4-of-the-checklist-answer-and-reflect" id="toc-step-4-of-the-checklist-answer-and-reflect" class="nav-link" data-scroll-target="#step-4-of-the-checklist-answer-and-reflect"><span class="header-section-number">3.6</span> Step 4 of the checklist – Answer and reflect</a></li>
+  </ul></li>
+  <li><a href="#part-2-dropout-who-left-the-study" id="toc-part-2-dropout-who-left-the-study" class="nav-link" data-scroll-target="#part-2-dropout-who-left-the-study"><span class="header-section-number">4</span> Part 2 – Dropout: who left the study?</a>
+  <ul class="collapse">
+  <li><a href="#how-many-children-left-and-from-which-group" id="toc-how-many-children-left-and-from-which-group" class="nav-link" data-scroll-target="#how-many-children-left-and-from-which-group"><span class="header-section-number">4.1</span> How many children left, and from which group?</a></li>
+  <li><a href="#are-the-dropouts-different" id="toc-are-the-dropouts-different" class="nav-link" data-scroll-target="#are-the-dropouts-different"><span class="header-section-number">4.2</span> Are the dropouts different?</a></li>
+  <li><a href="#why-does-this-matter" id="toc-why-does-this-matter" class="nav-link" data-scroll-target="#why-does-this-matter"><span class="header-section-number">4.3</span> Why does this matter?</a></li>
+  </ul></li>
+  <li><a href="#part-3-your-own-research-question" id="toc-part-3-your-own-research-question" class="nav-link" data-scroll-target="#part-3-your-own-research-question"><span class="header-section-number">5</span> Part 3 – Your own research question</a></li>
+  <li><a href="#recap-what-you-can-now-do" id="toc-recap-what-you-can-now-do" class="nav-link" data-scroll-target="#recap-what-you-can-now-do"><span class="header-section-number">6</span> Recap: what you can now do</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="r_tutorial_week_06.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">r_tutorial_week_06</h1>
+<p class="subtitle lead">Werkcollege 6</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sebastian A. J. Lortz </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">11 December 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+.your-turn {
+  background-color: #eaf4f1;
+  border-left: 5px solid #18bc9c;
+  padding: 0.6em 1em 0.6em 1em;
+  margin: 1em 0 1em 0;
+  border-radius: 4px;
+}
+.your-turn h3 { margin-top: 0; }
+</style>
+<section id="how-to-use-this-tutorial" class="level1 unnumbered">
+<h1 class="unnumbered">How to use this tutorial</h1>
+<p>Welcome back! In Week 4 and Week 5 you learned to <strong>test</strong> differences and linear relations: with a t-test, and with simple regression.</p>
+<p>This week we ask a more critical question: <strong>how valuable are our conclusions?</strong> Suppose two groups differ. Is the difference really caused by the thing we are interested in, or by <strong>something else</strong>? How confident can we be about a causal relationship? This is the question of <strong>internal validity</strong>. Correlational studies, such as ours, are especially vulnerable to threats to validity. In the lecture you met the threats to validity. Today you learn how to <strong>check</strong> some of them in R.</p>
+<p>We work in three parts:</p>
+<ol type="1">
+<li><strong>An example</strong>: reading support for children. We use a simulated dataset, where we know the real effect, to see how a third variable can fool us.</li>
+<li><strong>Dropout</strong>: who left the study, and does it matter?</li>
+<li><strong>Your own research question</strong>: you apply the same checks to your own data.</li>
+</ol>
+<p>Work through this page carefully, from top to bottom. Every short explanation is followed by a <strong>Your turn</strong> task to do yourself. Each task has its own code: the number of the section and a letter, for example 3c. Use this code when you have a question, for example “Week 6, exercise 3c”.</p>
+<p>In this tutorial, you use tools that you already know from Week 4 and Week 5. For those steps, we do not show the code again: if you are stuck, look back at those weeks. In the <strong>Your turn</strong> tasks, <code>your_dv</code> and <code>your_iv</code> are <strong>placeholders</strong> for the names of your own dependent and independent variable.</p>
+<p>General tips:</p>
+<ul>
+<li>Read each part slowly and in order. Each step builds on the one before it.</li>
+<li>Type the code yourself instead of copying and pasting it. You learn faster this way.</li>
+<li>Errors are normal. Read the message and try again.</li>
+<li>If you are stuck, check the FAQ or ask a teacher.</li>
+<li>Save your work often.</li>
+</ul>
+<hr>
+</section>
+<section id="start-workflow" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Start workflow</h1>
+<p>We begin, as always, with the <strong>start workflow</strong>:</p>
+<ol type="1">
+<li>Log in to the <strong>UWP</strong> at <a href="https://uwp.rug.nl">uwp.rug.nl</a> and open the UWP desktop.</li>
+<li>Open <strong>RStudio</strong>: click on the RStudio application.</li>
+<li>Set the <strong>working directory</strong>: click <em>Session</em> &gt; <em>Set Working Directory</em> &gt; <em>Choose Directory</em>, and choose your <code>quantitative_research_methods</code> folder.</li>
+<li>Open a <strong>new script</strong>: click <em>File</em> &gt; <em>New File</em> &gt; <em>R Script</em>.</li>
+<li>On the first line, write a comment with the title, for example: <code># R tutorial - Week 6</code>.</li>
+<li>Save the script as <code>week6.R</code> in your <code>quantitative_research_methods</code> folder.</li>
+<li>Load your cleaned data from Week 2 into an object called <code>survey</code>:</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>survey <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"class_survey_clean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Watch out">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Watch out
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you see <code>Error: cannot open file ...</code>, R cannot find the file. Check that your working directory is <code>quantitative_research_methods</code> (run <code>getwd()</code> to print it), and that <code>class_survey_clean.csv</code> really sits in that folder.</p>
+</div>
+</div>
+<section id="your-turn" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn">Your turn</h3>
+<p><strong>1a.</strong> Complete the <strong>start workflow</strong> and load <code>survey</code>. Check that <code>survey</code> appears in the <strong>Environment</strong> pane (top-right).</p>
+</section>
+<hr>
+</section>
+<section id="validity-a-short-refresher" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Validity: a short refresher</h1>
+<section id="internal-and-external-validity" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="internal-and-external-validity"><span class="header-section-number">2.1</span> Internal and external validity</h2>
+<ul>
+<li><strong>Internal validity</strong>: is the difference (or relation) we found really caused by the variable we study, and not by something else?</li>
+<li><strong>External validity</strong>: do our results also hold for other people, places, and times, outside our own sample?</li>
+</ul>
+</section>
+<section id="designs-and-comparable-groups" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="designs-and-comparable-groups"><span class="header-section-number">2.2</span> Designs and comparable groups</h2>
+<p>The design of a study decides how well it protects internal validity.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>How are the groups formed?</th>
+<th>Are the groups comparable?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Experiment</strong> with random assignment</td>
+<td>By chance (for example, a coin flip)</td>
+<td>Yes, on average: chance spreads all other differences evenly over the groups</td>
+</tr>
+<tr class="even">
+<td><strong>Quasi-experiment</strong></td>
+<td>The groups already exist (for example, two schools)</td>
+<td>Not automatically: you have to check</td>
+</tr>
+<tr class="odd">
+<td><strong>Correlational study</strong></td>
+<td>People are only measured, nothing is assigned</td>
+<td>Not automatically: you have to check</td>
+</tr>
+</tbody>
+</table>
+<p>In pedagogical and educational sciences, random assignment is often not possible or not ethical: you cannot refuse help to a child who needs it. So we often work with groups that <strong>already exist</strong>. Then we must check whether the groups are <strong>comparable</strong>.</p>
+</section>
+<section id="third-variables-and-confounding" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="third-variables-and-confounding"><span class="header-section-number">2.3</span> Third variables and confounding</h2>
+<p>A <strong>third variable</strong> is a variable that is not the independent variable (x) or the dependent variable (y), but may still play a role. When a third variable is the real reason for a difference, we call it a <strong>confounder</strong>, and the problem <strong>confounding</strong>. In the lecture this was linked to the threat of <strong>subject characteristics</strong>: the groups differ in some characteristic of the people themselves (age, ability, motivation, …).</p>
+<p>A third variable can only confound your result when it is related to <strong>both</strong>:</p>
+<ol type="1">
+<li>the <strong>groups</strong> (or x): the groups differ on the third variable, <strong>and</strong></li>
+<li>the <strong>outcome</strong> (y): the third variable is related to the outcome.</li>
+</ol>
+<p>If only one of the two is true, the third variable cannot explain your result. This gives us a <strong>checklist</strong> that we use for the rest of this tutorial.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="The confounding checklist">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The confounding checklist
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Main question</strong> – look at and test the relation between the groups (x) and the outcome (y).</li>
+<li><strong>Comparable groups?</strong> – do the groups differ on a third variable?</li>
+<li><strong>Related to the outcome?</strong> – is the third variable related to the outcome?</li>
+<li><strong>Answer and reflect</strong> – answer the research question, and say how confident you are about the answer.</li>
+</ol>
+</div>
+</div>
+<section id="your-turn-1" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-1">Your turn</h3>
+<p>Think of your own research question.</p>
+<p><strong>2a.</strong> Which <strong>design</strong> does it use: experiment, quasi-experiment, or correlational?</p>
+<p><strong>2b.</strong> Write down <strong>two possible third variables</strong> that could confound your result, and explain in one sentence each why they could be related to both x and y.</p>
+</section>
+<hr>
+</section>
+</section>
+<section id="part-1-an-example-does-reading-support-help" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Part 1 – An example: does reading support help?</h1>
+<section id="the-data" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="the-data"><span class="header-section-number">3.1</span> The data</h2>
+<p>A municipality offers extra <strong>reading support</strong> to children in primary school. Teachers decide which children get the support. At the start and at the end of the year, all children take a reading test. The question is: <em>do children with support read better at the end of the year?</em></p>
+<p>This is <strong>not</strong> an experiment: the teachers chose who got support. So the groups may not be comparable.</p>
+<p>We <strong>simulated</strong> this dataset, so we know the real effect of the support. We tell you later what it is. The data are in the file <code>reading_support.csv</code> on <strong>Brightspace</strong>. We load it into an object called <code>reading</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>reading <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"reading_support.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(reading)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   id age pretest    support posttest remedial</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  1  11      38    support       53      yes</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  2   7      47    support       55       no</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  3   7      49    support       50       no</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  4  11      37    support       47      yes</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  5   9      56 no support       55       no</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  6  10      58 no support       54       no</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The variables are:</p>
+<ul>
+<li><code>support</code>: did the child get reading support (<code>"support"</code> or <code>"no support"</code>)? This is our <strong>independent variable</strong> (the groups).</li>
+<li><code>posttest</code>: reading score at the end of the year. This is our <strong>dependent variable</strong> (the outcome).</li>
+<li><code>pretest</code>: reading score at the start of the year, <strong>before</strong> the support. A possible <strong>third variable</strong>.</li>
+<li><code>age</code>: age in years. Another possible <strong>third variable</strong>.</li>
+<li><code>remedial</code>: does the child already receive remedial teaching at school (<code>"yes"</code> or <code>"no"</code>)? Another possible <strong>third variable</strong>.</li>
+</ul>
+</section>
+<section id="missing-values-na" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="missing-values-na"><span class="header-section-number">3.2</span> Missing values: <code>NA</code></h2>
+<p>Some children have <code>NA</code> for <code>posttest</code>. You met <code>NA</code> in Week 2: it means “not available”. These children <strong>left the study</strong> before the end-of-year test. We look at them in Part 2. Remember: many functions give <code>NA</code> as the answer when there is even one <code>NA</code> in the data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(reading<span class="sc">$</span>posttest)                  <span class="co"># NA, because some values are missing</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NA</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(reading<span class="sc">$</span>posttest, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)    <span class="co"># na.rm = TRUE: remove the NAs first</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 55.50962</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The argument <code>na.rm = TRUE</code> means “<strong>r</strong>e<strong>m</strong>ove the <strong>NA</strong>s before you compute”. <code>t.test()</code> and <code>lm()</code> remove rows with <code>NA</code> automatically.</p>
+<section id="your-turn-2" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-2">Your turn</h3>
+<p><strong>3a.</strong> Download <code>reading_support.csv</code> from Brightspace, move it into your <code>quantitative_research_methods</code> folder, and load it into an object called <code>reading</code>.</p>
+<p><strong>3b.</strong> Use <code>table()</code> to count how many children got support. Compute the mean <code>pretest</code> and the mean <code>posttest</code> of all children (remember <code>na.rm = TRUE</code> for <code>posttest</code>).</p>
+<p><strong>3c.</strong> Why is <code>support</code> the independent variable, and <code>posttest</code> the dependent variable? Explain in one or two sentences.</p>
+</section>
+</section>
+<section id="step-1-of-the-checklist-the-main-question" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="step-1-of-the-checklist-the-main-question"><span class="header-section-number">3.3</span> Step 1 of the checklist – The main question</h2>
+<p>We look at the main question first, as we would without thinking about validity. You already know how to do this from Week 4: a boxplot, the group means, and a t-test.</p>
+<section id="your-turn-3" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-3">Your turn</h3>
+<p><strong>3d.</strong> Make a boxplot of <code>posttest</code> by <code>support</code>, compute the two group means and the raw difference, and run the t-test. If you are stuck, look back at Week 4.</p>
+<p><strong>3e.</strong> What would you conclude about the effect of the support, if you did not think about validity?</p>
+</section>
+<p>You probably found that the children <strong>with</strong> support score <strong>lower</strong> at the end of the year than the children without support. A quick conclusion would be: “reading support makes children read worse.” But we simulated these data, so we know the real effect: support <strong>helps</strong>, by 4 points. What went wrong?</p>
+<section id="your-turn-4" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-4">Your turn</h3>
+<p><strong>3f.</strong> Before you read on: can you think of a reason why the supported children score lower, even though support helps?</p>
+</section>
+</section>
+<section id="step-2-of-the-checklist-are-the-groups-comparable" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="step-2-of-the-checklist-are-the-groups-comparable"><span class="header-section-number">3.4</span> Step 2 of the checklist – Are the groups comparable?</h2>
+<p>Teachers gave support to children who <strong>needed</strong> it. So maybe the two groups were already different <strong>before</strong> the support started. We check this on our three third variables.</p>
+<section id="a-numeric-third-variable-boxplot-and-means" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="a-numeric-third-variable-boxplot-and-means"><span class="header-section-number">3.4.1</span> A numeric third variable: boxplot and means</h3>
+<p>For a numeric third variable, such as <code>pretest</code> or <code>age</code>, we compare the groups with a boxplot and the group means, exactly as for an outcome. The function <code>tapply()</code> is a short way to compute something <strong>per group</strong>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(reading<span class="sc">$</span>pretest, reading<span class="sc">$</span>support, mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Read it as: “take <code>pretest</code>, split it by <code>support</code>, and compute the <code>mean</code> for each group”.</p>
+</section>
+<section id="a-categorical-third-variable-cross-tables" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="a-categorical-third-variable-cross-tables"><span class="header-section-number">3.4.2</span> A categorical third variable: cross tables</h3>
+<p>When the third variable is a <strong>category</strong>, such as <code>remedial</code>, we compare the groups with a <strong>cross table</strong> (in Dutch: <em>kruistabel</em>). A cross table counts how often each <strong>combination</strong> of two categories appears. You make it with <code>table()</code>, now with <strong>two</strong> variables inside:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(reading<span class="sc">$</span>support, reading<span class="sc">$</span>remedial)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             </span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              no yes</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   no support 71   6</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   support    22  21</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The first variable gives the <strong>rows</strong>, the second the <strong>columns</strong>. Each cell counts the children with that combination, for example “support <strong>and</strong> remedial teaching”.</p>
+<p>Counts are hard to compare when the groups have different sizes. So we turn them into <strong>proportions</strong> per row with <code>prop.table()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cross <span class="ot">&lt;-</span> <span class="fu">table</span>(reading<span class="sc">$</span>support, reading<span class="sc">$</span>remedial)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">prop.table</span>(cross, <span class="at">margin =</span> <span class="dv">1</span>), <span class="dv">2</span>)   <span class="co"># margin = 1: each ROW adds up to 1</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;             </span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                no  yes</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   no support 0.92 0.08</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   support    0.51 0.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>margin = 1</code> means: compute the proportions <strong>within each row</strong>. Now each row adds up to 1 (100%), and we can compare the rows directly. For example, the row <code>support</code> shows: of the children <strong>with</strong> support, 49% already received remedial teaching, and 51% did not. If the groups were comparable, the two rows would look about the same.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Watch out: margin = 1 or margin = 2?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Watch out: margin = 1 or margin = 2?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>margin = 1</code> makes each <strong>row</strong> add up to 1; <code>margin = 2</code> makes each <strong>column</strong> add up to 1. Choose the margin so that you compare <strong>your groups</strong>. Put your groups in the rows and use <code>margin = 1</code>, then you always read the table the same way.</p>
+</div>
+</div>
+</section>
+<section id="your-turn-5" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-5">Your turn</h3>
+<p><strong>3g.</strong> Compare the two support groups on <code>pretest</code> and on <code>age</code>, with a boxplot and <code>tapply()</code>.</p>
+<p><strong>3h.</strong> Make the cross table of <code>support</code> by <code>remedial</code>, and the row proportions with <code>prop.table()</code>. Interpret the row of the children <strong>without</strong> support, in the same way as the example above.</p>
+<p><strong>3i.</strong> Answer the core question of this step: are the groups comparable on each third variable? Write one sentence per third variable.</p>
+</section>
+</section>
+<section id="step-3-of-the-checklist-is-the-third-variable-related-to-the-outcome" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="step-3-of-the-checklist-is-the-third-variable-related-to-the-outcome"><span class="header-section-number">3.5</span> Step 3 of the checklist – Is the third variable related to the outcome?</h2>
+<p>A difference between the groups on a third variable is only a problem when this third variable is also related to the outcome. You already know how to check this:</p>
+<ul>
+<li>for a <strong>numeric</strong> third variable: a scatterplot and a regression (Week 5);</li>
+<li>for a <strong>categorical</strong> third variable: a boxplot and a t-test (Week 4).</li>
+</ul>
+<p>A third variable that is related to <strong>both</strong> the groups (Step 2) <strong>and</strong> the outcome (Step 3) is a <strong>confounder</strong>.</p>
+<section id="your-turn-6" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-6">Your turn</h3>
+<p><strong>3j.</strong> Check whether <code>pretest</code> and <code>age</code> are related to <code>posttest</code>, with a scatterplot and a regression.</p>
+<p><strong>3k.</strong> Check whether <code>remedial</code> is related to <code>posttest</code>, with a boxplot and a t-test.</p>
+<p><strong>3l.</strong> Combine your answers from Step 2 and Step 3: which third variables are confounders? Explain why or why not for each one.</p>
+</section>
+</section>
+<section id="step-4-of-the-checklist-answer-and-reflect" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="step-4-of-the-checklist-answer-and-reflect"><span class="header-section-number">3.6</span> Step 4 of the checklist – Answer and reflect</h2>
+<p>There is no button in R that gives you “the truth”. The statistics are <strong>tools</strong>; you have to <strong>interpret</strong> them in context. Results are not objective just because they are numbers: they depend on the choices that the researcher makes in the analysis. A good answer combines the main result with what you learned from the checks.</p>
+<section id="your-turn-7" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-7">Your turn</h3>
+<p><strong>3m.</strong> What was your answer to the main question in Step 1?</p>
+<p><strong>3n.</strong> Which third variable is a confounder, and why?</p>
+<p><strong>3o.</strong> How can this confounder explain the result of Step 1? Does it make the difference between the groups look bigger, smaller, or even turn it around?</p>
+<p><strong>3p.</strong> What do you now conclude about the effect of the support, and how confident are you about this conclusion?</p>
+</section>
+<div class="callout callout-style-default callout-note callout-titled" title="Example: an answer with reflection">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example: an answer with reflection
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>“Children with reading support scored on average 4.5 points <strong>lower</strong> at the end of the year than children without support. However, the groups were not comparable: teachers gave support mainly to children who already read poorly at the start. The start score was strongly related to the end score, so it is a confounder. We therefore do <strong>not</strong> conclude that support is harmful: the lower end scores of the supported children can be explained by their lower start scores. Because this is not an experiment, we cannot be sure about the effect of the support. Other third variables that we did not measure (for example, motivation or support at home) could also play a role.”</p>
+</div>
+</div>
+<p>Notice three things in this answer:</p>
+<ol type="1">
+<li>It reports the <strong>raw differences</strong>, in points on the reading test.</li>
+<li>It names the <strong>confounder</strong> and explains <strong>why</strong> it matters (related to both the groups and the outcome).</li>
+<li>It is <strong>careful</strong>: it says how strong the evidence is, and which third variables could still play a role.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="part-2-dropout-who-left-the-study" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Part 2 – Dropout: who left the study?</h1>
+<p>In the lecture you met <strong>mortality</strong> (also called <strong>dropout</strong> or <strong>attrition</strong>): people leave a study before it ends. Dropout is a threat to internal <strong>and</strong> external validity when the people who leave are <strong>different</strong> from the people who stay. Ideally, dropout is random: it is not related to important characteristics of the participants. But dropout can also be linked to such characteristics.</p>
+<section id="how-many-children-left-and-from-which-group" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="how-many-children-left-and-from-which-group"><span class="header-section-number">4.1</span> How many children left, and from which group?</h2>
+<p>The function <code>is.na()</code> gives <code>TRUE</code> for every missing value. So we can count the missing end scores:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="fu">is.na</span>(reading<span class="sc">$</span>posttest))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; FALSE  TRUE </span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   104    16</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>We can look more explicitly at who stayed and who left by making a new variable that describes whether each child <strong>finished</strong> the study or <strong>stopped</strong>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>reading<span class="sc">$</span>study_status <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(reading<span class="sc">$</span>posttest), <span class="st">"stopped"</span>, <span class="st">"finished"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This is just another categorical variable, like <code>support</code> or <code>remedial</code>. So we can compare the support groups on it with a cross table:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cross_drop <span class="ot">&lt;-</span> <span class="fu">table</span>(reading<span class="sc">$</span>support, reading<span class="sc">$</span>study_status)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cross_drop</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">prop.table</span>(cross_drop, <span class="at">margin =</span> <span class="dv">1</span>), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="are-the-dropouts-different" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="are-the-dropouts-different"><span class="header-section-number">4.2</span> Are the dropouts different?</h2>
+<p>The useful thing about a <strong>pretest</strong> is that we have it for <strong>everybody</strong>, also for the children who left. So we can compare the children who stopped with the children who finished. Just like for any other categorical variable, we use boxplots, <code>tapply()</code>, and t-tests for numeric characteristics, and cross tables for categorical characteristics.</p>
+<section id="your-turn-8" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-8">Your turn</h3>
+<p><strong>4a.</strong> Make the variable <code>study_status</code>, the cross table with <code>support</code>, and the row proportions. Interpret the numbers, for example: what share of the children with support stopped? And of the children without support?</p>
+<p><strong>4b.</strong> Compare the children who stopped and who finished on <code>pretest</code> and on <code>age</code>, with a boxplot, <code>tapply()</code>, and a t-test. Do they differ?</p>
+<p><strong>4c.</strong> Write two sentences: how could dropout change the conclusion of Part 1?</p>
+</section>
+</section>
+<section id="why-does-this-matter" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="why-does-this-matter"><span class="header-section-number">4.3</span> Why does this matter?</h2>
+<p>Think about what dropout does to our results:</p>
+<ul>
+<li>The <strong>weakest</strong> readers are missing from the end-of-year scores. So the mean <code>posttest</code> of the children who stayed is <strong>higher</strong> than it would be for all children. We overestimate how well children read at the end.</li>
+<li>Most dropouts came from the <strong>support</strong> group. So the support group at the end is no longer the same group that started: its weakest members are gone. This changes the comparison between the groups.</li>
+<li>There may be a specific reason why these children left, related to the support itself. Maybe the support, in its current form, does not suit weaker readers.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled" title="Always check dropout">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Always check dropout
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Whenever people are missing at the end of a study, check (1) <strong>how many</strong> left, (2) <strong>from which group</strong>, and (3) whether they <strong>differed</strong> at the start. Report this in your conclusion, even if you cannot fix it.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="part-3-your-own-research-question" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Part 3 – Your own research question</h1>
+<p>Now you apply the checklist to your own data. Choose <strong>one</strong> possible confounder. If your data have missing values on your dependent variable, you can check <strong>dropout</strong> instead. Remember <code>na.rm = TRUE</code> when your data contain <code>NA</code>.</p>
+<p>Your data are real data, not a simulation. So we do <strong>not</strong> know the real effect, and we cannot say in advance what you will find. That is exactly the situation of a real researcher.</p>
+<section id="your-turn-9" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-9">Your turn</h3>
+<p>For <strong>your own</strong> research question:</p>
+<p><strong>5a.</strong> <strong>Main question:</strong> make a boxplot (or scatterplot), compute the raw difference (or slope), and run the test. Use the five steps of a test from Week 4 and 5.</p>
+<p><strong>5b.</strong> <strong>Comparable groups?</strong> Choose one third variable. Compare your groups on it: with a boxplot and <code>tapply()</code> for a numeric third variable, or with a cross table (<code>table()</code> and <code>prop.table()</code>) for a categorical one.</p>
+<p><strong>5c.</strong> <strong>Related to the outcome?</strong> Check whether the third variable is related to your dependent variable.</p>
+<p><strong>5d.</strong> <strong>Answer and reflect:</strong> write a short paragraph. Is the third variable a confounder? What did your checks show, and how confident are you about your answer?</p>
+</section>
+<hr>
+</section>
+<section id="recap-what-you-can-now-do" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Recap: what you can now do</h1>
+<p>Last week you learned to test relations. This week you learned to ask how valuable your conclusions are. You can now:</p>
+<ul>
+<li>explain <strong>internal</strong> and <strong>external validity</strong>, and how the <strong>design</strong> of a study affects them;</li>
+<li>explain when a <strong>third variable</strong> is a <strong>confounder</strong>: when it is related to both the groups and the outcome;</li>
+<li>follow the <strong>confounding checklist</strong>: main question, comparable groups, relation with the outcome, answer and reflect;</li>
+<li>compare groups on a numeric third variable with <code>boxplot()</code> and <code>tapply()</code>;</li>
+<li>compare groups on a categorical third variable with a <strong>cross table</strong>, using <code>table()</code> and <code>prop.table()</code>;</li>
+<li>handle missing values with <code>na.rm = TRUE</code> and <code>is.na()</code>;</li>
+<li>check <strong>dropout</strong>: how many left, from which group, and whether they differed at the start;</li>
+<li>write an answer to a research question that is <strong>careful</strong> about confounding and dropout.</li>
+</ul>
+<p>A small cheat sheet to keep:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You want to…</th>
+<th>You write…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean, ignoring missing values</td>
+<td><code>mean(df$y, na.rm = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td>Which values are missing?</td>
+<td><code>is.na(df$y)</code></td>
+</tr>
+<tr class="odd">
+<td>Count the missing values</td>
+<td><code>table(is.na(df$y))</code></td>
+</tr>
+<tr class="even">
+<td>Mean per group</td>
+<td><code>tapply(df$y, df$group, mean)</code></td>
+</tr>
+<tr class="odd">
+<td>Cross table (counts)</td>
+<td><code>table(df$group, df$third)</code></td>
+</tr>
+<tr class="even">
+<td>Cross table (row proportions)</td>
+<td><code>prop.table(table(df$group, df$third), margin = 1)</code></td>
+</tr>
+</tbody>
+</table>
+<section id="your-turn-10" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-10">Your turn</h3>
+<p><strong>6a.</strong> Save your script.</p>
+<p><strong>6b.</strong> Read the list above and ask yourself if you understand everything in it.</p>
+<p><strong>6c.</strong> Let a teacher know that you have completed this week’s assignment (well done!). Show your script and ask any questions that you still have.</p>
+</section>
+<p>Keep your materials in the <code>quantitative_research_methods</code> folder, so you can look up what you need.</p>
+<p>Congratulations, you made it to the end of Week 6 and therefore to the end of the R tutorial!</p>
+<hr>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,471 @@
+---
+title: "r_tutorial_week_06"
+subtitle: "Werkcollege 6"
+author: "Sebastian A. J. Lortz"
+date: today
+date-format: "D MMMM YYYY"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: flatly
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  collapse = TRUE,
+  comment = "#>",
+  prompt = FALSE
+)
+```
+
+```{=html}
+<style>
+.your-turn {
+  background-color: #eaf4f1;
+  border-left: 5px solid #18bc9c;
+  padding: 0.6em 1em 0.6em 1em;
+  margin: 1em 0 1em 0;
+  border-radius: 4px;
+}
+.your-turn h3 { margin-top: 0; }
+</style>
+```
+
+```{r}
+#| include: false
+# This hidden block rebuilds the cleaned Week 2 dataset so this document
+# renders on its own. Students already have this file from Week 2.
+set.seed(2026)
+n_people <- 30
+survey <- data.frame(
+  age           = sample(17:25, n_people, replace = TRUE),
+  self_efficacy = round(rnorm(n_people, mean = 32, sd = 6)),
+  study_hours   = pmax(round(rnorm(n_people, mean = 14, sd = 5)), 2),
+  program       = sample(1:3, n_people, replace = TRUE)
+)
+survey$study_per_day <- survey$study_hours / 7
+survey$id <- 1:nrow(survey)
+survey$efficacy_level <- ifelse(survey$self_efficacy >= 32, "higher", "lower")
+write.csv(survey, "class_survey_clean.csv", row.names = FALSE)
+```
+
+```{r}
+#| include: false
+# This hidden block simulates the reading-support data and saves it as
+# reading_support.csv. Students download this file from Brightspace.
+set.seed(2026)
+n <- 120
+reading <- data.frame(
+  id      = 1:n,
+  age     = sample(7:11, n, replace = TRUE),       # age in years
+  pretest = round(rnorm(n, mean = 50, sd = 10))    # reading score at the START of the year
+)
+
+# Teachers give support mostly to children with a LOW start score
+reading$support <- ifelse(runif(n) < plogis(-(reading$pretest - 47) / 4), "support", "no support")
+
+# Reading score at the END of the year: the real effect of support is +4 points
+reading$posttest <- round(8 + 0.9 * reading$pretest + 1.5 * (reading$age - 9) +
+                          4 * (reading$support == "support") + rnorm(n, sd = 5))
+
+# Some children leave the study before the end (more often weak readers)
+dropped <- runif(n) < plogis(-(reading$pretest - 38) / 4)
+reading$posttest[dropped] <- NA
+
+# Children who already receive remedial teaching at school (more often weak readers)
+reading$remedial <- ifelse(runif(n) < plogis(-(reading$pretest - 42) / 5), "yes", "no")
+
+write.csv(reading, "reading_support.csv", row.names = FALSE)
+```
+
+# How to use this tutorial {.unnumbered}
+
+Welcome back! In Week 4 and Week 5 you learned to **test** differences and linear relations: with a t-test, and with simple regression.
+
+This week we ask a more critical question: **how valuable are our conclusions?** Suppose two groups differ. Is the difference really caused by the thing we are interested in, or by **something else**? How confident can we be about a causal relationship? This is the question of **internal validity**. Correlational studies, such as ours, are especially vulnerable to threats to validity. In the lecture you met the threats to validity. Today you learn how to **check** some of them in R.
+
+We work in three parts:
+
+1.  **An example**: reading support for children. We use a simulated dataset, where we know the real effect, to see how a third variable can fool us.
+2.  **Dropout**: who left the study, and does it matter?
+3.  **Your own research question**: you apply the same checks to your own data.
+
+Work through this page carefully, from top to bottom. Every short explanation is followed by a **Your turn** task to do yourself. Each task has its own code: the number of the section and a letter, for example 3c. Use this code when you have a question, for example "Week 6, exercise 3c".
+
+In this tutorial, you use tools that you already know from Week 4 and Week 5. For those steps, we do not show the code again: if you are stuck, look back at those weeks. In the **Your turn** tasks, `your_dv` and `your_iv` are **placeholders** for the names of your own dependent and independent variable.
+
+General tips:
+
+-   Read each part slowly and in order. Each step builds on the one before it.
+-   Type the code yourself instead of copying and pasting it. You learn faster this way.
+-   Errors are normal. Read the message and try again.
+-   If you are stuck, check the FAQ or ask a teacher.
+-   Save your work often.
+
+------------------------------------------------------------------------
+
+# Start workflow
+
+We begin, as always, with the **start workflow**:
+
+1.  Log in to the **UWP** at [uwp.rug.nl](https://uwp.rug.nl) and open the UWP desktop.
+2.  Open **RStudio**: click on the RStudio application.
+3.  Set the **working directory**: click *Session* \> *Set Working Directory* \> *Choose Directory*, and choose your `quantitative_research_methods` folder.
+4.  Open a **new script**: click *File* \> *New File* \> *R Script*.
+5.  On the first line, write a comment with the title, for example: `# R tutorial - Week 6`.
+6.  Save the script as `week6.R` in your `quantitative_research_methods` folder.
+7.  Load your cleaned data from Week 2 into an object called `survey`:
+
+```{r}
+survey <- read.csv("class_survey_clean.csv")
+```
+
+::: {.callout-warning title="Watch out"}
+If you see `Error: cannot open file ...`, R cannot find the file. Check that your working directory is `quantitative_research_methods` (run `getwd()` to print it), and that `class_survey_clean.csv` really sits in that folder.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**1a.** Complete the **start workflow** and load `survey`. Check that `survey` appears in the **Environment** pane (top-right).
+:::
+
+------------------------------------------------------------------------
+
+# Validity: a short refresher
+
+## Internal and external validity
+
+-   **Internal validity**: is the difference (or relation) we found really caused by the variable we study, and not by something else?
+-   **External validity**: do our results also hold for other people, places, and times, outside our own sample?
+
+## Designs and comparable groups
+
+The design of a study decides how well it protects internal validity.
+
+| Design | How are the groups formed? | Are the groups comparable? |
+|----|----|----|
+| **Experiment** with random assignment | By chance (for example, a coin flip) | Yes, on average: chance spreads all other differences evenly over the groups |
+| **Quasi-experiment** | The groups already exist (for example, two schools) | Not automatically: you have to check |
+| **Correlational study** | People are only measured, nothing is assigned | Not automatically: you have to check |
+
+In pedagogical and educational sciences, random assignment is often not possible or not ethical: you cannot refuse help to a child who needs it. So we often work with groups that **already exist**. Then we must check whether the groups are **comparable**.
+
+## Third variables and confounding
+
+A **third variable** is a variable that is not the independent variable (x) or the dependent variable (y), but may still play a role. When a third variable is the real reason for a difference, we call it a **confounder**, and the problem **confounding**. In the lecture this was linked to the threat of **subject characteristics**: the groups differ in some characteristic of the people themselves (age, ability, motivation, ...).
+
+A third variable can only confound your result when it is related to **both**:
+
+1.  the **groups** (or x): the groups differ on the third variable, **and**
+2.  the **outcome** (y): the third variable is related to the outcome.
+
+If only one of the two is true, the third variable cannot explain your result. This gives us a **checklist** that we use for the rest of this tutorial.
+
+::: {.callout-note title="The confounding checklist"}
+1.  **Main question** -- look at and test the relation between the groups (x) and the outcome (y).
+2.  **Comparable groups?** -- do the groups differ on a third variable?
+3.  **Related to the outcome?** -- is the third variable related to the outcome?
+4.  **Answer and reflect** -- answer the research question, and say how confident you are about the answer.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+Think of your own research question.
+
+**2a.** Which **design** does it use: experiment, quasi-experiment, or correlational?
+
+**2b.** Write down **two possible third variables** that could confound your result, and explain in one sentence each why they could be related to both x and y.
+:::
+
+------------------------------------------------------------------------
+
+# Part 1 -- An example: does reading support help?
+
+## The data
+
+A municipality offers extra **reading support** to children in primary school. Teachers decide which children get the support. At the start and at the end of the year, all children take a reading test. The question is: *do children with support read better at the end of the year?*
+
+This is **not** an experiment: the teachers chose who got support. So the groups may not be comparable.
+
+We **simulated** this dataset, so we know the real effect of the support. We tell you later what it is. The data are in the file `reading_support.csv` on **Brightspace**. We load it into an object called `reading`:
+
+```{r}
+reading <- read.csv("reading_support.csv")
+head(reading)
+```
+
+The variables are:
+
+-   `support`: did the child get reading support (`"support"` or `"no support"`)? This is our **independent variable** (the groups).
+-   `posttest`: reading score at the end of the year. This is our **dependent variable** (the outcome).
+-   `pretest`: reading score at the start of the year, **before** the support. A possible **third variable**.
+-   `age`: age in years. Another possible **third variable**.
+-   `remedial`: does the child already receive remedial teaching at school (`"yes"` or `"no"`)? Another possible **third variable**.
+
+## Missing values: `NA`
+
+Some children have `NA` for `posttest`. You met `NA` in Week 2: it means "not available". These children **left the study** before the end-of-year test. We look at them in Part 2. Remember: many functions give `NA` as the answer when there is even one `NA` in the data.
+
+```{r}
+mean(reading$posttest)                  # NA, because some values are missing
+mean(reading$posttest, na.rm = TRUE)    # na.rm = TRUE: remove the NAs first
+```
+
+The argument `na.rm = TRUE` means "**r**e**m**ove the **NA**s before you compute". `t.test()` and `lm()` remove rows with `NA` automatically.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**3a.** Download `reading_support.csv` from Brightspace, move it into your `quantitative_research_methods` folder, and load it into an object called `reading`.
+
+**3b.** Use `table()` to count how many children got support. Compute the mean `pretest` and the mean `posttest` of all children (remember `na.rm = TRUE` for `posttest`).
+
+**3c.** Why is `support` the independent variable, and `posttest` the dependent variable? Explain in one or two sentences.
+:::
+
+## Step 1 of the checklist -- The main question
+
+We look at the main question first, as we would without thinking about validity. You already know how to do this from Week 4: a boxplot, the group means, and a t-test.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**3d.** Make a boxplot of `posttest` by `support`, compute the two group means and the raw difference, and run the t-test. If you are stuck, look back at Week 4.
+
+**3e.** What would you conclude about the effect of the support, if you did not think about validity?
+:::
+
+You probably found that the children **with** support score **lower** at the end of the year than the children without support. A quick conclusion would be: "reading support makes children read worse." But we simulated these data, so we know the real effect: support **helps**, by 4 points. What went wrong?
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**3f.** Before you read on: can you think of a reason why the supported children score lower, even though support helps?
+:::
+
+## Step 2 of the checklist -- Are the groups comparable?
+
+Teachers gave support to children who **needed** it. So maybe the two groups were already different **before** the support started. We check this on our three third variables.
+
+### A numeric third variable: boxplot and means
+
+For a numeric third variable, such as `pretest` or `age`, we compare the groups with a boxplot and the group means, exactly as for an outcome. The function `tapply()` is a short way to compute something **per group**:
+
+```{r}
+#| eval: false
+tapply(reading$pretest, reading$support, mean)
+```
+
+Read it as: "take `pretest`, split it by `support`, and compute the `mean` for each group".
+
+### A categorical third variable: cross tables
+
+When the third variable is a **category**, such as `remedial`, we compare the groups with a **cross table** (in Dutch: *kruistabel*). A cross table counts how often each **combination** of two categories appears. You make it with `table()`, now with **two** variables inside:
+
+```{r}
+table(reading$support, reading$remedial)
+```
+
+The first variable gives the **rows**, the second the **columns**. Each cell counts the children with that combination, for example "support **and** remedial teaching".
+
+Counts are hard to compare when the groups have different sizes. So we turn them into **proportions** per row with `prop.table()`:
+
+```{r}
+cross <- table(reading$support, reading$remedial)
+round(prop.table(cross, margin = 1), 2)   # margin = 1: each ROW adds up to 1
+```
+
+`margin = 1` means: compute the proportions **within each row**. Now each row adds up to 1 (100%), and we can compare the rows directly. For example, the row `support` shows: of the children **with** support, `r round(100 * prop.table(cross, margin = 1)["support", "yes"])`% already received remedial teaching, and `r round(100 * prop.table(cross, margin = 1)["support", "no"])`% did not. If the groups were comparable, the two rows would look about the same.
+
+::: {.callout-warning title="Watch out: margin = 1 or margin = 2?"}
+`margin = 1` makes each **row** add up to 1; `margin = 2` makes each **column** add up to 1. Choose the margin so that you compare **your groups**. Put your groups in the rows and use `margin = 1`, then you always read the table the same way.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**3g.** Compare the two support groups on `pretest` and on `age`, with a boxplot and `tapply()`.
+
+**3h.** Make the cross table of `support` by `remedial`, and the row proportions with `prop.table()`. Interpret the row of the children **without** support, in the same way as the example above.
+
+**3i.** Answer the core question of this step: are the groups comparable on each third variable? Write one sentence per third variable.
+:::
+
+## Step 3 of the checklist -- Is the third variable related to the outcome?
+
+A difference between the groups on a third variable is only a problem when this third variable is also related to the outcome. You already know how to check this:
+
+-   for a **numeric** third variable: a scatterplot and a regression (Week 5);
+-   for a **categorical** third variable: a boxplot and a t-test (Week 4).
+
+A third variable that is related to **both** the groups (Step 2) **and** the outcome (Step 3) is a **confounder**.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**3j.** Check whether `pretest` and `age` are related to `posttest`, with a scatterplot and a regression.
+
+**3k.** Check whether `remedial` is related to `posttest`, with a boxplot and a t-test.
+
+**3l.** Combine your answers from Step 2 and Step 3: which third variables are confounders? Explain why or why not for each one.
+:::
+
+## Step 4 of the checklist -- Answer and reflect
+
+There is no button in R that gives you "the truth". The statistics are **tools**; you have to **interpret** them in context. Results are not objective just because they are numbers: they depend on the choices that the researcher makes in the analysis. A good answer combines the main result with what you learned from the checks.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**3m.** What was your answer to the main question in Step 1?
+
+**3n.** Which third variable is a confounder, and why?
+
+**3o.** How can this confounder explain the result of Step 1? Does it make the difference between the groups look bigger, smaller, or even turn it around?
+
+**3p.** What do you now conclude about the effect of the support, and how confident are you about this conclusion?
+:::
+
+```{r}
+#| include: false
+mean_no  <- mean(reading$posttest[reading$support == "no support"], na.rm = TRUE)
+mean_yes <- mean(reading$posttest[reading$support == "support"], na.rm = TRUE)
+```
+
+::: {.callout-note title="Example: an answer with reflection"}
+"Children with reading support scored on average `r round(abs(mean_yes - mean_no), 1)` points **lower** at the end of the year than children without support. However, the groups were not comparable: teachers gave support mainly to children who already read poorly at the start. The start score was strongly related to the end score, so it is a confounder. We therefore do **not** conclude that support is harmful: the lower end scores of the supported children can be explained by their lower start scores. Because this is not an experiment, we cannot be sure about the effect of the support. Other third variables that we did not measure (for example, motivation or support at home) could also play a role."
+:::
+
+Notice three things in this answer:
+
+1.  It reports the **raw differences**, in points on the reading test.
+2.  It names the **confounder** and explains **why** it matters (related to both the groups and the outcome).
+3.  It is **careful**: it says how strong the evidence is, and which third variables could still play a role.
+
+------------------------------------------------------------------------
+
+# Part 2 -- Dropout: who left the study?
+
+In the lecture you met **mortality** (also called **dropout** or **attrition**): people leave a study before it ends. Dropout is a threat to internal **and** external validity when the people who leave are **different** from the people who stay. Ideally, dropout is random: it is not related to important characteristics of the participants. But dropout can also be linked to such characteristics.
+
+## How many children left, and from which group?
+
+The function `is.na()` gives `TRUE` for every missing value. So we can count the missing end scores:
+
+```{r}
+table(is.na(reading$posttest))
+```
+
+We can look more explicitly at who stayed and who left by making a new variable that describes whether each child **finished** the study or **stopped**:
+
+```{r}
+reading$study_status <- ifelse(is.na(reading$posttest), "stopped", "finished")
+```
+
+This is just another categorical variable, like `support` or `remedial`. So we can compare the support groups on it with a cross table:
+
+```{r}
+#| eval: false
+cross_drop <- table(reading$support, reading$study_status)
+cross_drop
+round(prop.table(cross_drop, margin = 1), 2)
+```
+
+## Are the dropouts different?
+
+The useful thing about a **pretest** is that we have it for **everybody**, also for the children who left. So we can compare the children who stopped with the children who finished. Just like for any other categorical variable, we use boxplots, `tapply()`, and t-tests for numeric characteristics, and cross tables for categorical characteristics.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**4a.** Make the variable `study_status`, the cross table with `support`, and the row proportions. Interpret the numbers, for example: what share of the children with support stopped? And of the children without support?
+
+**4b.** Compare the children who stopped and who finished on `pretest` and on `age`, with a boxplot, `tapply()`, and a t-test. Do they differ?
+
+**4c.** Write two sentences: how could dropout change the conclusion of Part 1?
+:::
+
+## Why does this matter?
+
+Think about what dropout does to our results:
+
+-   The **weakest** readers are missing from the end-of-year scores. So the mean `posttest` of the children who stayed is **higher** than it would be for all children. We overestimate how well children read at the end.
+-   Most dropouts came from the **support** group. So the support group at the end is no longer the same group that started: its weakest members are gone. This changes the comparison between the groups.
+-   There may be a specific reason why these children left, related to the support itself. Maybe the support, in its current form, does not suit weaker readers.
+
+::: {.callout-important title="Always check dropout"}
+Whenever people are missing at the end of a study, check (1) **how many** left, (2) **from which group**, and (3) whether they **differed** at the start. Report this in your conclusion, even if you cannot fix it.
+:::
+
+------------------------------------------------------------------------
+
+# Part 3 -- Your own research question
+
+Now you apply the checklist to your own data. Choose **one** possible confounder. If your data have missing values on your dependent variable, you can check **dropout** instead. Remember `na.rm = TRUE` when your data contain `NA`.
+
+Your data are real data, not a simulation. So we do **not** know the real effect, and we cannot say in advance what you will find. That is exactly the situation of a real researcher.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+For **your own** research question:
+
+**5a.** **Main question:** make a boxplot (or scatterplot), compute the raw difference (or slope), and run the test. Use the five steps of a test from Week 4 and 5.
+
+**5b.** **Comparable groups?** Choose one third variable. Compare your groups on it: with a boxplot and `tapply()` for a numeric third variable, or with a cross table (`table()` and `prop.table()`) for a categorical one.
+
+**5c.** **Related to the outcome?** Check whether the third variable is related to your dependent variable.
+
+**5d.** **Answer and reflect:** write a short paragraph. Is the third variable a confounder? What did your checks show, and how confident are you about your answer?
+:::
+
+------------------------------------------------------------------------
+
+# Recap: what you can now do
+
+Last week you learned to test relations. This week you learned to ask how valuable your conclusions are. You can now:
+
+-   explain **internal** and **external validity**, and how the **design** of a study affects them;
+-   explain when a **third variable** is a **confounder**: when it is related to both the groups and the outcome;
+-   follow the **confounding checklist**: main question, comparable groups, relation with the outcome, answer and reflect;
+-   compare groups on a numeric third variable with `boxplot()` and `tapply()`;
+-   compare groups on a categorical third variable with a **cross table**, using `table()` and `prop.table()`;
+-   handle missing values with `na.rm = TRUE` and `is.na()`;
+-   check **dropout**: how many left, from which group, and whether they differed at the start;
+-   write an answer to a research question that is **careful** about confounding and dropout.
+
+A small cheat sheet to keep:
+
+| You want to... | You write... |
+|----|----|
+| Mean, ignoring missing values | `mean(df$y, na.rm = TRUE)` |
+| Which values are missing? | `is.na(df$y)` |
+| Count the missing values | `table(is.na(df$y))` |
+| Mean per group | `tapply(df$y, df$group, mean)` |
+| Cross table (counts) | `table(df$group, df$third)` |
+| Cross table (row proportions) | `prop.table(table(df$group, df$third), margin = 1)` |
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**6a.** Save your script.
+
+**6b.** Read the list above and ask yourself if you understand everything in it.
+
+**6c.** Let a teacher know that you have completed this week's assignment (well done!). Show your script and ask any questions that you still have.
+:::
+
+Keep your materials in the `quantitative_research_methods` folder, so you can look up what you need.
+
+
+Congratulations, you made it to the end of Week 6 and therefore to the end of the R tutorial!
+
+------------------------------------------------------------------------
