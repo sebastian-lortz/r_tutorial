@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Sebastian A. J. Lortz">
-<meta name="dcterms.date" content="2026-10-15">
+<meta name="dcterms.date" content="2026-12-11">
 
 <title>r_tutorial_week_02</title>
 <style>
@@ -89,19 +89,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#getting-the-data-ready" id="toc-getting-the-data-ready" class="nav-link" data-scroll-target="#getting-the-data-ready"><span class="header-section-number">2</span> Getting the data ready</a></li>
   <li><a href="#loading-the-data" id="toc-loading-the-data" class="nav-link" data-scroll-target="#loading-the-data"><span class="header-section-number">3</span> Loading the data</a></li>
   <li><a href="#data-frames" id="toc-data-frames" class="nav-link" data-scroll-target="#data-frames"><span class="header-section-number">4</span> Data frames</a></li>
-  <li><a href="#looking-at-your-data" id="toc-looking-at-your-data" class="nav-link" data-scroll-target="#looking-at-your-data"><span class="header-section-number">5</span> Looking at your data</a></li>
+  <li><a href="#looking-at-your-data" id="toc-looking-at-your-data" class="nav-link" data-scroll-target="#looking-at-your-data"><span class="header-section-number">5</span> Looking at your data</a>
+  <ul class="collapse">
+  <li><a href="#variable-classes" id="toc-variable-classes" class="nav-link" data-scroll-target="#variable-classes"><span class="header-section-number">5.1</span> Variable classes</a></li>
+  </ul></li>
   <li><a href="#cleaning-and-changing-your-data" id="toc-cleaning-and-changing-your-data" class="nav-link" data-scroll-target="#cleaning-and-changing-your-data"><span class="header-section-number">6</span> Cleaning and changing your data</a>
   <ul class="collapse">
-  <li><a href="#variable-classes" id="toc-variable-classes" class="nav-link" data-scroll-target="#variable-classes"><span class="header-section-number">6.1</span> Variable classes</a></li>
+  <li><a href="#making-a-new-variable" id="toc-making-a-new-variable" class="nav-link" data-scroll-target="#making-a-new-variable"><span class="header-section-number">6.1</span> Making a new variable</a></li>
   <li><a href="#filtering-choosing-rows" id="toc-filtering-choosing-rows" class="nav-link" data-scroll-target="#filtering-choosing-rows"><span class="header-section-number">6.2</span> Filtering: choosing rows</a></li>
   <li><a href="#removing-columns" id="toc-removing-columns" class="nav-link" data-scroll-target="#removing-columns"><span class="header-section-number">6.3</span> Removing columns</a></li>
-  <li><a href="#making-a-new-variable" id="toc-making-a-new-variable" class="nav-link" data-scroll-target="#making-a-new-variable"><span class="header-section-number">6.4</span> Making a new variable</a></li>
-  <li><a href="#putting-values-into-categories" id="toc-putting-values-into-categories" class="nav-link" data-scroll-target="#putting-values-into-categories"><span class="header-section-number">6.5</span> Putting values into categories</a></li>
+  <li><a href="#putting-values-into-categories" id="toc-putting-values-into-categories" class="nav-link" data-scroll-target="#putting-values-into-categories"><span class="header-section-number">6.4</span> Putting values into categories</a></li>
   </ul></li>
   <li><a href="#describing-your-sample" id="toc-describing-your-sample" class="nav-link" data-scroll-target="#describing-your-sample"><span class="header-section-number">7</span> Describing your sample</a>
   <ul class="collapse">
   <li><a href="#counting-categories-with-table" id="toc-counting-categories-with-table" class="nav-link" data-scroll-target="#counting-categories-with-table"><span class="header-section-number">7.1</span> Counting categories with table()</a></li>
-  <li><a href="#numbers-in-short-mean-and-sd" id="toc-numbers-in-short-mean-and-sd" class="nav-link" data-scroll-target="#numbers-in-short-mean-and-sd"><span class="header-section-number">7.2</span> Numbers in short: mean and sd</a></li>
+  <li><a href="#numbers-in-short-mean-median-and-sd" id="toc-numbers-in-short-mean-median-and-sd" class="nav-link" data-scroll-target="#numbers-in-short-mean-median-and-sd"><span class="header-section-number">7.2</span> Numbers in short: mean, median, and sd</a></li>
   <li><a href="#histograms-with-hist" id="toc-histograms-with-hist" class="nav-link" data-scroll-target="#histograms-with-hist"><span class="header-section-number">7.3</span> Histograms with hist()</a></li>
   <li><a href="#boxplots-with-boxplot" id="toc-boxplots-with-boxplot" class="nav-link" data-scroll-target="#boxplots-with-boxplot"><span class="header-section-number">7.4</span> Boxplots with boxplot()</a></li>
   </ul></li>
@@ -132,7 +134,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">15 October 2026</p>
+      <p class="date">11 December 2026</p>
     </div>
   </div>
   
@@ -157,7 +159,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="how-to-use-this-tutorial" class="level1 unnumbered">
 <h1 class="unnumbered">How to use this tutorial</h1>
 <p>Welcome back! Last week you learned some basics including objects, vectors, indexing, and functions. This week we work with a <strong>dataset</strong>: a whole table of data, like the answers from our class questionnaire.</p>
-<p>Work through this page carefully, from top to bottom. Every short explanation is followed by a <strong>Your turn</strong> task to do yourself.</p>
+<p>Work through this page carefully, from top to bottom. Every short explanation is followed by a <strong>Your turn</strong> task to do yourself. Each task has its own code: the number of the section and a letter, for example 5c. Use this code when you have a question, for example “Week 2, exercise 5c”.</p>
+<p>In the explanations, we show examples with an <strong>example dataset</strong>. In the <strong>Your turn</strong> tasks, you work with your own data and your own research question. Because your variables have other names, the tasks use <strong>placeholders</strong> such as <code>your_iv</code> and <code>your_dv</code>. Section 4 explains how to use them.</p>
 <p>General tips:</p>
 <ul>
 <li>Read each part slowly and in order. Each step builds on the one before it.</li>
@@ -172,34 +175,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 data-number="1"><span class="header-section-number">1</span> Start workflow</h1>
 <p>Based on last week’s tutorial, we <strong>always</strong> start with the following <strong>start workflow</strong>:</p>
 <ol type="1">
+<li>Log in to the <strong>UWP</strong> at <a href="https://uwp.rug.nl">uwp.rug.nl</a> and open the UWP desktop.</li>
 <li>Open <strong>RStudio</strong>: click on RStudio application.</li>
-<li>Set the <strong>working directory</strong>: click <em>Session</em> &gt; <em>Set Working Directory</em> &gt; <em>Choose Directory</em>.</li>
+<li>Set the <strong>working directory</strong>: click <em>Session</em> &gt; <em>Set Working Directory</em> &gt; <em>Choose Directory</em>, and choose your <code>quantitative_research_methods</code> folder.</li>
 <li>Open a <strong>new script</strong>: click <em>File</em> &gt; <em>New File</em> &gt; <em>R Script</em>. Or, open an <strong>existing script</strong>: click <em>File</em> &gt; <em>Open File</em> &gt; and navigate to the file.</li>
 <li>On the first line, write a comment with the title, for example: <code># R tutorial - Week 2</code>.</li>
-<li>Save the script as <code>week2.R</code> in your <code>research_methods</code> folder.</li>
+<li>Save the script as <code>week2.R</code> in your <code>quantitative_research_methods</code> folder.</li>
 </ol>
 <p>Today we work in a <strong>new script</strong>. However, often we need to pick-up previous work and open an existing script.</p>
 <section id="your-turn" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn">Your turn</h3>
-<p>Complete the <strong>start workflow</strong> for working with a new script.</p>
+<p><strong>1a.</strong> Complete the <strong>start workflow</strong> for working with a new script. If you are stuck, check last week’s tutorial.</p>
+<p><strong>1b.</strong> Below the title, write your research question, your <strong>independent variable</strong> (IV), and your <strong>dependent variable</strong> (DV) as comments. You made them in the lecture.</p>
 </section>
 <hr>
 </section>
 <section id="getting-the-data-ready" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Getting the data ready</h1>
-<p>Our class answered a short questionnaire. The answers were collected, made <strong>anonymous</strong> (no names, only a number per person), and saved as a <strong>CSV file</strong>. A CSV file is a simple table where the values are separated by commas. Almost every program can open it.</p>
+<p>Our class answered a short questionnaire. The answers were collected, made <strong>anonymous</strong> (no names), and saved as a <strong>CSV file</strong>. A CSV file is a simple table where the values are separated by commas. Almost every program can open it.</p>
 <section id="your-turn-1" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-1">Your turn</h3>
-<ol type="1">
-<li>Download the file <code>class_survey.csv</code> from <strong>Brightspace</strong>.</li>
-<li>Move it into the <code>research_methods</code> folder (the same folder from the structure we made in Week 1).</li>
-</ol>
+<p><strong>2a.</strong> On the UWP, download the file <code>class_survey.csv</code> from <strong>Brightspace</strong>.</p>
+<p><strong>2b.</strong> Move it into your <code>quantitative_research_methods</code> folder on your <em>X:</em> drive (the folder you made in Week 1).</p>
 </section>
 <hr>
 </section>
 <section id="loading-the-data" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Loading the data</h1>
-<p><strong>RStudio</strong> does not know about the file until you load it. We load a CSV with the function <code>read.csv()</code>. Inside the brackets we put the <strong>path</strong> to the file, in quotes. Because our working directory is <code>research_methods</code>, and the file sits directly in that folder, the path is just <code>"class_survey.csv"</code>.</p>
+<p><strong>RStudio</strong> does not know about the file until you load it. We load a CSV with the function <code>read.csv()</code>. Inside the brackets we put the name of the file, including the extension <code>.csv</code>, in quotes: <code>"class_survey.csv"</code>.</p>
 <p>We store the table in an object so we can use it again. We will call it <code>survey</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>survey <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"class_survey.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -217,8 +220,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>If you see <code>Error: cannot open file ... No such file or directory</code>, R cannot find the file. Check two things:</p>
 <ol type="1">
-<li>your working directory is <code>research_methods</code>: run <code>getwd()</code> to print the current working directory</li>
-<li>the file really sits in your <code>research_methods</code> folder and is spelled exactly, including <code>.csv</code>: in the bottom-right pane you can click on files and navigate to the folder.</li>
+<li>your working directory is <code>quantitative_research_methods</code>: run <code>getwd()</code> to print the current working directory</li>
+<li>the file really sits in your <code>quantitative_research_methods</code> folder and is spelled exactly, including <code>.csv</code>: in the bottom-right pane you can click on files and navigate to the folder.</li>
 </ol>
 </div>
 </div>
@@ -240,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="your-turn-2" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-2">Your turn</h3>
-<p>Load the data into an object called <code>survey</code>, then check that <code>survey</code> appears in the Environment pane.</p>
+<p><strong>3a.</strong> Load the data into an object called <code>survey</code>, then check that <code>survey</code> appears in the Environment pane.</p>
 </section>
 <hr>
 </section>
@@ -270,20 +273,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You can also pick a value by its row and column, inside square brackets, with a <strong>comma</strong> in between: <code>survey[row, column]</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>survey[<span class="dv">1</span>, ]    <span class="co"># the whole first row (a comma, then nothing = all columns)</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   id age self_efficacy study_hours program</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  1  25            40           8       1</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   age self_efficacy study_hours program year</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  25            40           8       1    1</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>survey[<span class="dv">1</span>, <span class="dv">2</span>]   <span class="co"># row 1, column 2</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 40</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Your data is different from the example">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Your data is different from the example
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The examples in this tutorial use an <strong>example dataset</strong>, with variables such as <code>age</code> and <code>self_efficacy</code>. Your own data has other variables, with other names. So in the <strong>Your turn</strong> tasks, we write <strong>placeholders</strong>:</p>
+<ul>
+<li><code>your_iv</code>: the name of your <strong>independent variable</strong> (IV);</li>
+<li><code>your_dv</code>: the name of your <strong>dependent variable</strong> (DV).</li>
+</ul>
+<p>Replace a placeholder with the real name of your variable. For example, if your DV is called <code>wellbeing</code>, then <code>survey$your_dv</code> becomes <code>survey$wellbeing</code>. In the next section you learn how to see all variable names with <code>names()</code>.</p>
+</div>
 </div>
 <section id="your-turn-3" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-3">Your turn</h3>
-<p>Print the <code>self_efficacy</code> column. Then print the <code>self_efficacy</code> score of the third person, using <code>$</code> and square brackets. Also, print the minimum and maximum <code>self_efficacy</code> score.</p>
+<p><strong>4a.</strong> Print the column of your independent variable: <code>survey$your_iv</code>.</p>
+<p><strong>4b.</strong> Print the score of the third person on your independent variable, using <code>$</code> and square brackets.</p>
+<p><strong>4c.</strong> Print the minimum and the maximum score of your dependent variable.</p>
 </section>
 <hr>
 </section>
 <section id="looking-at-your-data" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Looking at your data</h1>
-<p>Before changing anything, always look at your data first. Here are the most useful commands.</p>
+<p>It is always a good idea to look at your data first. Here are the most useful commands.</p>
 <p>How big is the table?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(survey)   <span class="co"># number of rows (people)</span></span>
@@ -294,39 +317,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>What are the columns called?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(survey)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "id"            "age"           "self_efficacy" "study_hours"  </span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5] "program"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "age"           "self_efficacy" "study_hours"   "program"      </span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5] "year"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>See the first few rows:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(survey)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   id age self_efficacy study_hours program</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  1  25            40           8       1</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  2  17            31          18       2</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  3  22            24           6       1</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  4  20            31          14       3</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  5  21            35          13       1</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  6  18            30          16       2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   age self_efficacy study_hours program year</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  25            40           8       1    1</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  17            31          18       2    1</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  22            24           6       1    1</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  20            31          14       3    1</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  21            35          13       1    1</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  18            30          16       2    1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Get a quick summary of every variable with <code>summary()</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survey)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        id             age        self_efficacy    study_hours   </span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Min.   : 1.00   Min.   :17.00   Min.   :22.00   Min.   : 2.00  </span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1st Qu.: 8.25   1st Qu.:18.00   1st Qu.:29.25   1st Qu.: 8.00  </span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Median :15.50   Median :20.50   Median :33.00   Median :13.50  </span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Mean   :15.50   Mean   :20.67   Mean   :33.23   Mean   :12.17  </span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:22.75   3rd Qu.:22.75   3rd Qu.:38.00   3rd Qu.:16.00  </span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Max.   :30.00   Max.   :25.00   Max.   :44.00   Max.   :22.00  </span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     program     </span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Min.   :1.000  </span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:1.000  </span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Median :2.000  </span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Mean   :2.033  </span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:3.000  </span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Max.   :3.000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       age        self_efficacy    study_hours       program           year  </span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Min.   :17.00   Min.   :22.00   Min.   : 2.00   Min.   :1.000   Min.   :1  </span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1st Qu.:18.00   1st Qu.:29.25   1st Qu.: 8.00   1st Qu.:1.000   1st Qu.:1  </span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Median :20.50   Median :33.00   Median :13.50   Median :2.000   Median :1  </span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Mean   :20.67   Mean   :33.23   Mean   :12.17   Mean   :2.033   Mean   :1  </span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  3rd Qu.:22.75   3rd Qu.:38.00   3rd Qu.:16.00   3rd Qu.:3.000   3rd Qu.:1  </span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Max.   :25.00   Max.   :44.00   Max.   :22.00   Max.   :3.000   Max.   :1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>For numbers, <code>summary()</code> shows the smallest value, the 1st Quartile, the median, the average, the 3rd Quartile, and the largest value. Because R still thinks <code>program</code> is a number, it even shows its “average”, which makes no sense for a category. Another reason to recode it later.</p>
 <p>Finally, you can open the table in a spreadsheet view. Type this in RStudio (the capital <strong>V</strong> matters):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(survey)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -344,17 +359,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>It is <code>View()</code> with a capital <strong>V</strong>. Remember from Week 1: R is case-sensitive, so <code>view()</code> with a small v will not work.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled" title="What to look for in summary()">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What to look for in summary()
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Your data is <strong>real data</strong>, so it may contain values that are not correct, or variables that are not useful. Look for things like these:</p>
+<ul>
+<li><strong>Extreme values</strong>: a minimum or maximum that is impossible or very strange, for example an age of 190.</li>
+<li><strong>Constants</strong>: a variable where every value is the same, so the minimum and the maximum are equal. In the example data, <code>year</code> is <code>1</code> for everybody.</li>
+<li><strong>Skewed distributions</strong>: the mean and the median are far apart. This means that some people have much higher (or much lower) values than the rest.</li>
+</ul>
+</div>
+</div>
 <section id="your-turn-4" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-4">Your turn</h3>
-<p>Use these commands on <code>survey</code>: <code>nrow()</code>, <code>ncol()</code>, <code>names()</code>, and <code>summary()</code>. How many people answered the questionnaire? How many variables are in the dataset? What is the average age?</p>
+<p><strong>5a.</strong> Use <code>nrow()</code> and <code>ncol()</code> on <code>survey</code>. How many people answered the questionnaire? How many variables are in the dataset?</p>
+<p><strong>5b.</strong> Use <code>names()</code> to see the names of all variables. Find your independent and your dependent variable.</p>
+<p><strong>5c.</strong> Use <code>summary()</code> on <code>survey</code>. Look at the values of your dependent variable: what do they mean?</p>
+<p><strong>5d.</strong> Check the summary for anything that seems off: extreme values, constants, or skewed distributions. Write down what you find as comments in your script.</p>
 </section>
-<hr>
-</section>
-<section id="cleaning-and-changing-your-data" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Cleaning and changing your data</h1>
-<p>Real data almost always needs some tidying before we describe it. We will keep the loaded data in <code>survey</code> and change it step by step.</p>
-<section id="variable-classes" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="variable-classes"><span class="header-section-number">6.1</span> Variable classes</h2>
+<section id="variable-classes" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="variable-classes"><span class="header-section-number">5.1</span> Variable classes</h2>
 <p>Every column has a <strong>class</strong>: the kind of values it holds. The most common classes are:</p>
 <ul>
 <li><strong>numeric</strong>: numbers, for example <code>age</code>.</li>
@@ -385,16 +416,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Look closely at <code>program</code>. R stores it as a number, because the questionnaire used the codes 1, 2, and 3. But <code>program</code> is not really a number: each code stands for a <strong>category</strong> (one of three study programmes). This is why its “average” in <code>summary()</code> made no sense. Knowing the class of a variable tells you what you can sensibly do with it: you can take the mean of a real number, but not of a category.</p>
 <section id="your-turn-5" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-5">Your turn</h3>
-<p>Check the class of the <code>study_hours</code> column and of the <code>self_efficacy</code> column with <code>class()</code>. Which column in the data set is stored as a number, but is really a <strong>category</strong>?</p>
+<p><strong>5e.</strong> Check the class of the variables in your data with <code>class()</code>. Start with your independent and your dependent variable.</p>
+<p><strong>5f.</strong> Are there variables in your data that are stored as a number, but are really a <strong>category</strong>? Write them down as a comment in your script: you change them later in this tutorial.</p>
+</section>
+<hr>
+</section>
+</section>
+<section id="cleaning-and-changing-your-data" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Cleaning and changing your data</h1>
+<p>Real data almost always needs some tidying before we describe it. We will keep the loaded data in <code>survey</code> and change it step by step.</p>
+<section id="making-a-new-variable" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="making-a-new-variable"><span class="header-section-number">6.1</span> Making a new variable</h2>
+<p>We can build a new column from the columns we already have. Give the new column a name with <code>$</code>, and put a calculation on the right of the arrow <code>&lt;-</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>study_per_day <span class="ot">&lt;-</span> survey<span class="sc">$</span>study_hours <span class="sc">/</span> <span class="dv">7</span>   <span class="co"># weekly hours -&gt; daily hours</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(survey)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   age self_efficacy study_hours program year study_per_day</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  25            40           8       1    1     1.1428571</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  17            31          18       2    1     2.5714286</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  22            24           6       1    1     0.8571429</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  20            31          14       3    1     2.0000000</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  21            35          13       1    1     1.8571429</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  18            30          16       2    1     2.2857143</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The new column <code>study_per_day</code> now appears in the table.</p>
+<p>A very useful new variable is an <strong>id</strong>: a number for every person. With an id, it is easier to talk about the data, for example: “person 12 has a strange value”. To make one, we need the numbers 1, 2, 3, and so on, up to the number of people. In R, a colon <code>:</code> makes such a vector:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>   <span class="co"># the numbers from 1 to 5</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1 2 3 4 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>So <code>1:nrow(survey)</code> gives the numbers from 1 up to the number of rows: one number for every person.</p>
+<section id="your-turn-6" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-6">Your turn</h3>
+<p><strong>6a.</strong> Make a new variable <code>id</code> with <code>1:nrow(survey)</code>. Then look at the first rows with <code>head()</code>: does every person now have their own number?</p>
 </section>
 </section>
 <section id="filtering-choosing-rows" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="filtering-choosing-rows"><span class="header-section-number">6.2</span> Filtering: choosing rows</h2>
-<p><strong>Filtering</strong> means keeping only the rows that match a rule. We use square brackets with a condition before the comma: <code>survey[condition, ]</code>. The empty part after the comma means “keep all columns”.</p>
+<p><strong>Filtering</strong> means keeping only the rows that match a given rule or condition, for example: only keep women. We use square brackets with a condition before the comma: <code>survey[condition, ]</code>. The empty part after the comma means “keep all columns”.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>adults <span class="ot">&lt;-</span> survey[survey<span class="sc">$</span>age <span class="sc">&gt;=</span> <span class="dv">18</span>, ]   <span class="co"># keep only people aged 18 or older</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(adults)                           <span class="co"># how many are left?</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 28</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>adults <span class="ot">&lt;-</span> survey[survey<span class="sc">$</span>age <span class="sc">&gt;=</span> <span class="dv">18</span>, ]   <span class="co"># keep only people aged 18 or older</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(adults)                           <span class="co"># how many are left?</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 28</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Read it as: “keep the rows of <code>survey</code> where <code>age</code> is 18 or higher.”</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Watch out">
@@ -410,71 +473,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Do not forget the <strong>comma</strong>. <code>survey[survey$age &gt;= 18, ]</code> keeps rows. Without the comma, R gets confused, because it cannot tell rows from columns.</p>
 </div>
 </div>
-<section id="your-turn-6" class="level3 unnumbered your-turn">
-<h3 class="unnumbered anchored" data-anchor-id="your-turn-6">Your turn</h3>
-<p>Create an object called <code>keen</code> that keeps only the people who study more than 15 hours per week (<code>study_hours &gt; 15</code>). How many people are in <code>keen</code>?</p>
+<section id="your-turn-7" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-7">Your turn</h3>
+<p><strong>6b.</strong> Make a simple filter on your own data, for example: keep only the people above a given age. Store the result in an object called <code>selection</code>. How many people are in <code>selection</code>?</p>
 </section>
 </section>
 <section id="removing-columns" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="removing-columns"><span class="header-section-number">6.3</span> Removing columns</h2>
-<p>Sometimes a column is not useful for analysis. The <code>id</code> number, for example, only tells people apart; it is not something we study. We remove a column by setting it to <code>NULL</code>:</p>
+<p>Sometimes a column contains no useful information. A <strong>constant</strong> is an example: a variable where every person has the same value. A constant does not tell people apart, so you cannot learn anything from it. In the example data, <code>year</code> is <code>1</code> for everybody, because all students are in their first year. We remove a column by setting it to <code>NULL</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>id <span class="ot">&lt;-</span> <span class="cn">NULL</span>   <span class="co"># remove the id column</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(survey)       <span class="co"># id is gone</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "age"           "self_efficacy" "study_hours"   "program"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>year <span class="ot">&lt;-</span> <span class="cn">NULL</span>   <span class="co"># remove the year column</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(survey)         <span class="co"># year is gone</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "age"           "self_efficacy" "study_hours"   "program"      </span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5] "study_per_day"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="your-turn-7" class="level3 unnumbered your-turn">
-<h3 class="unnumbered anchored" data-anchor-id="your-turn-7">Your turn</h3>
-<p>Look at the column names again with <code>names(survey)</code> and check that <code>id</code> is no longer there. What other function could you use to check this?</p>
-</section>
-</section>
-<section id="making-a-new-variable" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="making-a-new-variable"><span class="header-section-number">6.4</span> Making a new variable</h2>
-<p>We can build a new column from the columns we already have. Give the new column a name with <code>$</code>, and put a calculation on the right of the arrow <code>&lt;-</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>study_per_day <span class="ot">&lt;-</span> survey<span class="sc">$</span>study_hours <span class="sc">/</span> <span class="dv">7</span>   <span class="co"># weekly hours -&gt; daily hours</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(survey)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   age self_efficacy study_hours program study_per_day</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  25            40           8       1     1.1428571</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  17            31          18       2     2.5714286</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  22            24           6       1     0.8571429</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  20            31          14       3     2.0000000</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  21            35          13       1     1.8571429</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  18            30          16       2     2.2857143</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>The new column <code>study_per_day</code> now appears in the table.</p>
+<p>Only remove a column when it really contains no information. Never remove the <code>id</code>: you need it to find people back.</p>
 <section id="your-turn-8" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-8">Your turn</h3>
-<p>Make a new variable <code>study_per_day_rounded</code> that rounds <code>study_per_day</code> to whole numbers, using the function <code>round()</code>. Then look at the first rows.</p>
+<p><strong>6c.</strong> Look at your summary from exercise 5c again. Is there a variable in your data that contains no information, for example a constant? If so, remove it, and check with <code>names(survey)</code> that it is gone.</p>
 </section>
 </section>
-<section id="putting-values-into-categories" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="putting-values-into-categories"><span class="header-section-number">6.5</span> Putting values into categories</h2>
+<section id="putting-values-into-categories" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="putting-values-into-categories"><span class="header-section-number">6.4</span> Putting values into categories</h2>
 <p><strong>Categorizing</strong> means turning a number into groups. A common tool is <code>ifelse()</code>. It takes three parts: a test, the value if the test is <code>TRUE</code>, and the value if it is <code>FALSE</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>efficacy_level <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(survey<span class="sc">$</span>self_efficacy <span class="sc">&gt;=</span> <span class="dv">32</span>, <span class="st">"higher"</span>, <span class="st">"lower"</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(survey<span class="sc">$</span>efficacy_level)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; higher  lower </span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     16     14</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>efficacy_level <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(survey<span class="sc">$</span>self_efficacy <span class="sc">&gt;=</span> <span class="dv">32</span>, <span class="st">"higher"</span>, <span class="st">"lower"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The function <code>table()</code> <strong>counts</strong> how often each value appears. Here it shows how many people are in the <code>"higher"</code> group and how many in the <code>"lower"</code> group. We use <code>table()</code> a lot when describing categories, and look at it again in the next section.</p>
+<p>The new variable holds text: <code>"higher"</code> or <code>"lower"</code>. For categories, R has a special class: <strong>factor</strong> (see the section <em>Variable classes</em>). We turn a variable into a factor with the function <code>factor()</code>. Then <code>summary()</code> shows how many people are in each group:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>efficacy_level <span class="ot">&lt;-</span> <span class="fu">factor</span>(survey<span class="sc">$</span>efficacy_level)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survey<span class="sc">$</span>efficacy_level)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; higher  lower </span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     16     14</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The same works for categories that are stored as numbers, such as <code>program</code>. We do not need to give the codes 1, 2, and 3 new names, as long as we know what each code means. So make sure you know what each code in your data stands for.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>program <span class="ot">&lt;-</span> <span class="fu">factor</span>(survey<span class="sc">$</span>program)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survey<span class="sc">$</span>program)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1  2  3 </span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10  9 11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <section id="your-turn-9" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-9">Your turn</h3>
-<p>Make a variable <code>studies_a_lot</code> that is <code>"yes"</code> when <code>study_hours</code> is 14 or more, and <code>"no"</code> otherwise. Then count the groups with <code>table()</code>.</p>
+<p><strong>6d.</strong> Choose a numeric variable in your data and make two groups with <code>ifelse()</code>, for example <code>"young"</code> and <code>"old"</code> from age. If your independent variable is numeric, use your independent variable. Choose a sensible cut-off value, for example the median from <code>summary()</code>.</p>
+<p><strong>6e.</strong> Turn your new variable into a factor with <code>factor()</code>, and count the groups with <code>summary()</code>.</p>
+<p><strong>6f.</strong> Did you find variables that are stored as a number, but are really a category (exercise 5f)? Turn them into factors too, and check them with <code>summary()</code>.</p>
 </section>
-<p><strong>Recoding</strong> means changing values into clearer ones. Our <code>program</code> column holds the codes 1, 2, and 3, but those numbers are hard to read. We can make a new column with real names. We start it as <code>NA</code> (R’s word for “not available / empty”) and then fill it in:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>program_name <span class="ot">&lt;-</span> <span class="cn">NA</span>   <span class="co"># a new, empty column</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>program_name[survey<span class="sc">$</span>program <span class="sc">==</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">"Pedagogy"</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>program_name[survey<span class="sc">$</span>program <span class="sc">==</span> <span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="st">"Psychology"</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>survey<span class="sc">$</span>program_name[survey<span class="sc">$</span>program <span class="sc">==</span> <span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">"Sociology"</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(survey<span class="sc">$</span>program_name)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Pedagogy Psychology  Sociology </span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         10          9         11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Read one of those lines as: “for the rows where <code>program</code> equals 1, set <code>program_name</code> to Pedagogy.” We kept the original <code>program</code> column, which is good practice: never throw away the raw values. As before, testing “is equal to” needs <strong>two</strong> equals signs <code>==</code>.</p>
 <hr>
 </section>
 </section>
@@ -483,79 +527,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Now that the data is clean, we describe it. This is the first step of almost every study: who is in the sample, and how are the values spread out?</p>
 <section id="counting-categories-with-table" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="counting-categories-with-table"><span class="header-section-number">7.1</span> Counting categories with table()</h2>
-<p>For categories (text variables), we count how often each value appears with <code>table()</code>.</p>
+<p>For categorical variables, we count how often each value appears with <code>table()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(survey<span class="sc">$</span>program_name)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Pedagogy Psychology  Sociology </span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;         10          9         11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(survey<span class="sc">$</span>program)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  1  2  3 </span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 10  9 11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="numbers-in-short-mean-and-sd" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="numbers-in-short-mean-and-sd"><span class="header-section-number">7.2</span> Numbers in short: mean and sd</h2>
-<p>For numbers, the average (<code>mean()</code>), the median (<code>median()</code>), and the standard deviation (<code>sd()</code>) give a quick picture.</p>
+<section id="numbers-in-short-mean-median-and-sd" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="numbers-in-short-mean-median-and-sd"><span class="header-section-number">7.2</span> Numbers in short: mean, median, and sd</h2>
+<p>For numbers, the average (<code>mean()</code>), the median (<code>median()</code>), and the standard deviation (<code>sd()</code>) give a summary of the center and spread.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(survey<span class="sc">$</span>self_efficacy)   <span class="co"># average self-efficacy</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 33.23333</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(survey<span class="sc">$</span>self_efficacy)     <span class="co"># how spread out the scores are</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 6.043996</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="histograms-with-hist" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="histograms-with-hist"><span class="header-section-number">7.3</span> Histograms with hist()</h2>
-<p>A <strong>histogram</strong> shows how a numeric variable is distributed. It puts the values into bars: tall bars mean many people have those values.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(survey<span class="sc">$</span>self_efficacy,</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">breaks =</span> <span class="dv">10</span>,                     <span class="co"># roughly how many bars</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"steelblue"</span>,               <span class="co"># colour of the bars</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Self-efficacy scores"</span>,   <span class="co"># title</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"score"</span>)                  <span class="co"># label for the x-axis</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="r_tutorial_week_02_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Each part inside the brackets is an <strong>argument</strong> that changes the plot: <code>main</code> renames the title, <code>xlab</code> renames the x-axis label, <code>breaks</code> sets roughly how many bars there are, and <code>col</code> sets the colour of the bars. Try changing them and run the line again to see the effect.</p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Going further (optional): nicer graphics with ggplot2">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Going further (optional): nicer graphics with ggplot2
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The plots from <code>hist()</code> are fine for a quick look. For nicer graphics, many people use the <strong>package</strong> <code>ggplot2</code>. You install it once and load it each session:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ggplot2"</span>)   <span class="co"># once</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)              <span class="co"># each session</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(survey, <span class="fu">aes</span>(<span class="at">x =</span> self_efficacy)) <span class="sc">+</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">bins =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Self-efficacy scores"</span>, <span class="at">x =</span> <span class="st">"score"</span>, <span class="at">y =</span> <span class="st">"count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>You do not need <code>ggplot2</code> for this course, but it is good to know it exists.</p>
-</div>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(survey<span class="sc">$</span>self_efficacy)     <span class="co"># average self-efficacy</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 33.23333</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(survey<span class="sc">$</span>self_efficacy)   <span class="co"># the middle value</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 33</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(survey<span class="sc">$</span>self_efficacy)       <span class="co"># how spread out the scores are</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 6.043996</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="your-turn-10" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-10">Your turn</h3>
-<p>Make a histogram of <code>age</code>. Give it a clear title and an x-axis label, and try a colour of your choice with <code>col</code> and a different number of <code>breaks</code>. Then print the mean and median of <code>age</code>: are they similar or different? Argue why, and relate your answer to the histogram you just plotted.</p>
+<p>Describe your sample as well as you can:</p>
+<p><strong>7a.</strong> Use <code>table()</code> for your categorical variables.</p>
+<p><strong>7b.</strong> Use <code>mean()</code>, <code>median()</code>, and <code>sd()</code> for your numeric variables.</p>
 </section>
 </section>
-<section id="boxplots-with-boxplot" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="boxplots-with-boxplot"><span class="header-section-number">7.4</span> Boxplots with boxplot()</h2>
-<p>A <strong>boxplot</strong> is another way to show the distribution of a numeric variable. The thick line is the middle value (the median), the box holds the middle half of the people (the interquartile range), and the lines reach out to the smallest and largest typical values.</p>
+<section id="histograms-with-hist" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="histograms-with-hist"><span class="header-section-number">7.3</span> Histograms with hist()</h2>
+<p>A <strong>histogram</strong> shows how a numeric variable is distributed. It puts the values into bars: tall bars mean many people have those values. The simplest histogram needs only the variable:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(survey<span class="sc">$</span>study_hours,</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Study hours per week"</span>,</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"hours"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(survey<span class="sc">$</span>self_efficacy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -564,12 +566,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Boxplots are useful when you <strong>compare groups</strong>. We do that with a tilde <code>~</code>, which you read as “by”. The variable before the <code>~</code> is the number; the variable after it is the group.</p>
+<p>You can change the plot with extra options:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(study_hours <span class="sc">~</span> program_name,</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">data =</span> survey,</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Study hours by programme"</span>,</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"hours per week"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(survey<span class="sc">$</span>self_efficacy,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">breaks =</span> <span class="dv">10</span>,                     <span class="co"># roughly how many bars</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"steelblue"</span>,               <span class="co"># colour of the bars</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Self-efficacy scores"</span>,   <span class="co"># title</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"score"</span>)                  <span class="co"># label for the x-axis</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -578,10 +581,76 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Now you can see whether students in some programmes study more than in some others in your sample.</p>
+<p>Each part inside the brackets is an <strong>argument</strong> that changes the plot: <code>main</code> renames the title, <code>xlab</code> renames the x-axis label, <code>breaks</code> sets roughly how many bars there are, and <code>col</code> sets the colour of the bars. Try changing them and run the line again to see the effect.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Going further (optional): nicer graphics with ggplot2">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Going further (optional): nicer graphics with ggplot2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The plots from <code>hist()</code> are fine for a quick look. For nicer graphics, many people use the <strong>package</strong> <code>ggplot2</code>. This is how you can do it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ggplot2"</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(survey, <span class="fu">aes</span>(<span class="at">x =</span> self_efficacy)) <span class="sc">+</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">bins =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Self-efficacy scores"</span>, <span class="at">x =</span> <span class="st">"score"</span>, <span class="at">y =</span> <span class="st">"count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>You do not need <code>ggplot2</code> for this course, but it is good to know it exists. If you have time left, try to make a histogram with <code>ggplot2</code> and explore some of its options.</p>
+</div>
+</div>
+</div>
 <section id="your-turn-11" class="level3 unnumbered your-turn">
 <h3 class="unnumbered anchored" data-anchor-id="your-turn-11">Your turn</h3>
-<p>Make a boxplot of <code>self_efficacy</code> <strong>by</strong> <code>program_name</code>. Which programme has the highest middle value? What can you conclude from it?</p>
+<p><strong>7c.</strong> Make a histogram of your dependent variable. Give it a clear title and an x-axis label, and try a colour of your choice with <code>col</code> and a different number of <code>breaks</code>.</p>
+<p><strong>7d.</strong> Print the mean and median of your dependent variable: are they similar or different? Argue why, and relate your answer to the histogram you just plotted.</p>
+</section>
+</section>
+<section id="boxplots-with-boxplot" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="boxplots-with-boxplot"><span class="header-section-number">7.4</span> Boxplots with boxplot()</h2>
+<p>A <strong>boxplot</strong> is another way to show the distribution of a numeric variable.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(survey<span class="sc">$</span>study_hours,</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Study hours per week"</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"hours"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="r_tutorial_week_02_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="your-turn-12" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-12">Your turn</h3>
+<p><strong>7e.</strong> Make a boxplot of your dependent variable. What does the thick line tell you? What do the box and the whiskers (the lines above and below the box) tell you? Compare your boxplot with the values from <code>summary()</code> to check your answer.</p>
+</section>
+<p>Boxplots are useful when you <strong>compare groups</strong>. We do that with a tilde <code>~</code>, which you read as “by”. The variable before the <code>~</code> is the <strong>dependent variable</strong> (a number); the variable after it is the <strong>independent variable</strong>, which must be <strong>groups</strong>. If your independent variable is numeric, use the groups you made from it in exercise 6d.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(study_hours <span class="sc">~</span> program,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">data =</span> survey,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Study hours by programme"</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"hours per week"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="r_tutorial_week_02_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Now you can see whether students in some programmes study more than in some others in your sample.</p>
+<section id="your-turn-13" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-13">Your turn</h3>
+<p><strong>7f.</strong> Make a boxplot of your dependent variable <strong>by</strong> your independent variable: <code>boxplot(your_dv ~ your_iv, data = survey)</code>. Give it a clear title and axis labels.</p>
+<p><strong>7g.</strong> Which group has the highest middle value? What is your preliminary answer to your research question?</p>
 </section>
 <hr>
 </section>
@@ -590,11 +659,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 data-number="8"><span class="header-section-number">8</span> Saving your cleaned data</h1>
 <p>You changed the data, so save the clean version under a <strong>new</strong> name. This keeps the original file safe. We use <code>write.csv()</code> and add <code>row.names = FALSE</code> so R does not add an extra column of row numbers.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(survey, <span class="st">"data/class_survey_clean.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(survey, <span class="st">"class_survey_clean.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="your-turn-12" class="level3 unnumbered your-turn">
-<h3 class="unnumbered anchored" data-anchor-id="your-turn-12">Your turn</h3>
-<p>Save your cleaned <code>survey</code> as <code>class_survey_clean.csv</code> in your <code>research_methods</code> folder. Then check in the <strong>Files</strong> pane (bottom-right) that the new file is there. Also save your script.</p>
+<section id="your-turn-14" class="level3 unnumbered your-turn">
+<h3 class="unnumbered anchored" data-anchor-id="your-turn-14">Your turn</h3>
+<p><strong>8a.</strong> Save your cleaned <code>survey</code> as <code>class_survey_clean.csv</code> in your <code>quantitative_research_methods</code> folder. Then check in the <strong>Files</strong> pane (bottom-right) that the new file is there.</p>
+<p><strong>8b.</strong> Save your script.</p>
+<p><strong>8c.</strong> Read the list in the recap below and ask yourself if you understand everything in it.</p>
+<p><strong>8d.</strong> Let a teacher know that you have completed this week’s assignment (well done!). Show your script and ask any questions that you still have.</p>
 </section>
 <hr>
 </section>
@@ -605,10 +677,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>load a CSV file with <code>read.csv()</code> and store it as a data frame;</li>
 <li>reach a single column with <code>$</code>, and a single cell with <code>[row, column]</code>;</li>
 <li>inspect data with <code>nrow()</code>, <code>ncol()</code>, <code>names()</code>, <code>head()</code>, <code>summary()</code>, <code>View()</code>, and check a column’s type with <code>class()</code>;</li>
+<li>check your data for extreme values, constants, and skewed distributions;</li>
+<li>make new variables, such as an id with <code>1:nrow()</code>, and remove ones you do not need;</li>
 <li>filter rows with a condition;</li>
-<li>make new variables and remove ones you do not need;</li>
-<li>recode values into clear labels and put numbers into categories;</li>
-<li>describe your sample with <code>table()</code>, <code>mean()</code>, <code>sd()</code>, <code>hist()</code>, and <code>boxplot()</code>;</li>
+<li>put numbers into categories and turn categories into factors;</li>
+<li>describe your sample with <code>table()</code>, <code>mean()</code>, <code>median()</code>, <code>sd()</code>, <code>hist()</code>, and <code>boxplot()</code>;</li>
 <li>save a cleaned dataset with <code>write.csv()</code>.</li>
 </ul>
 <p>A small cheat sheet to keep:</p>
@@ -622,7 +695,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>Load a CSV</td>
-<td><code>read.csv("data/file.csv")</code></td>
+<td><code>read.csv("file.csv")</code></td>
 </tr>
 <tr class="even">
 <td>View a data frame</td>
@@ -649,44 +722,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>summary(df)</code></td>
 </tr>
 <tr class="even">
+<td>Make an id</td>
+<td><code>df$id &lt;- 1:nrow(df)</code></td>
+</tr>
+<tr class="odd">
 <td>Keep some rows (filter)</td>
 <td><code>df[df$age &gt;= 18, ]</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Make a new variable</td>
 <td><code>df$new &lt;- df$x / 7</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Remove a variable</td>
 <td><code>df$old &lt;- NULL</code></td>
-</tr>
-<tr class="odd">
-<td>Recode a value</td>
-<td><code>df$x[df$x == 1] &lt;- "label"</code></td>
 </tr>
 <tr class="even">
 <td>Category from a rule</td>
 <td><code>ifelse(df$x &gt;= 32, "higher", "lower")</code></td>
 </tr>
 <tr class="odd">
+<td>Make a factor</td>
+<td><code>df$group &lt;- factor(df$group)</code></td>
+</tr>
+<tr class="even">
 <td>Count a category</td>
 <td><code>table(df$group)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Histogram</td>
 <td><code>hist(df$x)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Boxplot by group</td>
 <td><code>boxplot(y ~ group, data = df)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Save a CSV</td>
-<td><code>write.csv(df, "data/out.csv", row.names = FALSE)</code></td>
+<td><code>write.csv(df, "out.csv", row.names = FALSE)</code></td>
 </tr>
 </tbody>
 </table>
-<p>Well done. Keep your materials in the <code>research_methods</code> folder, we build directly on them next week.</p>
+<p>Well done. Keep your materials in the <code>quantitative_research_methods</code> folder, we build directly on them next week.</p>
 <hr>
 </section>
 
