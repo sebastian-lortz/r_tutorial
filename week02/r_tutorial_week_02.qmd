@@ -403,6 +403,10 @@ median(survey$self_efficacy)   # the middle value
 sd(survey$self_efficacy)       # how spread out the scores are
 ```
 
+::: {.callout-warning title="Watch out: missing values (NA)"}
+Real data often have **missing values**: for example, a person did not answer a question. R shows a missing value as `NA` ("not available"). If a variable has even one `NA`, then `mean()`, `median()`, and `sd()` give `NA` as the answer. Add `na.rm = TRUE` to remove the `NA`s before R computes, for example: `mean(survey$your_dv, na.rm = TRUE)`.
+:::
+
 ::: your-turn
 ### Your turn {.unnumbered}
 
