@@ -127,7 +127,7 @@ Every testing (e.g., t-tests) in this tutorial follows the same five steps. Lear
 
 ::: {.callout-note title="The five steps"}
 1.  **Hypotheses** -- write down the null and the alternative.
-2.  **Assumptions** -- check that a t-test is allowed for your data.
+2.  **Assumptions** -- check whether we can draw sensible conclusions when a t-test is applied to our data.
 3.  **Test statistic** -- compute the t-value.
 4.  **p-value** -- find the chance of that t-value, or a more extreme one, if your null hypothesis were true.
 5.  **Interpretation** -- decide about the null hypothesis, say what it means, and think about the size of the effect.
