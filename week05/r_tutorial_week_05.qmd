@@ -1,0 +1,686 @@
+---
+title: "r_tutorial_week_05"
+subtitle: "Werkcollege 5"
+author: "Sebastian A. J. Lortz"
+date: today
+date-format: "D MMMM YYYY"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: flatly
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  collapse = TRUE,
+  comment = "#>",
+  prompt = FALSE
+)
+```
+
+```{=html}
+<style>
+.your-turn {
+  background-color: #eaf4f1;
+  border-left: 5px solid #18bc9c;
+  padding: 0.6em 1em 0.6em 1em;
+  margin: 1em 0 1em 0;
+  border-radius: 4px;
+}
+.your-turn h3 { margin-top: 0; }
+</style>
+```
+
+```{r}
+#| include: false
+# This hidden block rebuilds the cleaned Week 2 dataset so this document
+# renders on its own. Students already have this file from Week 2.
+set.seed(2026)
+n_people <- 30
+survey <- data.frame(
+  age           = sample(17:25, n_people, replace = TRUE),
+  self_efficacy = round(rnorm(n_people, mean = 32, sd = 6)),
+  study_hours   = pmax(round(rnorm(n_people, mean = 14, sd = 5)), 2),
+  program       = sample(1:3, n_people, replace = TRUE)
+)
+survey$study_per_day <- survey$study_hours / 7
+survey$id <- 1:nrow(survey)
+survey$efficacy_level <- ifelse(survey$self_efficacy >= 32, "higher", "lower")
+write.csv(survey, "class_survey_clean.csv", row.names = FALSE)
+```
+
+# How to use this tutorial {.unnumbered}
+
+Welcome back! In Week 4 you learned to **test** a claim with a t-test. You compared one mean to a known value, and you compared the means of two groups.
+
+This week we look at **relations between two variables**. For example: *do older students study fewer hours?* The tool we use is **simple regression**. You will see that regression is not a completely new tool: the two-group t-test from Week 4 is actually a special case of it.
+
+We work in two parts:
+
+1.  **A number by two groups**: we compare a t-test with a regression model that uses a **dummy variable**.
+2.  **A number by a number**: we draw a scatterplot, fit a regression line, and check the assumptions.
+
+Work through this page carefully, from top to bottom. Every short explanation is followed by a **Your turn** task to do yourself. Each task has its own code: the number of the section and a letter, for example 4c. Use this code when you have a question, for example "Week 5, exercise 4c".
+
+As in the previous weeks, the explanations show examples with an **example dataset**, and in the **Your turn** tasks you work with your own data. In the tasks, `your_dv` and `your_iv` are **placeholders**: replace them with the names of your own dependent and independent variable.
+
+General tips:
+
+-   Read each part slowly and in order. Each step builds on the one before it.
+-   Type the code yourself instead of copying and pasting it. You learn faster this way.
+-   Errors are normal. Read the message and try again.
+-   If you are stuck, check the FAQ or ask a teacher.
+-   Save your work often.
+
+------------------------------------------------------------------------
+
+# Start workflow
+
+We begin, as always, with the **start workflow**:
+
+1.  Log in to the **UWP** at [uwp.rug.nl](https://uwp.rug.nl) and open the UWP desktop.
+2.  Open **RStudio**: click on the RStudio application.
+3.  Set the **working directory**: click *Session* \> *Set Working Directory* \> *Choose Directory*, and choose your `quantitative_research_methods` folder.
+4.  Open a **new script**: click *File* \> *New File* \> *R Script*.
+5.  On the first line, write a comment with the title, for example: `# R tutorial - Week 5`.
+6.  Save the script as `week5.R` in your `quantitative_research_methods` folder.
+7.  Load your cleaned data from Week 2 into an object called `survey`:
+
+```{r}
+survey <- read.csv("class_survey_clean.csv")
+```
+
+::: {.callout-warning title="Watch out"}
+If you see `Error: cannot open file ...`, R cannot find the file. Check that your working directory is `quantitative_research_methods` (run `getwd()` to print it), and that `class_survey_clean.csv` really sits in that folder.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**1a.** Complete the **start workflow** and load `survey`. Check that `survey` appears in the **Environment** pane (top-right).
+:::
+
+------------------------------------------------------------------------
+
+# The five steps, once more
+
+In Week 4 you learned that every hypothesis test follows the **same five steps**. This week we use them again, now for regression. Keep this list next to you: you will use it in every test for the rest of the course.
+
+::: {.callout-note title="The five steps"}
+1.  **Hypotheses** -- write down the null and the alternative.
+2.  **Assumptions** -- check whether we can draw sensible conclusions when the test is applied to our data.
+3.  **Test statistic** -- compute the t-value.
+4.  **p-value** -- find the chance of that t-value, or a more extreme one, if the null hypothesis were true.
+5.  **Interpretation** -- decide about the null hypothesis, say what it means **in context**, and think about the size of the effect.
+:::
+
+Step 5 deserves a reminder. Statistics does **not** give you an automatic, "objective" answer. A p-value and an estimate are **tools**. You still have to **interpret** them yourself: How big is the effect, in real units? Does it matter for practice? How good is the sample? Two researchers can look at the same output and write slightly different, but both reasonable, conclusions, as long as they explain their reasoning.
+
+------------------------------------------------------------------------
+
+# Part 1 -- A number by two groups: t-test and regression
+
+We start with a question you already know from Week 4: *do Pedagogy and Psychology students differ in self-efficacy?* We answer it twice: once with a t-test, and once with regression. Then we compare the two outputs.
+
+We keep only the two programmes, code 1 (Pedagogy) and code 2 (Psychology), exactly like last week. For your own data, use the two groups of your independent variable (`your_iv`), as in Week 4.
+
+```{r}
+two_programs <- survey[survey$program %in% c(1, 2), ]
+```
+
+## Look first: a boxplot and the group means
+
+Before any test, always **look** at the data:
+
+```{r}
+boxplot(self_efficacy ~ program,
+        data = two_programs,
+        main = "Self-efficacy by programme",
+        ylab = "self-efficacy score")
+```
+
+Now the group means and the **raw difference** between them. "Raw" means: in the original units of the scale (here, scale points), not converted into some other unit.
+
+```{r}
+mean_ped <- mean(two_programs$self_efficacy[two_programs$program == 1])   # Pedagogy
+mean_psy <- mean(two_programs$self_efficacy[two_programs$program == 2])   # Psychology
+
+mean_ped
+mean_psy
+mean_psy - mean_ped   # the raw difference: Psychology minus Pedagogy
+```
+
+The raw difference is the easiest effect size to understand: "Psychology students score, on average, this many points higher (or lower) than Pedagogy students."
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**3a.** Make the boxplot and compute the two group means and the raw difference for **your own** two groups. Write down the raw difference.
+
+**3b.** Is the raw difference large or small compared to the range of the scale?
+:::
+
+## The t-test (from Week 4)
+
+We run the two-sample t-test. This time we add `var.equal = TRUE`. This tells R to assume that both groups have the **same spread** in the population. We do this here **only** because regression makes the same assumption, so the two outputs will match exactly. (In Week 4 we used Welch's test, which does not need this assumption.)
+
+```{r}
+t.test(self_efficacy ~ program, data = two_programs, var.equal = TRUE)
+```
+
+Write down four numbers from this output: the **t-value**, the **p-value**, and the two **group means**.
+
+## Making a dummy variable
+
+Regression works with numbers. So we turn the group into a number with a **dummy variable**. A dummy variable has only two values:
+
+-   `0` for the **reference group** (here: Pedagogy),
+-   `1` for the other group (here: Psychology).
+
+We make it with `ifelse()` from Week 2:
+
+```{r}
+two_programs$psychology <- ifelse(two_programs$program == 2, 1, 0)
+table(two_programs$program, two_programs$psychology)   # check: every code-1 row is 0, every code-2 row is 1
+```
+
+::: {.callout-note title="Example: reading a dummy"}
+A dummy is named after the group that gets the `1`. So `psychology = 1` means "this person studies Psychology", and `psychology = 0` means "this person does **not** study Psychology" (here: studies Pedagogy).
+:::
+
+::: {.callout-tip collapse="true" title="Going further (optional): R can make the dummy for you"}
+If you put a factor straight into a regression, R makes the dummy itself. It uses the first group as the reference group (here: code 1, Pedagogy). So `lm(self_efficacy ~ as.factor(program), data = two_programs)` gives the same result. This also works for more than two groups, which you will need next year. Making the dummy by hand helps you see what happens.
+:::
+
+## The regression with the dummy
+
+**Regression** describes how a dependent variable changes with an independent variable, using a straight line. We fit a regression model with the function `lm()`, which stands for **linear model**. The formula form `y ~ x` is the same as in `boxplot()` and `t.test()`: the **dependent variable** (y) comes before the `~`, the **independent variable** (x) after it.
+
+```{r}
+model_dummy <- lm(self_efficacy ~ psychology, data = two_programs)
+summary(model_dummy)
+```
+
+Look at the table under `Coefficients:`. It has two rows:
+
+-   `(Intercept)`: the predicted score when the dummy is `0`. That is the **mean of Pedagogy**.
+-   `psychology`: how much the prediction changes when the dummy goes from `0` to `1`. That is the **raw difference** between the two means (Psychology minus Pedagogy).
+
+Check this yourself:
+
+```{r}
+coef(model_dummy)     # intercept and slope
+c(mean_ped, mean_psy - mean_ped)   # Pedagogy mean, and the raw difference
+```
+
+## Comparing the two outputs
+
+Now compare the t-test and the regression side by side:
+
+| What                | t-test output              | regression output                   |
+|---------------------|----------------------------|-------------------------------------|
+| Mean of Pedagogy    | `mean in group 1`          | `(Intercept)` estimate              |
+| Raw difference      | difference of the two means | `psychology` estimate              |
+| t-value             | `t`                        | `t value` in the `psychology` row   |
+| p-value             | `p-value`                  | `Pr(>\|t\|)` in the `psychology` row  |
+
+::: your-turn
+### Your turn {.unnumbered}
+
+For **your own** two groups:
+
+**3c.** Run `t.test()` with `var.equal = TRUE`.
+
+**3d.** Make a dummy variable with `ifelse()` and check it with `table()`.
+
+**3e.** Run `lm()` with the dummy and look at `summary()`. Compare the intercept and the slope with your group means and raw difference from exercise 3a: are they the same? What does each number mean?
+
+**3f.** Copy the table above into your script as comments, and fill in your own numbers in both columns. What similarities do you see between the two outputs? Which hypothesis does each of the two t-values in the regression output test?
+
+**3g.** Write a conclusion of two or three sentences. Use the **raw difference** (in scale points), the p-value, and say what the difference means for practice.
+:::
+
+The t-value of the slope has the **same size** as the t-value of the t-test. The **sign** can be different, because `t.test()` subtracts in the order Pedagogy minus Psychology, and our dummy measures Psychology minus Pedagogy. The p-value is exactly the same. (The t-value in the `(Intercept)` row tests whether the mean of the reference group is 0, which is rarely an interesting question.)
+
+So a two-group t-test (with equal spreads) and a regression with a dummy are **the same test**. Regression is the more general tool: next you will see that it also works when x is a number instead of a group.
+
+------------------------------------------------------------------------
+
+# Part 2 -- A number by a number: simple regression
+
+Now x is a number. Our example question: *do older students study fewer hours per week?*
+
+-   **Dependent variable** (y): `study_hours`, the variable we want to explain.
+-   **Independent variable** (x): `age`, the variable we use to explain it.
+
+## Look first: a scatterplot
+
+For two numeric variables, the right picture is a **scatterplot**: one dot per person, with x on the horizontal axis and y on the vertical axis. We use `plot()` with the same `y ~ x` formula:
+
+```{r}
+plot(study_hours ~ age,
+     data = survey,
+     pch = 19, col = "steelblue",
+     main = "Study hours by age",
+     xlab = "age (years)",
+     ylab = "study hours per week")
+```
+
+When you look at a scatterplot, ask three questions:
+
+1.  **Direction**: do the dots go up (positive), down (negative), or neither?
+2.  **Form**: do they follow a straight line, or a curve?
+3.  **Strength and odd points**: imagine a straight line through the dots that describes the relation. Are most dots close to this line, or far away from it? Are there dots that are much further away than the rest? We draw the actual line later with R.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**4a.** Choose a meaningful **continuous predictor** (x) for your dependent variable (y). Make a scatterplot with a title and clear axis labels.
+
+**4b.** Answer the three questions above in one sentence each.
+:::
+
+## A short recap: correlation
+
+You met the **correlation** ($r$) in the lecture. It is a number between $-1$ and $+1$ that describes how strongly two numeric variables move together **in a straight line**:
+
+-   $r$ close to $+1$: a strong positive relation (higher x, higher y).
+-   $r$ close to $-1$: a strong negative relation (higher x, lower y).
+-   $r$ close to $0$: no straight-line relation.
+
+```{r}
+cor(survey$age, survey$study_hours)
+```
+
+A correlation can also be tested, with $H_0: \rho = 0$ (no relation in the population; $\rho$ is the Greek letter "rho", the correlation in the population). The function `cor.test()` does this with a t-test:
+
+```{r}
+cor.test(survey$age, survey$study_hours)
+```
+
+Remember the `t`, `df`, and `p-value` here. You will see the same numbers again in a moment.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**4c.** Compute the correlation for your two variables with `cor()`, and test it with `cor.test()`.
+
+**4d.** Is the correlation positive or negative? Would you consider it strong or weak?
+:::
+
+## From correlation to a regression line
+
+The correlation tells you **how strongly** two variables are related. Regression tells you **how much** the predicted y changes when x goes up by one unit. It does this by drawing the best straight line through the dots. The line does not give y itself, but the **predicted** value of y:
+
+$$\hat{y} = a + b \cdot x$$
+
+-   $\hat{y}$ ("y-hat") is the **predicted** value of y.
+-   $a$ is the **intercept**: the predicted y when x is 0.
+-   $b$ is the **slope** (or **regression coefficient**): how much the predicted y changes when x goes up by **1**.
+
+We fit the model with `lm()`, exactly like in Part 1:
+
+```{r}
+model <- lm(study_hours ~ age, data = survey)
+coef(model)
+```
+
+We draw the line on top of the scatterplot with `abline()`:
+
+```{r}
+plot(study_hours ~ age,
+     data = survey,
+     pch = 19, col = "steelblue",
+     main = "Study hours by age, with regression line",
+     xlab = "age (years)",
+     ylab = "study hours per week")
+abline(model, col = "red", lwd = 2)
+```
+
+**Read the slope in words**, always in the units of your variables. Here the slope is `r round(coef(model)[2], 2)`: "for every year older, the predicted study time changes by `r round(coef(model)[2], 2)` hours per week." Because the slope is negative, older students are predicted to study **less**. A positive slope would mean they are predicted to study **more**. This raw slope is the effect size for regression: it tells you how big the relation is, in real units.
+
+::: {.callout-warning title="Watch out: the intercept is not always meaningful"}
+The intercept is the predicted y ($\hat{y}$) when x is **0**. Here that means the study hours of a student aged 0, which makes no sense. The intercept is needed to draw the line, but you often do not interpret it. In Part 1 it **was** meaningful, because x = 0 meant "Pedagogy".
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**4e.** Fit `lm()` for your dependent variable and your predictor, and draw the regression line on your scatterplot.
+
+**4f.** Write the slope in one sentence, in the real units of your variables (for example "for every extra hour of ..., the score goes up by ... points").
+:::
+
+## Predicted values and residuals
+
+For every person, the model gives a **predicted value** $\hat{y}$: the point on the line at that person's x. The person's real score is usually not exactly on the line. The distance between the real score and the predicted score is the **residual** (see the lecture for an image):
+
+$$\text{residual} = y - \hat{y}$$
+
+-   A **positive** residual: the person is **above** the line (scores higher than predicted).
+-   A **negative** residual: the person is **below** the line (scores lower than predicted).
+
+R gives you both with `fitted()` and `residuals()`:
+
+```{r}
+head(data.frame(age       = survey$age,
+                observed  = survey$study_hours,
+                predicted = round(fitted(model), 1),
+                residual  = round(residuals(model), 1)))
+```
+
+In a picture, the residuals are the vertical lines between each dot and the regression line:
+
+```{r}
+#| echo: false
+plot(study_hours ~ age,
+     data = survey,
+     pch = 19, col = "steelblue",
+     main = "Residuals: the distance from each dot to the line",
+     xlab = "age (years)",
+     ylab = "study hours per week")
+abline(model, col = "red", lwd = 2)
+segments(x0 = survey$age, y0 = fitted(model),
+         x1 = survey$age, y1 = survey$study_hours,
+         col = "grey60")
+```
+
+The regression line is the line that makes these residuals as **small as possible** (to be exact: it makes the sum of the squared residuals as small as possible). This is why the method is called **least squares**.
+
+A person with a very large residual lies far from the line. Such a person can **pull** the line towards them. This is why you looked for odd points in the scatterplot. We come back to this when we check the assumptions.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**4g.** Look at the first row of the table above. Check by hand (in R, as a calculator) that the residual is the observed value minus the predicted value.
+
+**4h.** Then use `coef(model)` to compute the predicted value yourself: `a + b * age`.
+:::
+
+------------------------------------------------------------------------
+
+# Testing the slope: the five steps
+
+Is the relation in our sample strong enough to say something about the population? We walk the five steps.
+
+## Step 1 -- Hypotheses
+
+We test whether the slope in the **population** ($\beta$, the Greek letter "beta") is zero. Just like in Week 4, we test against a specific value: here, 0.
+
+-   $H_0: \beta = 0$ -- there is **no** linear association between age and study hours in the population.
+-   $H_1: \beta \neq 0$ -- there **is** a linear association (positive or negative).
+
+This is a **two-sided** test, our default, just like in Week 4.
+
+::: {.callout-note collapse="true" title="A special case (optional): one-sided tests"}
+If you have a strong reason to expect one direction **before** you look at the data (for example "older students study **less**", $H_1: \beta < 0$), you could test one-sided. `summary()` always reports the two-sided p-value. For a one-sided test you halve it, but **only** if the slope goes in the direction you predicted. In this course, use two-sided unless you have a very good reason.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**5a.** Write down $H_0$ and $H_1$ for your own two variables, in words **and** with $\beta$.
+:::
+
+## Step 2 -- Assumptions
+
+Regression has more assumptions than the t-test:
+
+1.  **Linearity**: the relation between x and y is a straight line.
+2.  **Independent observations** (also called **independent errors**): one row per person, and people do not influence each other.
+3.  **Normality of the residuals**: the residuals are roughly normally distributed.
+4.  **Homoscedasticity**: the spread of the residuals is about the same for all values of x.
+5.  **No measurement error in x**: the independent variable is measured (almost) perfectly.
+
+A regression always gives you numbers, even when the model does not fit your data. So we must check the assumptions **before** we trust the t-value and the p-value. Most checks are done with **graphs** of the residuals.
+
+### Two assumptions you check by thinking
+
+Some assumptions cannot be seen in a plot. You check them by thinking about **how the data were collected**.
+
+-   **Independent observations.** Each person should appear only once, and people should not influence each other's answers. This is violated, for example, when you measure the same person twice, or when classmates fill in the questionnaire together.
+-   **No measurement error in x.** Regression assumes that the independent variable is measured (almost) perfectly. `age` is measured very precisely. A questionnaire score, such as self-efficacy, always contains some measurement error. You learn more about measurement in Year 2.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**5b.** For your own model, write one or two sentences on each of these two assumptions. How were your data collected? How precisely is your x measured?
+:::
+
+### Three assumptions you check with graphs
+
+R makes the diagnostic plots for you with `plot(model)`. We look at two of them.
+
+**Plot 1 -- Residuals vs Fitted: linearity and homoscedasticity.** This plot shows the predicted values on the x-axis and the residuals on the y-axis:
+
+```{r}
+plot(model, which = 1)
+```
+
+What you want to see:
+
+-   **Linearity:** the dots form a **random cloud** around the horizontal line at 0, **without a pattern**. The red line should be roughly flat. A clear curve (a U-shape or a hill) means the relation is not a straight line. Be careful: where there are only a few dots (often at the left and right ends), the red line can bend a lot and be misleading.
+-   **Homoscedasticity:** the vertical spread of the dots is about the **same** from left to right. A funnel shape, like a sideways V (`<` or `>`), means the spread is not equal: this is called **heteroscedasticity**.
+
+**Plot 2 -- Q-Q plot: normality of the residuals.** This plot compares the residuals with a perfect normal distribution:
+
+```{r}
+plot(model, which = 2)
+```
+
+What you want to see: the dots lie roughly **on the dashed line**. Small wiggles at the ends are normal. Dots that curve far away from the line, especially at both ends, point to non-normal residuals.
+
+You can also simply make a histogram of the residuals, as in Week 4:
+
+```{r}
+hist(residuals(model),
+     breaks = 10,
+     col = "steelblue",
+     main = "Histogram of the residuals",
+     xlab = "residual")
+```
+
+::: {.callout-warning title="Watch out: normality of the residuals, not of x or y"}
+The normality assumption is about the **residuals**, which is equivalent to the normality assumption about the distribution of y given x. The normality assumption is **not** about x or y themselves. A skewed x or y variable is not a problem in itself. Always check the residuals.
+:::
+
+::: {.callout-note title="Small samples are hard to judge"}
+With only 30 people, the plots always look a bit messy. Do not look for perfection. Look for **clear** patterns: a strong curve, a clear funnel, or dots far away from the rest. When in doubt, describe what you see and be careful in your conclusion.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**5c.** Make the two diagnostic plots and the histogram of the residuals for your own model.
+
+**5d.** For each of the three assumptions (linearity, homoscedasticity, normality of the residuals), write one sentence: what do you see, and is the assumption reasonable?
+:::
+
+### Observations that deviate
+
+In the scatterplot, you looked for dots far away from the rest. Here is why. A person with a very large residual lies far from the regression line, and can **pull** the line towards them, like a lever. The further this person's x value is from the middle of the other x values, the stronger the pull. Then one person can change the slope, and maybe your conclusion.
+
+A simple check: find the person with the largest residual, run the model again **without** that person, and compare the slopes. The function `abs()` makes every residual positive, and `which.max()` gives the row number of the largest value:
+
+```{r}
+largest <- which.max(abs(residuals(model)))   # the row with the largest residual
+survey[largest, c("age", "study_hours")]       # this person's values
+
+model_without <- lm(study_hours ~ age, data = survey[-largest, ])   # everyone except this person
+coef(model)           # with everyone
+coef(model_without)   # without this person
+```
+
+If the slope changes a lot, your conclusion depends on one person.
+
+::: {.callout-important title="Never remove people just to get a better result"}
+An observation that deviates is **not** automatically a mistake. Only remove a person when there is a **clear reason**, for example a typing error (an age of 190) or someone who does not belong to your population. If there is no such reason, keep everyone in the main analysis and **report both results**: "Without this student the slope was ..., so our conclusion depends (or does not depend) on this one person." Removing people until $p < 0.05$ is a serious research error.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**5e.** Find the person with the largest residual in your own model. Run the model again without this person, and compare the two slopes.
+
+**5f.** Is there a clear reason to remove this person (for example, an impossible value)? Write two sentences: does your conclusion change, and what would you report?
+:::
+
+## Step 3 -- The test statistic
+
+The t-value for the slope works like every t-value you have seen: the estimate, divided by its **standard error**.
+
+$$t = \frac{b - 0}{SE_b}$$
+
+The "$- 0$" is there because $H_0$ says the slope is 0. Both $b$ and its standard error are in the `summary()` output:
+
+```{r}
+summary(model)
+```
+
+In the `Coefficients:` table, the `age` row gives `Estimate` ($b$), `Std. Error` ($SE_b$), `t value`, and `Pr(>|t|)` (the p-value). We compute the t-value by hand from the table:
+
+```{r}
+coef_table <- summary(model)$coefficients
+coef_table        # the coefficients table on its own
+
+b    <- coef_table["age", "Estimate"]
+se_b <- coef_table["age", "Std. Error"]
+
+t_value <- (b - 0) / se_b
+t_value
+```
+
+::: {.callout-note title="Where does the standard error come from?"}
+The standard error of the slope is the **width of the sampling distribution of the slope**, just like the standard error of the mean in Week 3. Every statistic that you compute from a sample has a sampling distribution, not just the mean. If you drew many samples, each would give a slightly different slope. $SE_b$ tells you how much the slope wobbles from sample to sample. R computes it for you; you do not need the formula.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**5g.** Run `summary()` for your own model. Find $b$ and $SE_b$ in the table, and compute the t-value by hand. Check that it matches the `t value` in the output.
+:::
+
+## Step 4 -- The p-value
+
+You do not need to compute the p-value by hand: R gives it in the `summary()` output, in the column `Pr(>|t|)` of the `age` row. The t-value follows a t-distribution with $n - 2$ degrees of freedom (we lose 2: one for the intercept, one for the slope).
+
+::: {.callout-tip title="Correlation and regression give the same test"}
+Compare the `t`, `df`, and `p-value` in `summary()` with the output of `cor.test()` above. They are **identical**. Testing "the correlation is 0" and testing "the slope is 0" is the same test.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**5h.** Find the two-sided p-value for your slope in `summary()`. Check that it matches the p-value from `cor.test()`. On paper, you would look it up in Table B with $df = n - 2$.
+:::
+
+## How much does the model explain? R-squared
+
+The slope tells you **how much** y changes per unit of x. Another question is: **how well** does x predict y? Do the dots lie close to the line, or far away? This is measured by **R-squared** ($R^2$).
+
+$R^2$ is the **share of the differences in y** (the variance) that the model explains. It lies between 0 and 1:
+
+-   $R^2 = 0$: x explains nothing of the variance of y.
+-   $R^2 = 1$: x explains all of the variance of y (all dots on the line).
+
+```{r}
+summary(model)$r.squared
+```
+
+Multiply by 100 to read it as a percentage: "age explains about `r round(100 * summary(model)$r.squared)`% of the differences in study hours between students." The other part is explained by other things that are not in the model.
+
+In simple regression, $R^2$ is simply the correlation that we calculated earlier, squared:
+
+```{r}
+cor(survey$age, survey$study_hours)^2
+```
+
+::: {.callout-note title="Raw slope or R-squared?"}
+Both are useful, but they answer different questions. The **raw slope** says how big the change in y is, in real units: easy to judge for practice. $R^2$ (like the correlation) is **standardized**: it has no units, which makes it easier to compare across studies, but harder to judge for practice. In this course we focus on the raw slope and use $R^2$ as extra information.
+:::
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**5i.** Find $R^2$ for your model, and check that it equals your correlation squared. Write one sentence: "x explains about ...% of the differences in y."
+:::
+
+## Step 5 -- Interpretation
+
+Now we put everything together. A good conclusion answers these questions:
+
+1.  **The test:** does this give sufficient evidence to reject $H_0$?
+2.  **The size:** what is the raw slope, in real units?
+3.  **The meaning:** is this relation large enough to matter in practice? What does it mean for the people you study?
+4.  **The limits:** how good is the sample, in relation to the target population? Are the assumptions not violated? Are there observations that deviate?
+
+::: {.callout-note title="Example: a conclusion"}
+"In our sample of `r nrow(survey)` students, older students studied somewhat fewer hours: for every year older, about `r abs(round(coef(model)[2], 1))` hour less per week. This relation was **not** statistically significant ($t$(`r nrow(survey) - 2`) = `r round(t_value, 2)`, $p$ = `r round(summary(model)$coefficients["age", "Pr(>|t|)"], 3)`), so we do not have sufficient evidence to reject $H_0$. With only `r nrow(survey)` students we cannot say much about the population."
+:::
+
+Notice what this example does **not** say: it does not say "there is no relation". Not rejecting $H_0$ is not the same as proving $H_0$. And a significant result would not automatically mean an important result: with a very large sample, even a slope of a few minutes per year could become significant. You always have to judge the **size** of the effect in the **context** of your research question.
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**5j.** Write a short paragraph with the conclusion for your own model. Answer the four questions above. Use the raw slope (in real units), the t-value, and the p-value.
+:::
+
+------------------------------------------------------------------------
+
+# Recap: what you can now do
+
+Last week you tested means. This week you learned to describe and test **relations between two variables**. You can now:
+
+-   apply the **five steps** of a hypothesis test to regression;
+-   make a **dummy variable** with `ifelse()` and show that a regression with a dummy gives the same test as a t-test;
+-   read the **intercept** and **slope** of a dummy regression as a group mean and a **raw mean difference**;
+-   make a **scatterplot** and compute and test a **correlation** with `cor()` and `cor.test()`;
+-   fit a **simple regression** with `lm()`, draw the line with `abline()`, and interpret the **slope** in real units;
+-   explain **predicted values** and **residuals**;
+-   name the five **assumptions** of regression and check them with `plot(model)`;
+-   check whether one **observation that deviates** changes your result;
+-   compute the **t-value** of the slope by hand and find the **p-value** in `summary()`;
+-   compute and interpret **R-squared**;
+-   write a conclusion that combines the test, the size of the effect, and the **context**.
+
+A small cheat sheet to keep:
+
+| You want to... | You write... |
+|----|----|
+| Make a dummy variable | `df$d <- ifelse(df$group == "B", 1, 0)` |
+| t-test with equal spreads | `t.test(y ~ group, data = df, var.equal = TRUE)` |
+| Scatterplot | `plot(y ~ x, data = df)` |
+| Correlation | `cor(df$x, df$y)` |
+| Test a correlation | `cor.test(df$x, df$y)` |
+| Fit a regression | `model <- lm(y ~ x, data = df)` |
+| Full output | `summary(model)` |
+| Intercept and slope | `coef(model)` |
+| Draw the line | `abline(model)` |
+| Predicted values / residuals | `fitted(model)`, `residuals(model)` |
+| Linearity and homoscedasticity | `plot(model, which = 1)` |
+| Normality of the residuals | `plot(model, which = 2)` |
+| Row with the largest residual | `which.max(abs(residuals(model)))` |
+| Model without one person | `lm(y ~ x, data = df[-row, ])` |
+| t-value of the slope by hand | `b / se_b` |
+| R-squared | `summary(model)$r.squared` |
+
+::: your-turn
+### Your turn {.unnumbered}
+
+**6a.** Save your script.
+
+**6b.** Read the list above and ask yourself if you understand everything in it.
+
+**6c.** Let a teacher know that you have completed this week's assignment (well done!). Show your script and ask any questions that you still have.
+:::
+
+Well done. Keep your materials in the `quantitative_research_methods` folder, we build directly on them next week.
+
+------------------------------------------------------------------------
