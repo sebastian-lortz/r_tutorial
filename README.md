@@ -12,16 +12,40 @@ Step-by-step R tutorials (Quarto `.qmd`, html + pdf) for first-year students wit
 | 4 | `r_tutorial_week_04.qmd` | Hypothesis testing: one-sample t-test by hand, Welch two-sample t-test, raw difference, Type I/II errors, power | `t.test()`, `pt()` |
 | 5 | `r_tutorial_week_05.qmd` | Simple regression: dummy vs t-test, correlation, slope test, R², assumptions, deviating observations | `lm()`, `summary()`, `cor.test()`, `plot(model)` |
 | 6 | `r_tutorial_week_06.qmd` | Threats to validity: comparable groups, confounding, dropout (example data `reading_support.csv`, on Brightspace) | `tapply()`, `prop.table()`, `is.na()`, `na.rm = TRUE` |
+| FAQ | `faq/r_tutorial_faq.qmd` | Common error messages and their solutions, for students | – |
  
 ## Rendering
  
-Render all weeks (HTML and PDF) from the repository folder in the Terminal:
+Render all weeks (HTML and PDF) and this README from the repository folder in the Terminal:
  
 ```bash
 for f in week0*/r_tutorial_week_0*.qmd; do quarto render "$f"; done
+quarto render faq/r_tutorial_faq.qmd
+quarto render README.md
 ```
  
+The teal **Your turn** box in the PDF files comes from the filter `your-turn.lua` (set in `_quarto.yml`).
+ 
 This needs R, Quarto and, for the PDF files, TinyTeX (install once with `quarto install tinytex`). Week 6 also writes `reading_support.csv` next to its `.qmd`; upload this file to Brightspace.
+ 
+## Adding an error to the FAQ
+ 
+Add each new error to `faq/r_tutorial_faq.qmd`, under the section that fits best (R cannot find something / R gives unexpected output / Something is wrong with my code / Problems with tests and models). Use this template, then render the FAQ again:
+ 
+```markdown
+## `Error in ... : the message, with ... for the part that changes`
+ 
+> For example:
+>
+> `the full message as a student saw it`
+ 
+**Problem:** What the message means, in simple words.
+ 
+**Solution:**
+ 
+1.  First thing to check.
+2.  Second thing to check.
+```
  
 ## Design conventions
  

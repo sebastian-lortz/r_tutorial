@@ -12,6 +12,7 @@ format:
     theme: flatly
   pdf:
     toc: true
+    toc-depth: 2
     number-sections: true
 ---
 

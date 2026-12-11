@@ -1,0 +1,287 @@
+---
+title: "r_tutorial_faq"
+subtitle: "FAQ: common errors and their solutions"
+author: "Sebastian A. J. Lortz"
+date: today
+date-format: "D MMMM YYYY"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: flatly
+  pdf:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  eval = FALSE,
+  collapse = TRUE,
+  comment = "#>",
+  prompt = FALSE
+)
+```
+
+```{=html}
+<style>
+.your-turn {
+  background-color: #eaf4f1;
+  border-left: 5px solid #18bc9c;
+  padding: 0.6em 1em 0.6em 1em;
+  margin: 1em 0 1em 0;
+  border-radius: 4px;
+}
+.your-turn h3 { margin-top: 0; }
+</style>
+```
+
+# How to use this FAQ {.unnumbered}
+
+This FAQ lists the **error messages** that students meet most often in the R tutorial, and how to solve them. Remember: errors are normal. An error does not mean that you did something stupid. It is R telling you that it does not understand your command.
+
+When you see an error:
+
+1.  **Read the message.** It starts with `Error`. Often the message already tells you what is wrong.
+2.  **Find the message in this FAQ.** Use the table of contents. The errors are grouped into four types of problems. In the headings, `...` stands for the part of the message that is different each time, such as the name of your object or file.
+3.  **Follow the solution** step by step, and run your code again.
+4.  **Still stuck?** Ask a teacher. Show them your script and the full error message.
+
+::: {.callout-note title="Error or warning?"}
+An **error** starts with `Error` and means that R stopped: your code did not work. A **warning** starts with `Warning` and means that R did run your code, but something may be wrong with the result. Do not ignore a warning: read it and check your result.
+:::
+
+::: {.callout-tip title="The exact wording can differ a little"}
+Depending on the version of R, an error message can look slightly different. For example, `Error: object 'Age' not found` can also appear as `Error:` with `! object 'Age' not found` on the next line. The important part is the same.
+:::
+
+------------------------------------------------------------------------
+
+# R cannot find something
+
+## `Error: object '...' not found`
+
+> For example:
+>
+> `Error: object 'Age' not found`
+
+**Problem:** The object (for example a dataset or a variable) that you are looking for does not exist in your **Environment**.
+
+**Solution:**
+
+1.  Check for typos in the object name. Remember that R is case-sensitive: `Age` and `age` are two different names.
+2.  Did you replace the **placeholder**? In the tutorial, `your_dv` and `your_iv` are placeholders. Replace them with the real names of your variables.
+3.  Check if the object is in your *Environment* pane (top-right in RStudio). If it is not there, you probably forgot to run the line that creates it. Run your script again from the top.
+4.  If the object is a variable in a data frame, use the name of the data frame and a dollar sign to address it, for example `survey$age`, and check if that gives output. If it gives `NULL`, check your dataset with `names(survey)` or `summary(survey)`: is the variable there? If it is not, you probably forgot to run the line that creates it.
+
+## `Error in install.packages : object '...' not found`
+
+> For example:
+>
+> `Error in install.packages : object 'ggplot2' not found`
+
+**Problem:** You forgot the quotation marks around the name of the package. Without quotation marks, R looks for an object with that name.
+
+**Solution:**
+
+1.  Put the package name in "quotation marks": `install.packages("ggplot2")`.
+2.  Check for typos in the package name.
+
+## `Error ... could not find function "..."`
+
+> For example:
+>
+> `Error in meen(survey$age) : could not find function "meen"`
+
+**Problem:** The function that you want to use is not available in R.
+
+**Solution:**
+
+1.  Check for typos in the function name. Remember that R is case-sensitive: `view()` does not exist, but `View()` does.
+2.  If the function comes from a **package**, install the package with `install.packages()` and load it with `library()`. For example, to use the function `ggplot()` from the package `ggplot2`:
+
+```{r}
+install.packages("ggplot2")
+library(ggplot2)
+```
+
+## `Error in file(file, "rt") : cannot open the connection`
+
+> For example, together with a warning:
+>
+> `cannot open file 'class_survey.cvs': No such file or directory`
+
+**Problem:** The file (for example a dataset) that you are trying to load with `read.csv()` is not in your working directory.
+
+**Solution:**
+
+1.  Check for typos in the file name.
+2.  Check if the file name is in "quotation marks".
+3.  Check if the extension `.csv` is part of the file name: `read.csv("class_survey.csv")`.
+4.  Check if the file is really in your `quantitative_research_methods` folder: open *File Explorer* on the UWP and go to your *X:* drive.
+5.  Check your working directory with `getwd()`. Is it your `quantitative_research_methods` folder? If not, set it again: *Session* \> *Set Working Directory* \> *Choose Directory*.
+
+## `Error in setwd("...") : cannot change working directory`
+
+**Problem:** The folder that you want to use as working directory does not exist, or R cannot find it.
+
+**Solution:**
+
+1.  Check for typos in the name of the folder.
+2.  Check if the folder really exists on your *X:* drive.
+3.  The easiest way: set the working directory with the menu, so you do not need to type the path. Click *Session* \> *Set Working Directory* \> *Choose Directory*, and choose your `quantitative_research_methods` folder.
+
+## `Error in ...$... : object of type 'closure' is not subsettable`
+
+> For example:
+>
+> `Error in df$age : object of type 'closure' is not subsettable`
+
+**Problem:** You used a name that R knows as a **function**, not as a dataset. This often happens when you copy code from a cheat sheet: there, `df` stands for "your data frame". But `df` (and also `data`) is already the name of a function in R.
+
+**Solution:**
+
+1.  Replace `df` by the name of your own data frame, for example `survey$age` instead of `df$age`.
+2.  Check that your data frame is in your *Environment* pane (top-right). If not, load it first with `read.csv()`.
+
+------------------------------------------------------------------------
+
+# R gives unexpected output
+
+## The result of a function (for example `mean()`) is `NA`
+
+**Problem:** The variable contains **missing values** (`NA`). If a variable has even one `NA`, functions such as `mean()`, `median()`, and `sd()` give `NA` as the answer.
+
+**Solution:** Tell R what to do with the missing values: add `na.rm = TRUE` to remove them before R computes.
+
+```{r}
+mean(survey$age, na.rm = TRUE)
+```
+
+## R shows a `+` in the Console, but gives no output
+
+**Problem:** The command you gave is valid, but not complete. For example, a closing bracket `)` or a closing quotation mark `"` is missing. R is waiting for the rest.
+
+**Solution:**
+
+1.  Click in the *Console* and press *Esc* on your keyboard. This stops the command, and the `>` symbol comes back.
+2.  Check the line in your script: does every opening bracket `(` have a closing bracket `)`? Does every opening quotation mark `"` have a closing one?
+3.  Run the line again.
+
+## `Warning: argument is not numeric or logical: returning NA`
+
+> For example, after `mean(survey$program_name)`
+
+**Problem:** You asked for a calculation, such as `mean()`, on a variable that holds text (or categories). R cannot compute a mean of text, so it gives `NA`.
+
+**Solution:**
+
+1.  Check the class of the variable with `class()`.
+2.  Think about whether the function makes sense for this variable. The mean of a category makes no sense: use `table()` to count the categories instead.
+
+## `Error in plot.new() : figure margins too large`
+
+**Problem:** The *Plots* pane (bottom-right) is too small for the plot.
+
+**Solution:** Make the *Plots* pane bigger by dragging its border, or click *Zoom* in the *Plots* pane. Then run the line again.
+
+------------------------------------------------------------------------
+
+# Something is wrong with my code
+
+## `Error: unexpected ... in "..."`
+
+> For example:
+>
+> `Error: unexpected string constant in "x <- c("a" "b""`
+
+**Problem:** R found a symbol in your command that should not be there.
+
+**Solution:** This is almost always a typo. Look at the end of the code that R shows between the quotation marks: the problem is usually right there. Common causes:
+
+-   a missing comma, for example `c("a" "b")` instead of `c("a", "b")`;
+-   a closing bracket too many, or one too few;
+-   forgetting the `c` when you make a vector, for example `("Man", "Woman")` instead of `c("Man", "Woman")`;
+-   a single `=` where you need `==` to test "is equal to", for example `survey[survey$age = 18, ]` instead of `survey[survey$age == 18, ]`.
+
+## `Error in ... : '...' must be numeric`
+
+> For example:
+>
+> `Error in hist.default(survey$name) : 'x' must be numeric`
+
+**Problem:** The function expects a certain **class** of data as input, but your variable has another class. For example, you try to make a histogram of a categorical variable, which does not make sense.
+
+**Solution:**
+
+1.  Check the class of your variable with `class()`.
+2.  Think about whether the function is appropriate for this kind of variable. For a categorical variable, use `table()` instead of `hist()`.
+3.  If the function is appropriate, but the variable has the wrong class (for example, numbers that are stored as text), ask a teacher.
+
+## `Error in [.data.frame(...) : undefined columns selected`
+
+> For example, after:
+>
+> `survey[survey$age >= 18]`
+
+**Problem:** You forgot the **comma** inside the square brackets. Without the comma, R thinks that you want to choose columns instead of rows.
+
+**Solution:** Add the comma: `survey[survey$age >= 18, ]`. The empty part after the comma means "keep all columns".
+
+## `Error in ... : incorrect number of dimensions`
+
+> For example:
+>
+> `Error in survey$age[1, 2] : incorrect number of dimensions`
+
+**Problem:** You used `[row, column]` on something that has no rows and columns. A single variable, such as `survey$age`, is a **vector**: it has only positions.
+
+**Solution:**
+
+1.  For a variable (vector), use one number: `survey$age[1]`.
+2.  For a data frame, use a row and a column: `survey[1, 2]`.
+
+## `Error in ... : argument "x" is missing, with no default`
+
+> For example, after `mean()`
+
+**Problem:** The function needs an **argument** (the input in the brackets), but you did not give it one.
+
+**Solution:** Put the input inside the brackets, for example `mean(survey$age)` instead of `mean()`.
+
+------------------------------------------------------------------------
+
+# Problems with tests and models
+
+## `Error in t.test.formula(...) : grouping factor must have exactly 2 levels`
+
+**Problem:** A two-sample t-test compares exactly **two** groups. Your independent variable has more than two groups.
+
+**Solution:** First keep only your two groups, then run the test on that smaller dataset:
+
+```{r}
+two_groups <- survey[survey$program %in% c(1, 2), ]
+t.test(self_efficacy ~ program, data = two_groups)
+```
+
+## `Error ... variable lengths differ` or `all arguments must have the same length`
+
+> For example:
+>
+> `Error in model.frame.default(...) : variable lengths differ`
+
+**Problem:** You combined variables that do not have the same number of values. This often happens when you mix variables from two different datasets, for example `reading$support` and `survey$age`, or a dataset and a smaller selection of it.
+
+**Solution:**
+
+1.  Check that all variables come from the **same** data frame.
+2.  For tests and models, use the formula form with `data =`, so that R takes all variables from one dataset: `lm(study_hours ~ age, data = survey)`.
+
+------------------------------------------------------------------------
+
+# My error is not in this FAQ
+
+Ask a teacher. Show your script and the full error message, so we can help you quickly. We add new errors to this FAQ during the course.

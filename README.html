@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -79,7 +114,7 @@ window.Quarto = {
 
 <section id="r-tutorial-research-methods-year-1" class="level1">
 <h1>R tutorial – Research Methods, Year 1</h1>
-<p>Step-by-step R tutorials (Quarto <code>.qmd</code>, html + pdf) for first-year students with no programming experience. Each week explains an idea and lets students try it in <strong>Your turn</strong> tasks. Students work in one folder, <code>research_methods</code>, and build on the class survey data (<code>class_survey.csv</code>).</p>
+<p>Step-by-step R tutorials (Quarto <code>.qmd</code>, html + pdf) for first-year students with no programming experience. Each week explains an idea and lets students try it in <strong>Your turn</strong> tasks. Students work on the University Workplace (UWP), in one folder, <code>quantitative_research_methods</code>, on their X: drive, and build on the class survey data (<code>class_survey.csv</code>). The explanations use an example dataset; the <strong>Your turn</strong> tasks use the students’ own data, with the placeholders <code>your_iv</code> and <code>your_dv</code>.</p>
 <section id="weeks" class="level2">
 <h2 class="anchored" data-anchor-id="weeks">Weeks</h2>
 <table class="caption-top table">
@@ -101,41 +136,72 @@ window.Quarto = {
 <tr class="odd">
 <td>1</td>
 <td><code>r_tutorial_week_01.qmd</code></td>
-<td>Folders, RStudio, scripts, objects, vectors, indexing, functions, packages</td>
-<td><code>&lt;-</code>, <code>c()</code>, <code>[ ]</code>, <code>mean()</code>, <code>library()</code></td>
+<td>UWP, folders, RStudio, scripts, working directory, objects, vectors, indexing, functions</td>
+<td><code>&lt;-</code>, <code>c()</code>, <code>[ ]</code>, <code>mean()</code>, <code>getwd()</code></td>
 </tr>
 <tr class="even">
 <td>2</td>
 <td><code>r_tutorial_week_02.qmd</code></td>
 <td>Load, inspect, clean and describe the class data</td>
-<td><code>read.csv()</code>, <code>$</code>, <code>summary()</code>, <code>ifelse()</code>, <code>table()</code>, <code>hist()</code>, <code>boxplot()</code>, <code>write.csv()</code></td>
+<td><code>read.csv()</code>, <code>$</code>, <code>summary()</code>, <code>ifelse()</code>, <code>as.factor()</code>, <code>table()</code>, <code>hist()</code>, <code>boxplot()</code>, <code>write.csv()</code></td>
 </tr>
 <tr class="odd">
 <td>3</td>
 <td><code>r_tutorial_week_03.qmd</code></td>
-<td>Sample vs population, sampling distribution, standard error, 95% CI by hand</td>
+<td>Sample vs population, sampling distribution, standard error, 95% CI by hand (Table A)</td>
 <td><code>sample()</code>, <code>set.seed()</code>, <code>rnorm()</code>, <code>replicate()</code></td>
 </tr>
 <tr class="even">
 <td>4</td>
 <td><code>r_tutorial_week_04.qmd</code></td>
-<td>Hypothesis testing: one- and two-sample t-test, effect size, power</td>
-<td><code>t.test()</code>, <code>pt()</code>, <code>psych::cohen.d()</code></td>
+<td>Hypothesis testing: one-sample t-test by hand, Welch two-sample t-test, raw difference, Type I/II errors, power</td>
+<td><code>t.test()</code>, <code>pt()</code></td>
 </tr>
 <tr class="odd">
 <td>5</td>
 <td><code>r_tutorial_week_05.qmd</code></td>
-<td>Simple regression: dummy vs t-test, correlation, slope test, R², assumptions, influential cases</td>
-<td><code>lm()</code>, <code>summary()</code>, <code>confint()</code>, <code>cor.test()</code>, <code>plot(model)</code>, <code>cooks.distance()</code></td>
+<td>Simple regression: dummy vs t-test, correlation, slope test, R², assumptions, deviating observations</td>
+<td><code>lm()</code>, <code>summary()</code>, <code>cor.test()</code>, <code>plot(model)</code></td>
 </tr>
 <tr class="even">
 <td>6</td>
 <td><code>r_tutorial_week_06.qmd</code></td>
-<td>Threats to validity: comparable groups, confounding, subgroups, dropout, external validity</td>
+<td>Threats to validity: comparable groups, confounding, dropout (example data <code>reading_support.csv</code>, on Brightspace)</td>
 <td><code>tapply()</code>, <code>prop.table()</code>, <code>is.na()</code>, <code>na.rm = TRUE</code></td>
+</tr>
+<tr class="odd">
+<td>FAQ</td>
+<td><code>faq/r_tutorial_faq.qmd</code></td>
+<td>Common error messages and their solutions, for students</td>
+<td>–</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="rendering" class="level2">
+<h2 class="anchored" data-anchor-id="rendering">Rendering</h2>
+<p>Render all weeks (HTML and PDF) and this README from the repository folder in the Terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> week0<span class="pp">*</span>/r_tutorial_week_0<span class="pp">*</span>.qmd<span class="kw">;</span> <span class="cf">do</span> <span class="ex">quarto</span> render <span class="st">"</span><span class="va">$f</span><span class="st">"</span><span class="kw">;</span> <span class="cf">done</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render faq/r_tutorial_faq.qmd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render README.md</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The teal <strong>Your turn</strong> box in the PDF files comes from the filter <code>your-turn.lua</code> (set in <code>_quarto.yml</code>).</p>
+<p>This needs R, Quarto and, for the PDF files, TinyTeX (install once with <code>quarto install tinytex</code>). Week 6 also writes <code>reading_support.csv</code> next to its <code>.qmd</code>; upload this file to Brightspace.</p>
+</section>
+<section id="adding-an-error-to-the-faq" class="level2">
+<h2 class="anchored" data-anchor-id="adding-an-error-to-the-faq">Adding an error to the FAQ</h2>
+<p>Add each new error to <code>faq/r_tutorial_faq.qmd</code>, under the section that fits best (R cannot find something / R gives unexpected output / Something is wrong with my code / Problems with tests and models). Use this template, then render the FAQ again:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## `Error in ... : the message, with ... for the part that changes`</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; For example:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="in">`the full message as a student saw it`</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>**Problem:** What the message means, in simple words.</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>**Solution:**</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>First thing to check.</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Second thing to check.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="design-conventions" class="level2">
 <h2 class="anchored" data-anchor-id="design-conventions">Design conventions</h2>
@@ -163,7 +229,7 @@ window.Quarto = {
 <td>Your turn</td>
 <td><code>::: your-turn</code> + <code>### Your turn {.unnumbered}</code></td>
 <td>Teal bg <code>#eaf4f1</code>, border <code>#18bc9c</code> (custom CSS)</td>
-<td>The task to do now; after (almost) every explanation</td>
+<td>The task to do now; after (almost) every explanation. Each subtask has a code: section number + letter (<code>**5c.**</code>)</td>
 <td>“Your turn”</td>
 </tr>
 <tr class="even">
@@ -270,20 +336,16 @@ window.Quarto = {
 <td>Data (bars, dots, curves); first group</td>
 </tr>
 <tr class="even">
-<td><code>darkorange</code></td>
-<td>Second group (week 6)</td>
-</tr>
-<tr class="odd">
 <td>red</td>
 <td>Cut-offs, CI edges (dashed); regression line (solid)</td>
 </tr>
-<tr class="even">
-<td>black</td>
-<td>True / population value</td>
-</tr>
 <tr class="odd">
+<td>black</td>
+<td>Population value</td>
+</tr>
+<tr class="even">
 <td>grey</td>
-<td>Background (CI hits, H0 curve, residual lines)</td>
+<td>Background (CI hits, residual lines)</td>
 </tr>
 </tbody>
 </table>

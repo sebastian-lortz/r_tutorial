@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sebastian A. J. Lortz">
+<meta name="dcterms.date" content="2026-12-11">
+
+<title>r_tutorial_faq</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="r_tutorial_faq_files/libs/clipboard/clipboard.min.js"></script>
+<script src="r_tutorial_faq_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="r_tutorial_faq_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="r_tutorial_faq_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="r_tutorial_faq_files/libs/quarto-html/popper.min.js"></script>
+<script src="r_tutorial_faq_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="r_tutorial_faq_files/libs/quarto-html/anchor.min.js"></script>
+<link href="r_tutorial_faq_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="r_tutorial_faq_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="r_tutorial_faq_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="r_tutorial_faq_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="r_tutorial_faq_files/libs/bootstrap/bootstrap-82a8e0681529fff444bbc39736ff6b3a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#how-to-use-this-faq" id="toc-how-to-use-this-faq" class="nav-link active" data-scroll-target="#how-to-use-this-faq">How to use this FAQ</a></li>
+  <li><a href="#r-cannot-find-something" id="toc-r-cannot-find-something" class="nav-link" data-scroll-target="#r-cannot-find-something"><span class="header-section-number">1</span> R cannot find something</a>
+  <ul class="collapse">
+  <li><a href="#error-object-...-not-found" id="toc-error-object-...-not-found" class="nav-link" data-scroll-target="#error-object-...-not-found"><span class="header-section-number">1.1</span> <code>Error: object '...' not found</code></a></li>
+  <li><a href="#error-in-install.packages-object-...-not-found" id="toc-error-in-install.packages-object-...-not-found" class="nav-link" data-scroll-target="#error-in-install.packages-object-...-not-found"><span class="header-section-number">1.2</span> <code>Error in install.packages : object '...' not found</code></a></li>
+  <li><a href="#error-...-could-not-find-function-..." id="toc-error-...-could-not-find-function-..." class="nav-link" data-scroll-target="#error-...-could-not-find-function-..."><span class="header-section-number">1.3</span> <code>Error ... could not find function "..."</code></a></li>
+  <li><a href="#error-in-filefile-rt-cannot-open-the-connection" id="toc-error-in-filefile-rt-cannot-open-the-connection" class="nav-link" data-scroll-target="#error-in-filefile-rt-cannot-open-the-connection"><span class="header-section-number">1.4</span> <code>Error in file(file, "rt") : cannot open the connection</code></a></li>
+  <li><a href="#error-in-setwd...-cannot-change-working-directory" id="toc-error-in-setwd...-cannot-change-working-directory" class="nav-link" data-scroll-target="#error-in-setwd...-cannot-change-working-directory"><span class="header-section-number">1.5</span> <code>Error in setwd("...") : cannot change working directory</code></a></li>
+  <li><a href="#error-in-......-object-of-type-closure-is-not-subsettable" id="toc-error-in-......-object-of-type-closure-is-not-subsettable" class="nav-link" data-scroll-target="#error-in-......-object-of-type-closure-is-not-subsettable"><span class="header-section-number">1.6</span> <code>Error in ...$... : object of type 'closure' is not subsettable</code></a></li>
+  </ul></li>
+  <li><a href="#r-gives-unexpected-output" id="toc-r-gives-unexpected-output" class="nav-link" data-scroll-target="#r-gives-unexpected-output"><span class="header-section-number">2</span> R gives unexpected output</a>
+  <ul class="collapse">
+  <li><a href="#the-result-of-a-function-for-example-mean-is-na" id="toc-the-result-of-a-function-for-example-mean-is-na" class="nav-link" data-scroll-target="#the-result-of-a-function-for-example-mean-is-na"><span class="header-section-number">2.1</span> The result of a function (for example <code>mean()</code>) is <code>NA</code></a></li>
+  <li><a href="#r-shows-a-in-the-console-but-gives-no-output" id="toc-r-shows-a-in-the-console-but-gives-no-output" class="nav-link" data-scroll-target="#r-shows-a-in-the-console-but-gives-no-output"><span class="header-section-number">2.2</span> R shows a <code>+</code> in the Console, but gives no output</a></li>
+  <li><a href="#warning-argument-is-not-numeric-or-logical-returning-na" id="toc-warning-argument-is-not-numeric-or-logical-returning-na" class="nav-link" data-scroll-target="#warning-argument-is-not-numeric-or-logical-returning-na"><span class="header-section-number">2.3</span> <code>Warning: argument is not numeric or logical: returning NA</code></a></li>
+  <li><a href="#error-in-plot.new-figure-margins-too-large" id="toc-error-in-plot.new-figure-margins-too-large" class="nav-link" data-scroll-target="#error-in-plot.new-figure-margins-too-large"><span class="header-section-number">2.4</span> <code>Error in plot.new() : figure margins too large</code></a></li>
+  </ul></li>
+  <li><a href="#something-is-wrong-with-my-code" id="toc-something-is-wrong-with-my-code" class="nav-link" data-scroll-target="#something-is-wrong-with-my-code"><span class="header-section-number">3</span> Something is wrong with my code</a>
+  <ul class="collapse">
+  <li><a href="#error-unexpected-...-in-..." id="toc-error-unexpected-...-in-..." class="nav-link" data-scroll-target="#error-unexpected-...-in-..."><span class="header-section-number">3.1</span> <code>Error: unexpected ... in "..."</code></a></li>
+  <li><a href="#error-in-...-...-must-be-numeric" id="toc-error-in-...-...-must-be-numeric" class="nav-link" data-scroll-target="#error-in-...-...-must-be-numeric"><span class="header-section-number">3.2</span> <code>Error in ... : '...' must be numeric</code></a></li>
+  <li><a href="#error-in-.data.frame...-undefined-columns-selected" id="toc-error-in-.data.frame...-undefined-columns-selected" class="nav-link" data-scroll-target="#error-in-.data.frame...-undefined-columns-selected"><span class="header-section-number">3.3</span> <code>Error in [.data.frame(...) : undefined columns selected</code></a></li>
+  <li><a href="#error-in-...-incorrect-number-of-dimensions" id="toc-error-in-...-incorrect-number-of-dimensions" class="nav-link" data-scroll-target="#error-in-...-incorrect-number-of-dimensions"><span class="header-section-number">3.4</span> <code>Error in ... : incorrect number of dimensions</code></a></li>
+  <li><a href="#error-in-...-argument-x-is-missing-with-no-default" id="toc-error-in-...-argument-x-is-missing-with-no-default" class="nav-link" data-scroll-target="#error-in-...-argument-x-is-missing-with-no-default"><span class="header-section-number">3.5</span> <code>Error in ... : argument "x" is missing, with no default</code></a></li>
+  </ul></li>
+  <li><a href="#problems-with-tests-and-models" id="toc-problems-with-tests-and-models" class="nav-link" data-scroll-target="#problems-with-tests-and-models"><span class="header-section-number">4</span> Problems with tests and models</a>
+  <ul class="collapse">
+  <li><a href="#error-in-t.test.formula...-grouping-factor-must-have-exactly-2-levels" id="toc-error-in-t.test.formula...-grouping-factor-must-have-exactly-2-levels" class="nav-link" data-scroll-target="#error-in-t.test.formula...-grouping-factor-must-have-exactly-2-levels"><span class="header-section-number">4.1</span> <code>Error in t.test.formula(...) : grouping factor must have exactly 2 levels</code></a></li>
+  <li><a href="#error-...-variable-lengths-differ-or-all-arguments-must-have-the-same-length" id="toc-error-...-variable-lengths-differ-or-all-arguments-must-have-the-same-length" class="nav-link" data-scroll-target="#error-...-variable-lengths-differ-or-all-arguments-must-have-the-same-length"><span class="header-section-number">4.2</span> <code>Error ... variable lengths differ</code> or <code>all arguments must have the same length</code></a></li>
+  </ul></li>
+  <li><a href="#my-error-is-not-in-this-faq" id="toc-my-error-is-not-in-this-faq" class="nav-link" data-scroll-target="#my-error-is-not-in-this-faq"><span class="header-section-number">5</span> My error is not in this FAQ</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="r_tutorial_faq.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">r_tutorial_faq</h1>
+<p class="subtitle lead">FAQ: common errors and their solutions</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sebastian A. J. Lortz </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">11 December 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+.your-turn {
+  background-color: #eaf4f1;
+  border-left: 5px solid #18bc9c;
+  padding: 0.6em 1em 0.6em 1em;
+  margin: 1em 0 1em 0;
+  border-radius: 4px;
+}
+.your-turn h3 { margin-top: 0; }
+</style>
+<section id="how-to-use-this-faq" class="level1 unnumbered">
+<h1 class="unnumbered">How to use this FAQ</h1>
+<p>This FAQ lists the <strong>error messages</strong> that students meet most often in the R tutorial, and how to solve them. Remember: errors are normal. An error does not mean that you did something stupid. It is R telling you that it does not understand your command.</p>
+<p>When you see an error:</p>
+<ol type="1">
+<li><strong>Read the message.</strong> It starts with <code>Error</code>. Often the message already tells you what is wrong.</li>
+<li><strong>Find the message in this FAQ.</strong> Use the table of contents. The errors are grouped into four types of problems. In the headings, <code>...</code> stands for the part of the message that is different each time, such as the name of your object or file.</li>
+<li><strong>Follow the solution</strong> step by step, and run your code again.</li>
+<li><strong>Still stuck?</strong> Ask a teacher. Show them your script and the full error message.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Error or warning?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Error or warning?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An <strong>error</strong> starts with <code>Error</code> and means that R stopped: your code did not work. A <strong>warning</strong> starts with <code>Warning</code> and means that R did run your code, but something may be wrong with the result. Do not ignore a warning: read it and check your result.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="The exact wording can differ a little">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The exact wording can differ a little
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Depending on the version of R, an error message can look slightly different. For example, <code>Error: object 'Age' not found</code> can also appear as <code>Error:</code> with <code>! object 'Age' not found</code> on the next line. The important part is the same.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="r-cannot-find-something" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> R cannot find something</h1>
+<section id="error-object-...-not-found" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="error-object-...-not-found"><span class="header-section-number">1.1</span> <code>Error: object '...' not found</code></h2>
+<blockquote class="blockquote">
+<p>For example:</p>
+<p><code>Error: object 'Age' not found</code></p>
+</blockquote>
+<p><strong>Problem:</strong> The object (for example a dataset or a variable) that you are looking for does not exist in your <strong>Environment</strong>.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Check for typos in the object name. Remember that R is case-sensitive: <code>Age</code> and <code>age</code> are two different names.</li>
+<li>Did you replace the <strong>placeholder</strong>? In the tutorial, <code>your_dv</code> and <code>your_iv</code> are placeholders. Replace them with the real names of your variables.</li>
+<li>Check if the object is in your <em>Environment</em> pane (top-right in RStudio). If it is not there, you probably forgot to run the line that creates it. Run your script again from the top.</li>
+<li>If the object is a variable in a data frame, use the name of the data frame and a dollar sign to address it, for example <code>survey$age</code>, and check if that gives output. If it gives <code>NULL</code>, check your dataset with <code>names(survey)</code> or <code>summary(survey)</code>: is the variable there? If it is not, you probably forgot to run the line that creates it.</li>
+</ol>
+</section>
+<section id="error-in-install.packages-object-...-not-found" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="error-in-install.packages-object-...-not-found"><span class="header-section-number">1.2</span> <code>Error in install.packages : object '...' not found</code></h2>
+<blockquote class="blockquote">
+<p>For example:</p>
+<p><code>Error in install.packages : object 'ggplot2' not found</code></p>
+</blockquote>
+<p><strong>Problem:</strong> You forgot the quotation marks around the name of the package. Without quotation marks, R looks for an object with that name.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Put the package name in “quotation marks”: <code>install.packages("ggplot2")</code>.</li>
+<li>Check for typos in the package name.</li>
+</ol>
+</section>
+<section id="error-...-could-not-find-function-..." class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="error-...-could-not-find-function-..."><span class="header-section-number">1.3</span> <code>Error ... could not find function "..."</code></h2>
+<blockquote class="blockquote">
+<p>For example:</p>
+<p><code>Error in meen(survey$age) : could not find function "meen"</code></p>
+</blockquote>
+<p><strong>Problem:</strong> The function that you want to use is not available in R.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Check for typos in the function name. Remember that R is case-sensitive: <code>view()</code> does not exist, but <code>View()</code> does.</li>
+<li>If the function comes from a <strong>package</strong>, install the package with <code>install.packages()</code> and load it with <code>library()</code>. For example, to use the function <code>ggplot()</code> from the package <code>ggplot2</code>:</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ggplot2"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="error-in-filefile-rt-cannot-open-the-connection" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="error-in-filefile-rt-cannot-open-the-connection"><span class="header-section-number">1.4</span> <code>Error in file(file, "rt") : cannot open the connection</code></h2>
+<blockquote class="blockquote">
+<p>For example, together with a warning:</p>
+<p><code>cannot open file 'class_survey.cvs': No such file or directory</code></p>
+</blockquote>
+<p><strong>Problem:</strong> The file (for example a dataset) that you are trying to load with <code>read.csv()</code> is not in your working directory.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Check for typos in the file name.</li>
+<li>Check if the file name is in “quotation marks”.</li>
+<li>Check if the extension <code>.csv</code> is part of the file name: <code>read.csv("class_survey.csv")</code>.</li>
+<li>Check if the file is really in your <code>quantitative_research_methods</code> folder: open <em>File Explorer</em> on the UWP and go to your <em>X:</em> drive.</li>
+<li>Check your working directory with <code>getwd()</code>. Is it your <code>quantitative_research_methods</code> folder? If not, set it again: <em>Session</em> &gt; <em>Set Working Directory</em> &gt; <em>Choose Directory</em>.</li>
+</ol>
+</section>
+<section id="error-in-setwd...-cannot-change-working-directory" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="error-in-setwd...-cannot-change-working-directory"><span class="header-section-number">1.5</span> <code>Error in setwd("...") : cannot change working directory</code></h2>
+<p><strong>Problem:</strong> The folder that you want to use as working directory does not exist, or R cannot find it.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Check for typos in the name of the folder.</li>
+<li>Check if the folder really exists on your <em>X:</em> drive.</li>
+<li>The easiest way: set the working directory with the menu, so you do not need to type the path. Click <em>Session</em> &gt; <em>Set Working Directory</em> &gt; <em>Choose Directory</em>, and choose your <code>quantitative_research_methods</code> folder.</li>
+</ol>
+</section>
+<section id="error-in-......-object-of-type-closure-is-not-subsettable" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="error-in-......-object-of-type-closure-is-not-subsettable"><span class="header-section-number">1.6</span> <code>Error in ...$... : object of type 'closure' is not subsettable</code></h2>
+<blockquote class="blockquote">
+<p>For example:</p>
+<p><code>Error in df$age : object of type 'closure' is not subsettable</code></p>
+</blockquote>
+<p><strong>Problem:</strong> You used a name that R knows as a <strong>function</strong>, not as a dataset. This often happens when you copy code from a cheat sheet: there, <code>df</code> stands for “your data frame”. But <code>df</code> (and also <code>data</code>) is already the name of a function in R.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Replace <code>df</code> by the name of your own data frame, for example <code>survey$age</code> instead of <code>df$age</code>.</li>
+<li>Check that your data frame is in your <em>Environment</em> pane (top-right). If not, load it first with <code>read.csv()</code>.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="r-gives-unexpected-output" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> R gives unexpected output</h1>
+<section id="the-result-of-a-function-for-example-mean-is-na" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="the-result-of-a-function-for-example-mean-is-na"><span class="header-section-number">2.1</span> The result of a function (for example <code>mean()</code>) is <code>NA</code></h2>
+<p><strong>Problem:</strong> The variable contains <strong>missing values</strong> (<code>NA</code>). If a variable has even one <code>NA</code>, functions such as <code>mean()</code>, <code>median()</code>, and <code>sd()</code> give <code>NA</code> as the answer.</p>
+<p><strong>Solution:</strong> Tell R what to do with the missing values: add <code>na.rm = TRUE</code> to remove them before R computes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(survey<span class="sc">$</span>age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="r-shows-a-in-the-console-but-gives-no-output" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="r-shows-a-in-the-console-but-gives-no-output"><span class="header-section-number">2.2</span> R shows a <code>+</code> in the Console, but gives no output</h2>
+<p><strong>Problem:</strong> The command you gave is valid, but not complete. For example, a closing bracket <code>)</code> or a closing quotation mark <code>"</code> is missing. R is waiting for the rest.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Click in the <em>Console</em> and press <em>Esc</em> on your keyboard. This stops the command, and the <code>&gt;</code> symbol comes back.</li>
+<li>Check the line in your script: does every opening bracket <code>(</code> have a closing bracket <code>)</code>? Does every opening quotation mark <code>"</code> have a closing one?</li>
+<li>Run the line again.</li>
+</ol>
+</section>
+<section id="warning-argument-is-not-numeric-or-logical-returning-na" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="warning-argument-is-not-numeric-or-logical-returning-na"><span class="header-section-number">2.3</span> <code>Warning: argument is not numeric or logical: returning NA</code></h2>
+<blockquote class="blockquote">
+<p>For example, after <code>mean(survey$program_name)</code></p>
+</blockquote>
+<p><strong>Problem:</strong> You asked for a calculation, such as <code>mean()</code>, on a variable that holds text (or categories). R cannot compute a mean of text, so it gives <code>NA</code>.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Check the class of the variable with <code>class()</code>.</li>
+<li>Think about whether the function makes sense for this variable. The mean of a category makes no sense: use <code>table()</code> to count the categories instead.</li>
+</ol>
+</section>
+<section id="error-in-plot.new-figure-margins-too-large" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="error-in-plot.new-figure-margins-too-large"><span class="header-section-number">2.4</span> <code>Error in plot.new() : figure margins too large</code></h2>
+<p><strong>Problem:</strong> The <em>Plots</em> pane (bottom-right) is too small for the plot.</p>
+<p><strong>Solution:</strong> Make the <em>Plots</em> pane bigger by dragging its border, or click <em>Zoom</em> in the <em>Plots</em> pane. Then run the line again.</p>
+<hr>
+</section>
+</section>
+<section id="something-is-wrong-with-my-code" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Something is wrong with my code</h1>
+<section id="error-unexpected-...-in-..." class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="error-unexpected-...-in-..."><span class="header-section-number">3.1</span> <code>Error: unexpected ... in "..."</code></h2>
+<blockquote class="blockquote">
+<p>For example:</p>
+<p><code>Error: unexpected string constant in "x &lt;- c("a" "b""</code></p>
+</blockquote>
+<p><strong>Problem:</strong> R found a symbol in your command that should not be there.</p>
+<p><strong>Solution:</strong> This is almost always a typo. Look at the end of the code that R shows between the quotation marks: the problem is usually right there. Common causes:</p>
+<ul>
+<li>a missing comma, for example <code>c("a" "b")</code> instead of <code>c("a", "b")</code>;</li>
+<li>a closing bracket too many, or one too few;</li>
+<li>forgetting the <code>c</code> when you make a vector, for example <code>("Man", "Woman")</code> instead of <code>c("Man", "Woman")</code>;</li>
+<li>a single <code>=</code> where you need <code>==</code> to test “is equal to”, for example <code>survey[survey$age = 18, ]</code> instead of <code>survey[survey$age == 18, ]</code>.</li>
+</ul>
+</section>
+<section id="error-in-...-...-must-be-numeric" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="error-in-...-...-must-be-numeric"><span class="header-section-number">3.2</span> <code>Error in ... : '...' must be numeric</code></h2>
+<blockquote class="blockquote">
+<p>For example:</p>
+<p><code>Error in hist.default(survey$name) : 'x' must be numeric</code></p>
+</blockquote>
+<p><strong>Problem:</strong> The function expects a certain <strong>class</strong> of data as input, but your variable has another class. For example, you try to make a histogram of a categorical variable, which does not make sense.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Check the class of your variable with <code>class()</code>.</li>
+<li>Think about whether the function is appropriate for this kind of variable. For a categorical variable, use <code>table()</code> instead of <code>hist()</code>.</li>
+<li>If the function is appropriate, but the variable has the wrong class (for example, numbers that are stored as text), ask a teacher.</li>
+</ol>
+</section>
+<section id="error-in-.data.frame...-undefined-columns-selected" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="error-in-.data.frame...-undefined-columns-selected"><span class="header-section-number">3.3</span> <code>Error in [.data.frame(...) : undefined columns selected</code></h2>
+<blockquote class="blockquote">
+<p>For example, after:</p>
+<p><code>survey[survey$age &gt;= 18]</code></p>
+</blockquote>
+<p><strong>Problem:</strong> You forgot the <strong>comma</strong> inside the square brackets. Without the comma, R thinks that you want to choose columns instead of rows.</p>
+<p><strong>Solution:</strong> Add the comma: <code>survey[survey$age &gt;= 18, ]</code>. The empty part after the comma means “keep all columns”.</p>
+</section>
+<section id="error-in-...-incorrect-number-of-dimensions" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="error-in-...-incorrect-number-of-dimensions"><span class="header-section-number">3.4</span> <code>Error in ... : incorrect number of dimensions</code></h2>
+<blockquote class="blockquote">
+<p>For example:</p>
+<p><code>Error in survey$age[1, 2] : incorrect number of dimensions</code></p>
+</blockquote>
+<p><strong>Problem:</strong> You used <code>[row, column]</code> on something that has no rows and columns. A single variable, such as <code>survey$age</code>, is a <strong>vector</strong>: it has only positions.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>For a variable (vector), use one number: <code>survey$age[1]</code>.</li>
+<li>For a data frame, use a row and a column: <code>survey[1, 2]</code>.</li>
+</ol>
+</section>
+<section id="error-in-...-argument-x-is-missing-with-no-default" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="error-in-...-argument-x-is-missing-with-no-default"><span class="header-section-number">3.5</span> <code>Error in ... : argument "x" is missing, with no default</code></h2>
+<blockquote class="blockquote">
+<p>For example, after <code>mean()</code></p>
+</blockquote>
+<p><strong>Problem:</strong> The function needs an <strong>argument</strong> (the input in the brackets), but you did not give it one.</p>
+<p><strong>Solution:</strong> Put the input inside the brackets, for example <code>mean(survey$age)</code> instead of <code>mean()</code>.</p>
+<hr>
+</section>
+</section>
+<section id="problems-with-tests-and-models" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Problems with tests and models</h1>
+<section id="error-in-t.test.formula...-grouping-factor-must-have-exactly-2-levels" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="error-in-t.test.formula...-grouping-factor-must-have-exactly-2-levels"><span class="header-section-number">4.1</span> <code>Error in t.test.formula(...) : grouping factor must have exactly 2 levels</code></h2>
+<p><strong>Problem:</strong> A two-sample t-test compares exactly <strong>two</strong> groups. Your independent variable has more than two groups.</p>
+<p><strong>Solution:</strong> First keep only your two groups, then run the test on that smaller dataset:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>two_groups <span class="ot">&lt;-</span> survey[survey<span class="sc">$</span>program <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), ]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(self_efficacy <span class="sc">~</span> program, <span class="at">data =</span> two_groups)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="error-...-variable-lengths-differ-or-all-arguments-must-have-the-same-length" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="error-...-variable-lengths-differ-or-all-arguments-must-have-the-same-length"><span class="header-section-number">4.2</span> <code>Error ... variable lengths differ</code> or <code>all arguments must have the same length</code></h2>
+<blockquote class="blockquote">
+<p>For example:</p>
+<p><code>Error in model.frame.default(...) : variable lengths differ</code></p>
+</blockquote>
+<p><strong>Problem:</strong> You combined variables that do not have the same number of values. This often happens when you mix variables from two different datasets, for example <code>reading$support</code> and <code>survey$age</code>, or a dataset and a smaller selection of it.</p>
+<p><strong>Solution:</strong></p>
+<ol type="1">
+<li>Check that all variables come from the <strong>same</strong> data frame.</li>
+<li>For tests and models, use the formula form with <code>data =</code>, so that R takes all variables from one dataset: <code>lm(study_hours ~ age, data = survey)</code>.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="my-error-is-not-in-this-faq" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> My error is not in this FAQ</h1>
+<p>Ask a teacher. Show your script and the full error message, so we can help you quickly. We add new errors to this FAQ during the course.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

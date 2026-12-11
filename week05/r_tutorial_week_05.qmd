@@ -12,6 +12,7 @@ format:
     theme: flatly
   pdf:
     toc: true
+    toc-depth: 2
     number-sections: true
 ---
 
@@ -185,7 +186,8 @@ We make it with `ifelse()` from Week 2:
 
 ```{r}
 two_programs$psychology <- ifelse(two_programs$program == 2, 1, 0)
-table(two_programs$program, two_programs$psychology)   # check: every code-1 row is 0, every code-2 row is 1
+# check: every code-1 row is 0, every code-2 row is 1
+table(two_programs$program, two_programs$psychology)
 ```
 
 ::: {.callout-note title="Example: reading a dummy"}
@@ -510,7 +512,8 @@ A simple check: find the person with the largest residual, run the model again *
 largest <- which.max(abs(residuals(model)))   # the row with the largest residual
 survey[largest, c("age", "study_hours")]       # this person's values
 
-model_without <- lm(study_hours ~ age, data = survey[-largest, ])   # everyone except this person
+# everyone except this person
+model_without <- lm(study_hours ~ age, data = survey[-largest, ])
 coef(model)           # with everyone
 coef(model_without)   # without this person
 ```

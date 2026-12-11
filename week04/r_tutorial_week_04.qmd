@@ -12,6 +12,7 @@ format:
     theme: flatly
   pdf:
     toc: true
+    toc-depth: 2
     number-sections: true
 ---
 
@@ -364,8 +365,10 @@ boxplot(self_efficacy ~ program,
         ylab = "self-efficacy score")
 
 # the two groups as separate vectors
-self_efficacy_ped <- two_programs$self_efficacy[two_programs$program == 1]   # Pedagogy
-self_efficacy_psy <- two_programs$self_efficacy[two_programs$program == 2]   # Psychology
+# Pedagogy
+self_efficacy_ped <- two_programs$self_efficacy[two_programs$program == 1]
+# Psychology
+self_efficacy_psy <- two_programs$self_efficacy[two_programs$program == 2]
 
 mean(self_efficacy_ped)
 sd(self_efficacy_ped)
